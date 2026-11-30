@@ -1,0 +1,109 @@
+# Document Signal Lab project log
+
+One accepted step per working day. Weekend work is not scheduled. Every entry
+reports completed work, verification, unresolved risk and the next action.
+
+## Day 1 — 2026-11-27
+
+**Status:** accepted after contract tests.
+
+### 已完成
+
+- Created the standalone `document-signal-lab` project skeleton.
+- Registered 16 public-source candidate slots without claiming any document is
+  frozen or downloaded.
+- Defined the five-field annotation contract, evidence locator, UTC
+  availability ledger, human review fields and `direct_trade_instruction =
+  false`.
+- Defined the monthly signal-table contract and 17:00 HKT point-in-time cutoff.
+- Defined a frozen-before-results 3%-5% overlay handoff to the existing L1
+  engine, with L1 SAA as the primary comparator and the existing 10 bps cost.
+- Added a human-label CSV template for all 16 candidate slots.
+- Added contract validation and tests. No LLM extractor or backtest exists.
+
+### 验证结果
+
+- `python -m pytest -q`
+- Result: **10 tests passed**.
+- Verified: 16 unique candidate slots; public-only and no-employer-data flags;
+  five-field schema with mandatory evidence; blank human-label template linked
+  to all 16 IDs; monthly-signal schema; 3%-5% overlay bounds; 17:00 HKT
+  availability cutoff; L1 project files and `cairn-results-v3` interface;
+  direct-trade instruction rejection; absence of Day 1 extractor/backtest
+  modules.
+- No document was downloaded; no market result was calculated; no model was
+  called.
+
+### 未完成风险
+
+- Candidate slots are not yet resolved to exact documents. Direct URLs,
+  release times, text-layer availability and hashes remain unknown.
+- Two landing pages may change or require a revised public URL.
+- A 16-slot set may not survive access and time-verification checks; the final
+  usable count must remain between 10 and 20.
+- The sparse document count may produce too few non-neutral months for strong
+  portfolio inference. This will be reported, not hidden.
+- The overlay mapping is intentionally unfrozen and cannot be evaluated yet.
+
+### Day 2 唯一动作
+
+On **2026-11-30**, resolve and freeze the 16 candidate slots into exact public
+documents by recording direct URL, release timestamp/timezone, UTC availability,
+format, text-layer status, SHA-256 and local-copy status. Do not extract fields,
+call an LLM, or start the backtest.
+
+## Day 2 — 2026-11-30
+
+**Status:** accepted after source-integrity tests.
+
+### 已完成
+
+- Replaced the 16 candidate slots with 16 exact official public documents from
+  the Federal Reserve, ECB, Bank of Canada and RBA.
+- Recorded each direct URL, landing page, publisher, publication date, IANA
+  timezone, HTTP status, response type, byte count and SHA-256.
+- Used a conservative UTC availability rule: the first local midnight after the
+  stated publication date. All entries are marked
+  `date_only_conservative`.
+- Kept all raw source files under gitignored `data/raw/frozen/2026-11-30/`;
+  versioned outputs contain metadata, URLs and hashes only.
+- Checked the two PDFs with a PDF parser on sampled pages. Both have a text
+  layer; OCR is not required.
+- Added a reproducible `scripts/freeze_sources.py` source-freeze pipeline and
+  the detailed `reports/day2_source_freeze.md` audit.
+- Re-linked the blank human-label template to the frozen document IDs.
+- Did not classify any of the five fields, call an LLM or run a backtest.
+
+### 验证结果
+
+- `python scripts/freeze_sources.py`: 16/16 official sources returned HTTP 200.
+- Local payloads: 14 HTML and 2 PDF; total 7,046,652 bytes.
+- PDF text-layer probe: 2/2 passed; no OCR route is planned for this set.
+- Direct URLs and document IDs: 16/16 unique.
+- Manifest source-config hash reconciled.
+- `python -m pytest -q`: **12 tests passed**.
+- Tests reconciled every locally retained source file against its manifest byte
+  count and SHA-256; verified the 16 unique URLs and IDs, conservative
+  availability timestamps, PDF text-layer route, source-config hash, unchanged
+  blank labels and the absence of Day 2 field-extraction/backtest code.
+
+### 未完成风险
+
+- Publication pages expose dates, not uniformly reliable release times. The
+  conservative availability rule may delay a signal by up to one calendar day.
+- The frozen source set contains 16 documents across 22 months, so many monthly
+  signal rows may have insufficient support for an overlay.
+- HTML pages can change after retrieval. The SHA-256 identifies the local
+  research snapshot, not a permanent publisher guarantee.
+- Two long PDF reports may contain many irrelevant sections; Day 3 must preserve
+  page/section locators and avoid treating the whole report as one unqualified
+  statement.
+- Fourth-publisher diversity is limited to four central-bank families. Any later
+  source substitution requires a new manifest version.
+
+### Day 3 唯一动作
+
+On **2026-12-01**, extract text from all 16 frozen HTML/PDF snapshots, preserve a
+page or section map, and produce a parser-coverage audit. Do not classify the
+five signal fields, call an LLM, generate prices or start the backtest.
+

@@ -1,0 +1,196 @@
+{
+  "version": "sources_v1",
+  "frozen_on": "2026-11-30",
+  "analysis_window": {
+    "start": "2025-01-01",
+    "end": "2026-11-30"
+  },
+  "rules": {
+    "public_access_only": true,
+    "paid_or_restricted_content": false,
+    "employer_data": false,
+    "raw_third_party_redistribution": false,
+    "selection_frozen_before_results": true,
+    "availability_rule": "When the official page states only a publication date, use the first midnight after that date in the publisher timezone, converted to UTC.",
+    "text_route_rule": "Use HTML directly; use a PDF parser when the PDF has a text layer; OCR is out of scope on Day 2."
+  },
+  "documents": [
+    {
+      "document_id": "FED_FOMC_20250129",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "document_family": "central_bank_policy_statement",
+      "title": "Federal Reserve issues FOMC statement",
+      "publication_date": "2025-01-29",
+      "publication_timezone": "America/New_York",
+      "direct_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250129a.htm",
+      "landing_page": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "language": "en"
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "document_family": "central_bank_report",
+      "title": "Monetary Policy Report, June 2025",
+      "publication_date": "2025-06-20",
+      "publication_timezone": "America/New_York",
+      "direct_url": "https://www.federalreserve.gov/monetarypolicy/files/20250620_mprfullreport.pdf",
+      "landing_page": "https://www.federalreserve.gov/monetarypolicy/publications/mpr_default.htm",
+      "language": "en"
+    },
+    {
+      "document_id": "FED_FOMC_20260429",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "document_family": "central_bank_policy_statement",
+      "title": "Federal Reserve issues FOMC statement",
+      "publication_date": "2026-04-29",
+      "publication_timezone": "America/New_York",
+      "direct_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm",
+      "landing_page": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "language": "en"
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "document_family": "central_bank_report",
+      "title": "Monetary Policy Report, July 2026",
+      "publication_date": "2026-07-10",
+      "publication_timezone": "America/New_York",
+      "direct_url": "https://www.federalreserve.gov/monetarypolicy/files/20260710_mprfullreport.pdf",
+      "landing_page": "https://www.federalreserve.gov/monetarypolicy/publications/mpr_default.htm",
+      "language": "en"
+    },
+    {
+      "document_id": "ECB_FSR_202505",
+      "publisher": "European Central Bank",
+      "document_family": "financial_stability_report",
+      "title": "Financial Stability Review, May 2025",
+      "publication_date": "2025-05-21",
+      "publication_timezone": "Europe/Berlin",
+      "direct_url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202505~0cde5244f6.en.html",
+      "landing_page": "https://www.ecb.europa.eu/pub/financial-stability/fsr/html/index.en.html",
+      "language": "en"
+    },
+    {
+      "document_id": "ECB_FSR_202511",
+      "publisher": "European Central Bank",
+      "document_family": "financial_stability_report",
+      "title": "Financial Stability Review, November 2025",
+      "publication_date": "2025-11-26",
+      "publication_timezone": "Europe/Berlin",
+      "direct_url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202511~263b5810d4.en.html",
+      "landing_page": "https://www.ecb.europa.eu/pub/financial-stability/fsr/html/index.en.html",
+      "language": "en"
+    },
+    {
+      "document_id": "ECB_FSR_202605",
+      "publisher": "European Central Bank",
+      "document_family": "financial_stability_report",
+      "title": "Financial Stability Review, May 2026",
+      "publication_date": "2026-05-27",
+      "publication_timezone": "Europe/Berlin",
+      "direct_url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202605~50566915a7.en.html",
+      "landing_page": "https://www.ecb.europa.eu/pub/financial-stability/fsr/html/index.en.html",
+      "language": "en"
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "publisher": "European Central Bank",
+      "document_family": "financial_stability_report",
+      "title": "Financial Stability Review, November 2026",
+      "publication_date": "2026-11-18",
+      "publication_timezone": "Europe/Berlin",
+      "direct_url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202611~e03b919d36.en.html",
+      "landing_page": "https://www.ecb.europa.eu/pub/financial-stability/fsr/html/index.en.html",
+      "language": "en"
+    },
+    {
+      "document_id": "BOC_MPR_20250129",
+      "publisher": "Bank of Canada",
+      "document_family": "central_bank_macro_report",
+      "title": "Monetary Policy Report—January 2025",
+      "publication_date": "2025-01-29",
+      "publication_timezone": "America/Toronto",
+      "direct_url": "https://www.bankofcanada.ca/publications/mpr/mpr-2025-01-29/",
+      "landing_page": "https://www.bankofcanada.ca/publications/mpr/",
+      "language": "en"
+    },
+    {
+      "document_id": "BOC_MPR_20250416",
+      "publisher": "Bank of Canada",
+      "document_family": "central_bank_macro_report",
+      "title": "Monetary Policy Report—April 2025",
+      "publication_date": "2025-04-16",
+      "publication_timezone": "America/Toronto",
+      "direct_url": "https://www.bankofcanada.ca/publications/mpr/mpr-2025-04-16/",
+      "landing_page": "https://www.bankofcanada.ca/publications/mpr/",
+      "language": "en"
+    },
+    {
+      "document_id": "BOC_MPR_20251029",
+      "publisher": "Bank of Canada",
+      "document_family": "central_bank_macro_report",
+      "title": "Monetary Policy Report—October 2025",
+      "publication_date": "2025-10-29",
+      "publication_timezone": "America/Toronto",
+      "direct_url": "https://www.bankofcanada.ca/publications/mpr/mpr-2025-10-29/",
+      "landing_page": "https://www.bankofcanada.ca/publications/mpr/",
+      "language": "en"
+    },
+    {
+      "document_id": "BOC_MPR_20260429",
+      "publisher": "Bank of Canada",
+      "document_family": "central_bank_macro_report",
+      "title": "Monetary Policy Report—April 2026",
+      "publication_date": "2026-04-29",
+      "publication_timezone": "America/Toronto",
+      "direct_url": "https://www.bankofcanada.ca/publications/mpr/mpr-2026-04-29/",
+      "landing_page": "https://www.bankofcanada.ca/publications/mpr/",
+      "language": "en"
+    },
+    {
+      "document_id": "RBA_MPD_20250708",
+      "publisher": "Reserve Bank of Australia",
+      "document_family": "central_bank_policy_statement",
+      "title": "Statement by the Monetary Policy Board: Monetary Policy Decision—8 July 2025",
+      "publication_date": "2025-07-08",
+      "publication_timezone": "Australia/Sydney",
+      "direct_url": "https://www.rba.gov.au/media-releases/2025/mr-25-17.html",
+      "landing_page": "https://www.rba.gov.au/media-releases/",
+      "language": "en"
+    },
+    {
+      "document_id": "RBA_MPD_20250930",
+      "publisher": "Reserve Bank of Australia",
+      "document_family": "central_bank_policy_statement",
+      "title": "Statement by the Monetary Policy Board: Monetary Policy Decision—30 September 2025",
+      "publication_date": "2025-09-30",
+      "publication_timezone": "Australia/Sydney",
+      "direct_url": "https://www.rba.gov.au/media-releases/2025/mr-25-27.html",
+      "landing_page": "https://www.rba.gov.au/media-releases/",
+      "language": "en"
+    },
+    {
+      "document_id": "RBA_MPD_20260203",
+      "publisher": "Reserve Bank of Australia",
+      "document_family": "central_bank_policy_statement",
+      "title": "Statement by the Monetary Policy Board: Monetary Policy Decision—3 February 2026",
+      "publication_date": "2026-02-03",
+      "publication_timezone": "Australia/Sydney",
+      "direct_url": "https://www.rba.gov.au/media-releases/2026/mr-26-03.html",
+      "landing_page": "https://www.rba.gov.au/media-releases/",
+      "language": "en"
+    },
+    {
+      "document_id": "RBA_MPD_20260811",
+      "publisher": "Reserve Bank of Australia",
+      "document_family": "central_bank_policy_statement",
+      "title": "Statement by the Monetary Policy Board: Monetary Policy Decision—11 August 2026",
+      "publication_date": "2026-08-11",
+      "publication_timezone": "Australia/Sydney",
+      "direct_url": "https://www.rba.gov.au/media-releases/2026/mr-26-19.html",
+      "landing_page": "https://www.rba.gov.au/media-releases/",
+      "language": "en"
+    }
+  ]
+}
+

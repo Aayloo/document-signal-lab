@@ -1,0 +1,32 @@
+{
+  "project": "Document Signal Lab",
+  "version": "0.1.0",
+  "status": "day_1_contracts",
+  "research_classification": "paper_research_public_data_only",
+  "base_currency": "HKD",
+  "decision_frequency": "monthly",
+  "decision_question": "Does a document-derived signal make one allocation decision earlier or more consistent with evidence after source latency, errors, costs and implementation limits are counted?",
+  "candidate_document_count": 16,
+  "frozen_document_count": 0,
+  "fields": [
+    "market_stance",
+    "inflation_focus",
+    "rate_direction",
+    "risk_appetite",
+    "horizon"
+  ],
+  "overlay_total_abs_min": 0.03,
+  "overlay_total_abs_max": 0.05,
+  "minimum_documents_for_overlay": 2,
+  "missing_signal_default": "no_change",
+  "prohibited_outputs": [
+    "direct_buy_or_sell_instruction",
+    "unsupported_accuracy_claim",
+    "live_or_employer_pnl",
+    "paid_or_restricted_report",
+    "chat_interface"
+  ],
+  "raw_third_party_redistribution": false,
+  "employer_data_allowed": false
+}
+

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/document-signal-lab/monthly-signal.schema.json",
+  "title": "Document Signal Lab monthly signal row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision_date",
+    "decision_cutoff_hkt",
+    "available_at_utc",
+    "source_document_ids",
+    "document_count",
+    "fields",
+    "overlay_eligible",
+    "human_override",
+    "direct_trade_instruction"
+  ],
+  "properties": {
+    "decision_date": {"type": "string", "format": "date"},
+    "decision_cutoff_hkt": {"type": "string", "format": "time"},
+    "available_at_utc": {"type": "string", "format": "date-time"},
+    "source_document_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string"}
+    },
+    "document_count": {"type": "integer", "minimum": 1},
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "market_stance",
+        "inflation_focus",
+        "rate_direction",
+        "risk_appetite",
+        "horizon"
+      ],
+      "properties": {
+        "market_stance": {"$ref": "#/$defs/aggregatedField"},
+        "inflation_focus": {"$ref": "#/$defs/aggregatedField"},
+        "rate_direction": {"$ref": "#/$defs/aggregatedField"},
+        "risk_appetite": {"$ref": "#/$defs/aggregatedField"},
+        "horizon": {"$ref": "#/$defs/aggregatedField"}
+      }
+    },
+    "overlay_eligible": {"type": "boolean"},
+    "human_override": {"type": "boolean"},
+    "direct_trade_instruction": {"const": false},
+    "staleness_days_max": {"type": "integer", "minimum": 0}
+  },
+  "$defs": {
+    "aggregatedField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "support_count", "coverage", "dispersion"],
+      "properties": {
+        "label": {"type": "string"},
+        "support_count": {"type": "integer", "minimum": 0},
+        "coverage": {"type": "number", "minimum": 0, "maximum": 1},
+        "dispersion": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    }
+  }
+}
+

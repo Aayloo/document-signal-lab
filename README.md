@@ -1,0 +1,111 @@
+# Document Signal Lab
+
+**Public documents -> auditable signals -> a small multi-asset TAA overlay**
+
+Document Signal Lab is a narrow, reproducible research demo for testing whether
+public policy and macro documents can improve one specific allocation decision:
+whether a **3%-5% tactical overlay** should move toward or away from risk at a
+monthly decision point.
+
+The project is not a RAG product, a chat interface, or a claim that language
+models can produce trading calls. A document can only produce a categorical
+view with a source locator, an availability timestamp, and a human review state.
+Portfolio weights are computed later by deterministic code.
+
+## Current status: Day 2 accepted
+
+The project has completed its contracts and source-freeze stages:
+
+- a frozen set of 16 public documents from four official publishers;
+- URLs, byte counts, SHA-256 values and local-only retention rules;
+- conservative UTC availability timestamps for every document;
+- a five-field document annotation schema;
+- an evidence and availability-time ledger contract;
+- a monthly signal-table contract;
+- a human-label template;
+- the interface to the existing `l1-multi-asset-shadow` engine;
+- contract tests and a project log.
+
+The two PDFs expose a text layer in the Day 2 probe, so they will use a PDF
+parser rather than OCR. No field extraction is implemented, no LLM call exists,
+and no backtest has been run. There are therefore no extraction-accuracy, PnL,
+or real-money claims.
+
+## Decision question
+
+> Compared with the existing monthly SAA/TAA workflow, does a document-derived
+> signal make one allocation decision **earlier** or **more consistent with the
+> evidence**, after source latency, errors, costs, and implementation limits are
+> counted?
+
+The project reports speed and decision quality separately from return. A
+positive backtest difference is not enough to claim a useful signal.
+
+## Truth boundary
+
+- Public documents and public market data only.
+- No employer data, internal systems, internal field names, live positions, or
+  employer PnL.
+- Paper research only; not investment advice and not evidence of live trading.
+- Raw third-party documents and prices are not redistributed by default.
+- Sparse documents cannot support a statistically strong alpha claim.
+- A negative or economically small result will remain visible.
+
+## Evidence chain
+
+```text
+candidate source
+    -> frozen document + SHA-256
+    -> text layer / HTML / last-resort OCR
+    -> five categorical fields + evidence locator
+    -> human baseline + verification
+    -> availability-aware monthly signal table
+    -> deterministic 3%-5% TAA tilt
+    -> L1 backtest, cost and attribution adapter
+    -> decision-speed and decision-quality report
+    -> one-page, auditable browser view
+```
+
+## Reused projects
+
+| Existing project | Reused capability |
+| --- | --- |
+| `l1-multi-asset-shadow` / Cairn | Monthly return simulation, transaction costs, risk contributions, attribution reconciliation, artifact hashing, result contract |
+| `insurance_multiasset_decision` | SAA/TAA, rebalance-band, IC-memo and policy-versus-current presentation |
+| `manager_research_workbench` | Source audit, evidence-before-recommendation workflow, scorecards and due-diligence surfacing |
+| `Quant_JD_金控与量化技术栈与项目映射_20261127.md` | Position fit: allocation process and investment communication precede AI-tool display |
+
+See [PROJECT_PLAN.md](docs/PROJECT_PLAN.md) and
+[INTEGRATION.md](docs/INTEGRATION.md).
+
+## Repository map
+
+```text
+annotations/                 Human-label template; no completed labels yet
+configs/                     Project and L1 integration contracts
+data_sources/                Candidate source manifest and collection policy
+docs/                        Plan, integration design and source policy
+logs/                        One accepted workday per log entry
+schemas/                     Annotation and monthly-signal JSON Schemas
+src/document_signal_lab/     Contract validation; no extractor or backtest yet
+site/                        Future static research page
+tests/                       Day 1 contract tests
+```
+
+## Reproduce the source freeze
+
+```bash
+python scripts/freeze_sources.py
+python -m pytest -q
+```
+
+Raw downloaded documents stay under the gitignored `data/raw/` directory.
+The committed manifest contains metadata, hashes and a conservative availability
+ledger, subject to each publisher's terms.
+
+## Next workday
+
+Extract text from the frozen HTML/PDF sources, preserve a page or section map,
+and audit extraction coverage. Do not classify the five signal fields yet and
+do not start the backtest.
+

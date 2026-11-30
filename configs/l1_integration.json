@@ -1,0 +1,32 @@
+{
+  "l1_project_root": "C:/Users/Xie Yulong/Documents/ChatGPT/面试/l1-multi-asset-shadow",
+  "l1_result_contract": "cairn-results-v3",
+  "l1_policy_file": "configs/policy_v1.json",
+  "l1_results_file": "assets/data/results.json",
+  "l1_performance_file": "assets/data/performance_history.csv",
+  "baseline_strategy": "L1 SAA",
+  "comparators": [
+    "L1 TAA",
+    "60/40"
+  ],
+  "base_currency": "HKD",
+  "decision_frequency": "monthly",
+  "decision_cutoff_hkt": "17:00",
+  "signal_available_by_utc": true,
+  "use_only_documents_available_before_cutoff": true,
+  "overlay_total_abs_min": 0.03,
+  "overlay_total_abs_max": 0.05,
+  "per_asset_overlay_abs_max": 0.02,
+  "transaction_cost_bps": 10,
+  "overlay_mapping_status": "not_frozen",
+  "mapping_must_be_frozen_before_results": true,
+  "require_costed_comparison": true,
+  "require_attribution_reconciliation": true,
+  "prohibited_claims": [
+    "statistically_significant_alpha",
+    "live_pnl",
+    "employer_experience",
+    "future_return_forecast"
+  ]
+}
+

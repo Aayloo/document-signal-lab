@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/document-signal-lab/document-annotation.schema.json",
+  "title": "Document Signal Lab annotation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document_id",
+    "source",
+    "text_route",
+    "fields",
+    "human_reviewed",
+    "direct_trade_instruction"
+  ],
+  "properties": {
+    "document_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9_-]{2,63}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "title",
+        "source_url",
+        "publication_date",
+        "publication_timezone",
+        "available_at_utc",
+        "retrieved_at_utc",
+        "sha256"
+      ],
+      "properties": {
+        "publisher": {"type": "string", "minLength": 2},
+        "title": {"type": "string", "minLength": 2},
+        "source_url": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "publication_date": {"type": "string", "format": "date"},
+        "publication_timezone": {"type": "string", "minLength": 3},
+        "available_at_utc": {"type": "string", "format": "date-time"},
+        "retrieved_at_utc": {"type": "string", "format": "date-time"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "text_route": {
+      "type": "string",
+      "enum": ["html", "pdf_text_layer", "ocr_last_resort", "manual_transcription"]
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "market_stance",
+        "inflation_focus",
+        "rate_direction",
+        "risk_appetite",
+        "horizon"
+      ],
+      "properties": {
+        "market_stance": {
+          "$ref": "#/$defs/marketStanceField"
+        },
+        "inflation_focus": {
+          "$ref": "#/$defs/fieldWithLabels",
+          "properties": {
+            "label": {
+              "enum": ["above_target", "near_target", "below_target", "mixed", "unclear", "not_mentioned"]
+            },
+            "confidence": true,
+            "evidence": true,
+            "rationale": true
+          }
+        },
+        "rate_direction": {
+          "$ref": "#/$defs/fieldWithLabels",
+          "properties": {
+            "label": {
+              "enum": ["easing", "hold", "tightening", "mixed", "unclear", "not_mentioned"]
+            },
+            "confidence": true,
+            "evidence": true,
+            "rationale": true
+          }
+        },
+        "risk_appetite": {
+          "$ref": "#/$defs/fieldWithLabels",
+          "properties": {
+            "label": {
+              "enum": ["increase", "maintain", "reduce", "mixed", "unclear", "not_mentioned"]
+            },
+            "confidence": true,
+            "evidence": true,
+            "rationale": true
+          }
+        },
+        "horizon": {
+          "$ref": "#/$defs/fieldWithLabels",
+          "properties": {
+            "label": {
+              "enum": ["0_3_months", "3_12_months", "over_12_months", "mixed", "unclear", "not_mentioned"]
+            },
+            "confidence": true,
+            "evidence": true,
+            "rationale": true
+          }
+        }
+      }
+    },
+    "human_reviewed": {"type": "boolean"},
+    "reviewer_id": {"type": ["string", "null"]},
+    "reviewed_at_utc": {"type": ["string", "null"], "format": "date-time"},
+    "direct_trade_instruction": {"const": false},
+    "notes": {"type": "string", "maxLength": 1000}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"human_reviewed": {"const": true}}
+      },
+      "then": {
+        "required": ["reviewer_id", "reviewed_at_utc"],
+        "properties": {
+          "reviewer_id": {"type": "string", "minLength": 2},
+          "reviewed_at_utc": {"type": "string", "format": "date-time"}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["locator", "quote", "quote_is_exact"],
+      "properties": {
+        "locator": {"type": "string", "minLength": 2, "maxLength": 200},
+        "quote": {"type": ["string", "null"], "maxLength": 500},
+        "quote_is_exact": {"type": "boolean"}
+      }
+    },
+    "fieldWithLabels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "confidence", "evidence", "rationale"],
+      "properties": {
+        "label": {"type": "string"},
+        "confidence": {"enum": ["high", "medium", "low"]},
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {"$ref": "#/$defs/evidence"}
+        },
+        "rationale": {"type": "string", "minLength": 2, "maxLength": 400}
+      }
+    },
+    "marketStanceField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "confidence", "evidence", "rationale"],
+      "properties": {
+        "label": {
+          "enum": ["risk_on", "neutral", "risk_off", "mixed", "unclear", "not_mentioned"]
+        },
+        "confidence": {"enum": ["high", "medium", "low"]},
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {"$ref": "#/$defs/evidence"}
+        },
+        "rationale": {"type": "string", "minLength": 2, "maxLength": 400}
+      }
+    }
+  }
+}
+
