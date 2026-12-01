@@ -1,0 +1,60 @@
+{
+  "version": "text-extraction-v1",
+  "generated_for": "2026-12-01",
+  "html": {
+    "remove_selectors": [
+      "script",
+      "style",
+      "noscript",
+      "nav",
+      "header",
+      "footer",
+      "aside",
+      "form",
+      ".breadcrumb",
+      ".breadcrumbs",
+      ".share",
+      ".social",
+      ".related",
+      ".newsletter",
+      ".cookie"
+    ],
+    "block_tags": [
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "p",
+      "li",
+      "blockquote",
+      "figcaption",
+      "caption",
+      "tr"
+    ],
+    "minimum_text_chars": 1000,
+    "minimum_headings": 1,
+    "minimum_locator_coverage": 1.0
+  },
+  "pdf": {
+    "minimum_text_chars": 1000,
+    "minimum_text_page_ratio": 0.8,
+    "minimum_locator_coverage": 1.0,
+    "ocr_policy": "Do not run OCR if text is present on the sampled pages."
+  },
+  "publisher_selectors": {
+    "Board of Governors of the Federal Reserve System": [
+      "#article"
+    ],
+    "European Central Bank": [
+      "div.section",
+      "main"
+    ],
+    "Bank of Canada": [
+      "main#main-content"
+    ],
+    "Reserve Bank of Australia": [
+      "#content"
+    ]
+  }
+}
+

@@ -158,12 +158,14 @@ def test_monthly_signal_schema_requires_availability_and_sources():
     Draft202012Validator(schema).validate(row)
 
 
-def test_day1_does_not_contain_model_or_backtest_implementation():
+def test_text_extraction_exists_but_signal_model_and_backtest_do_not():
     source_files = {path.name for path in (PROJECT_ROOT / "src" / "document_signal_lab").glob("*.py")}
-    assert "extract.py" not in source_files
+    assert "extract.py" in source_files
+    assert "classify.py" not in source_files
+    assert "llm.py" not in source_files
     assert "overlay.py" not in source_files
     assert "backtest.py" not in source_files
-    readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8").lower()
+    readme = " ".join((PROJECT_ROOT / "README.md").read_text(encoding="utf-8").lower().split())
     assert "no llm call exists" in readme
     assert "no backtest has been run" in readme
     assert "not investment advice" in readme

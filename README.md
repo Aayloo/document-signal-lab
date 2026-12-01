@@ -12,9 +12,10 @@ models can produce trading calls. A document can only produce a categorical
 view with a source locator, an availability timestamp, and a human review state.
 Portfolio weights are computed later by deterministic code.
 
-## Current status: Day 2 accepted
+## Current status: Day 3 accepted
 
-The project has completed its contracts and source-freeze stages:
+The project has completed its contracts, source-freeze and text-structure
+stages:
 
 - a frozen set of 16 public documents from four official publishers;
 - URLs, byte counts, SHA-256 values and local-only retention rules;
@@ -24,12 +25,14 @@ The project has completed its contracts and source-freeze stages:
 - a monthly signal-table contract;
 - a human-label template;
 - the interface to the existing `l1-multi-asset-shadow` engine;
+- structure-preserving HTML/PDF extraction with section or page locators;
+- a parser-coverage audit for all 16 documents;
 - contract tests and a project log.
 
 The two PDFs expose a text layer in the Day 2 probe, so they will use a PDF
-parser rather than OCR. No field extraction is implemented, no LLM call exists,
-and no backtest has been run. There are therefore no extraction-accuracy, PnL,
-or real-money claims.
+parser rather than OCR. No five-field classification is implemented, no LLM call
+exists, and no backtest has been run. There are therefore no
+extraction-accuracy, PnL, or real-money claims.
 
 ## Decision question
 
@@ -96,16 +99,18 @@ tests/                       Day 1 contract tests
 
 ```bash
 python scripts/freeze_sources.py
+python scripts/extract_text.py
 python -m pytest -q
 ```
 
 Raw downloaded documents stay under the gitignored `data/raw/` directory.
+Extracted text and block-level locators stay under gitignored `data/processed/`.
 The committed manifest contains metadata, hashes and a conservative availability
 ledger, subject to each publisher's terms.
 
 ## Next workday
 
-Extract text from the frozen HTML/PDF sources, preserve a page or section map,
-and audit extraction coverage. Do not classify the five signal fields yet and
-do not start the backtest.
+Build a concise evidence-excerpt catalog from the extracted blocks, using only
+short source quotations with valid section or page locators. Do not classify the
+five signal fields yet and do not start the backtest.
 

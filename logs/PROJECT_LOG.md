@@ -107,3 +107,56 @@ On **2026-12-01**, extract text from all 16 frozen HTML/PDF snapshots, preserve 
 page or section map, and produce a parser-coverage audit. Do not classify the
 five signal fields, call an LLM, generate prices or start the backtest.
 
+## Day 3 — 2026-12-01
+
+**Status:** accepted after extraction-manifest and local-artifact tests.
+
+### 已完成
+
+- Added a structure-preserving HTML/PDF extraction layer and a reproducible
+  `scripts/extract_text.py` command.
+- Extracted all 16 frozen documents without network access.
+- Stored HTML section paths and block numbers; stored PDF page numbers and block
+  numbers.
+- Wrote local text and JSONL block artifacts only under gitignored
+  `data/processed/day3/2026-12-01/`.
+- Added a committed extraction audit with source/config hashes, text hashes,
+  structure counts, locator coverage and quality flags.
+- Did not classify any five-field investment signal, call an LLM or start the
+  backtest. OCR was not run.
+
+### 验证结果
+
+- Documents processed: **16/16**.
+- Structural status: **16 pass, 0 review**.
+- Extracted text: **1,112,300 characters**; blocks: **1,922**.
+- HTML: **14**, parser `beautifulsoup4-html.parser`; headings: **407**.
+- PDF: **2**, parser `pypdf`; text pages: **148/158**.
+- Locator coverage: **100%** for every document.
+- All text and block artifact hashes reconcile locally.
+- The 10 PDF pages without text are cover/divider or image-only pages; both PDFs
+  retain at least 93% text-bearing pages and need no document-level OCR fallback.
+- `python -m pytest -q`: **19 tests passed**.
+- Tests verified source/config provenance, all 1,922 local block records,
+  artifact hashes, unique locators, PDF page accounting, no OCR, and the absence
+  of field-classification, LLM and backtest modules.
+
+### 未完成风险
+
+- HTML heading quality varies by publisher; section paths help evidence review
+  but are not yet manually validated.
+- PDF extraction preserves pages but not semantic heading hierarchy.
+- Some chart/source notes are repeated. A duplicate ratio is measured rather
+  than silently deleting potentially relevant content.
+- Structural extraction success does not prove future field-classification
+  accuracy. Labels still require human review and evaluation.
+- Large ECB reviews contribute many blocks; later excerpt selection must remain
+  narrow and source-grounded.
+
+### Day 4 唯一动作
+
+On **2026-12-02**, build a concise candidate-evidence excerpt catalog from the
+extracted blocks, using short quotations and valid section/page locators. Do not
+classify the five signal fields, call an LLM, generate prices or start the
+backtest.
+
