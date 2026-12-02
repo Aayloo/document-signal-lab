@@ -1,0 +1,72 @@
+{
+  "version": "evidence-keywords-v1",
+  "max_excerpt_chars": 360,
+  "max_excerpts_per_document": 5,
+  "minimum_excerpt_chars": 40,
+  "excluded_prefixes": [
+    "source:",
+    "sources:",
+    "note:",
+    "notes:"
+  ],
+  "topics": {
+    "market_stance": [
+      "economic activity",
+      "growth outlook",
+      "downside risk",
+      "upside risk",
+      "market sentiment",
+      "risk sentiment",
+      "financial conditions",
+      "recession",
+      "slowdown",
+      "uncertainty",
+      "volatility",
+      "asset prices"
+    ],
+    "inflation_focus": [
+      "inflation",
+      "consumer prices",
+      "price pressures",
+      "wage growth",
+      "inflation expectations",
+      "disinflation",
+      "cost pressures"
+    ],
+    "rate_direction": [
+      "policy rate",
+      "interest rate",
+      "rate cut",
+      "rate hike",
+      "easing",
+      "tightening",
+      "monetary policy",
+      "policy stance",
+      "restrictive",
+      "accommodative"
+    ],
+    "risk_appetite": [
+      "risk appetite",
+      "risk aversion",
+      "risk premia",
+      "demand for risk",
+      "willingness to take risk",
+      "leverage",
+      "liquidity",
+      "market functioning"
+    ],
+    "horizon": [
+      "short term",
+      "medium term",
+      "long term",
+      "next year",
+      "projection",
+      "projections",
+      "outlook",
+      "quarters",
+      "months",
+      "horizon"
+    ]
+  }
+}
+

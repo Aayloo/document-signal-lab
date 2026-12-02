@@ -12,10 +12,10 @@ models can produce trading calls. A document can only produce a categorical
 view with a source locator, an availability timestamp, and a human review state.
 Portfolio weights are computed later by deterministic code.
 
-## Current status: Day 3 accepted
+## Current status: Day 4 accepted
 
 The project has completed its contracts, source-freeze and text-structure
-stages:
+stages, plus its unlabelled evidence shortlist:
 
 - a frozen set of 16 public documents from four official publishers;
 - URLs, byte counts, SHA-256 values and local-only retention rules;
@@ -27,10 +27,11 @@ stages:
 - the interface to the existing `l1-multi-asset-shadow` engine;
 - structure-preserving HTML/PDF extraction with section or page locators;
 - a parser-coverage audit for all 16 documents;
+- 77 short candidate-evidence excerpts with exact locators and hashes;
 - contract tests and a project log.
 
 The two PDFs expose a text layer in the Day 2 probe, so they will use a PDF
-parser rather than OCR. No five-field classification is implemented, no LLM call
+parser rather than OCR. No five-field label value is assigned yet, no LLM call
 exists, and no backtest has been run. There are therefore no
 extraction-accuracy, PnL, or real-money claims.
 
@@ -86,13 +87,13 @@ See [PROJECT_PLAN.md](docs/PROJECT_PLAN.md) and
 ```text
 annotations/                 Human-label template; no completed labels yet
 configs/                     Project and L1 integration contracts
-data_sources/                Candidate source manifest and collection policy
+data_sources/                Frozen-source, extraction and evidence contracts
 docs/                        Plan, integration design and source policy
 logs/                        One accepted workday per log entry
 schemas/                     Annotation and monthly-signal JSON Schemas
-src/document_signal_lab/     Contract validation; no extractor or backtest yet
+src/document_signal_lab/     Contracts, text extraction and evidence selection
 site/                        Future static research page
-tests/                       Day 1 contract tests
+tests/                       Contract, extraction and evidence-catalog tests
 ```
 
 ## Reproduce the source freeze
@@ -100,6 +101,7 @@ tests/                       Day 1 contract tests
 ```bash
 python scripts/freeze_sources.py
 python scripts/extract_text.py
+python scripts/build_evidence_catalog.py
 python -m pytest -q
 ```
 
@@ -110,7 +112,7 @@ ledger, subject to each publisher's terms.
 
 ## Next workday
 
-Build a concise evidence-excerpt catalog from the extracted blocks, using only
-short source quotations with valid section or page locators. Do not classify the
-five signal fields yet and do not start the backtest.
+Create a deterministic, evidence-grounded baseline labeler for the five fields,
+using only the candidate excerpts and explicit rule tables. Do not call an LLM,
+generate prices or start the backtest.
 

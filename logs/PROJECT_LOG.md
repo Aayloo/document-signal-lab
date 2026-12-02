@@ -160,3 +160,48 @@ extracted blocks, using short quotations and valid section/page locators. Do not
 classify the five signal fields, call an LLM, generate prices or start the
 backtest.
 
+## Day 4 — 2026-12-02
+
+**Status:** accepted after evidence-catalog, provenance and exact-offset tests.
+
+### 已完成
+
+- Added a deterministic keyword and sentence-window selector for short evidence.
+- Built `data_sources/evidence_catalog.json` with 77 unique, unlabelled excerpts
+  from all 16 documents.
+- Preserved exact source URL, publication/availability time, block ID, locator,
+  section/page and character offsets for every excerpt.
+- Added excerpt hashes and crossed-document duplicate-quote exclusion.
+- Added the evidence-catalog schema and tests.
+- Did not assign any five-field label value, call an LLM, generate market data
+  or start the backtest.
+
+### 验证结果
+
+- Documents with candidate evidence: **16/16**.
+- Excerpts: **77**; all exact quotes unique.
+- Maximum quote length: **359 characters**.
+- All five topic groups have candidates; `risk_appetite` is sparse at **7**.
+- All local quote offsets match the extracted source blocks exactly.
+- `python -m pytest -q`: **26 tests passed**.
+- Tests validated the catalog schema, unique IDs/quotes/locators, quote hashes,
+  source/extraction/config provenance, all five candidate-topic groups and exact
+  substring offsets against the local block extracts.
+
+### 未完成风险
+
+- Keyword hits are retrieval signals, not validated labels.
+- `risk_appetite` has much thinner evidence than the other four fields; any later
+  mapping must preserve an abstention path.
+- One Federal Reserve statement has only two unique candidates after boilerplate
+  deduplication.
+- Sentence-window selection may omit necessary context from a full section.
+- Human annotation remains required before accuracy or model comparison.
+
+### Day 5 唯一动作
+
+On **2026-12-03**, implement a deterministic rule-table baseline that maps the
+candidate excerpts to the five controlled field labels with evidence pointers and
+explicit `unclear`/`not_mentioned` abstention. Do not call an LLM, generate
+prices or start the backtest.
+

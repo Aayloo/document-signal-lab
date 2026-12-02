@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/document-signal-lab/evidence-catalog.schema.json",
+  "title": "Unlabelled candidate evidence catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_for",
+    "status",
+    "source_manifest_sha256",
+    "extraction_manifest_sha256",
+    "keyword_config_sha256",
+    "classification_status",
+    "raw_text_committed",
+    "selection",
+    "summary",
+    "documents",
+    "excerpts"
+  ],
+  "properties": {
+    "schema_version": {"const": "evidence-catalog-v1"},
+    "generated_for": {"const": "2026-12-02"},
+    "status": {"const": "candidate_excerpts_unlabelled"},
+    "source_manifest_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "extraction_manifest_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "keyword_config_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "classification_status": {"const": "not_started_day4_scope"},
+    "raw_text_committed": {"const": false},
+    "generated_at_utc": {"type": "string", "format": "date-time"},
+    "selection": {
+      "type": "object",
+      "required": [
+        "method",
+        "max_excerpt_chars",
+        "max_excerpts_per_document",
+        "excluded_prefixes"
+      ]
+    },
+    "summary": {"type": "object"},
+    "documents": {"type": "array", "minItems": 16, "maxItems": 16},
+    "excerpts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "excerpt_id",
+          "document_id",
+          "publisher",
+          "source_title",
+          "source_url",
+          "publication_date",
+          "available_at_utc",
+          "block_id",
+          "locator",
+          "section_path",
+          "page",
+          "block_char_start",
+          "block_char_end",
+          "quote",
+          "quote_chars",
+          "quote_sha256",
+          "candidate_topics",
+          "topic_keyword_counts",
+          "selection_method",
+          "label",
+          "classification_status",
+          "human_review_status",
+          "direct_trade_instruction"
+        ],
+        "properties": {
+          "excerpt_id": {"type": "string"},
+          "document_id": {"type": "string"},
+          "publisher": {"type": "string"},
+          "source_title": {"type": "string"},
+          "source_url": {"type": "string", "format": "uri", "pattern": "^https://"},
+          "publication_date": {"type": "string", "format": "date"},
+          "available_at_utc": {"type": "string", "format": "date-time"},
+          "block_id": {"type": "string"},
+          "locator": {"type": "string", "minLength": 2},
+          "section_path": {"type": "string"},
+          "page": {"type": ["integer", "null"], "minimum": 1},
+          "block_char_start": {"type": "integer", "minimum": 0},
+          "block_char_end": {"type": "integer", "minimum": 1},
+          "quote": {"type": "string", "minLength": 40, "maxLength": 360},
+          "quote_chars": {"type": "integer", "minimum": 40, "maximum": 360},
+          "quote_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "candidate_topics": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "market_stance",
+                "inflation_focus",
+                "rate_direction",
+                "risk_appetite",
+                "horizon"
+              ]
+            }
+          },
+          "topic_keyword_counts": {
+            "type": "object",
+            "additionalProperties": {"type": "integer", "minimum": 1}
+          },
+          "selection_method": {"const": "deterministic_keyword_sentence_window"},
+          "label": {"type": "null"},
+          "classification_status": {"const": "not_started_day4_scope"},
+          "human_review_status": {"const": "candidate_unreviewed"},
+          "direct_trade_instruction": {"const": false}
+        }
+      }
+    }
+  }
+}
+
