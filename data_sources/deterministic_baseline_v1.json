@@ -1,0 +1,2040 @@
+{
+  "schema_version": "deterministic-rule-baseline-v1",
+  "generated_for": "2026-12-03",
+  "status": "baseline_complete_unreviewed",
+  "rule_config": "configs/rule_table_v1.json",
+  "rule_config_sha256": "241d87a1c21f3dc5d63a4d21e36f71ebab1742d4a61f279a4d610a15d7a79495",
+  "evidence_catalog": "data_sources/evidence_catalog.json",
+  "evidence_catalog_sha256": "7709002b7823de8e825395247622c6ead05c7f4d0df3db7229e23a4894b951f6",
+  "label_source": "deterministic_rule_table_v1",
+  "human_reference_available": false,
+  "llm_used": false,
+  "direct_trade_instruction": false,
+  "summary": {
+    "documents": 16,
+    "records": 80,
+    "label_distributions": {
+      "market_stance": {
+        "not_mentioned": 1,
+        "risk_off": 1,
+        "risk_on": 2,
+        "unclear": 12
+      },
+      "inflation_focus": {
+        "near_target": 4,
+        "not_mentioned": 1,
+        "unclear": 11
+      },
+      "rate_direction": {
+        "easing": 2,
+        "not_mentioned": 2,
+        "tightening": 1,
+        "unclear": 11
+      },
+      "risk_appetite": {
+        "not_mentioned": 10,
+        "unclear": 6
+      },
+      "horizon": {
+        "0_3_months": 1,
+        "unclear": 15
+      }
+    },
+    "unclear_count": 55,
+    "not_mentioned_count": 14
+  },
+  "records": [
+    {
+      "document_id": "FED_FOMC_20250129",
+      "field": "market_stance",
+      "label": "risk_on",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [
+        "risk_on_activity_expands"
+      ],
+      "label_scores": {
+        "risk_on": 3
+      },
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "FED_FOMC_20250129_E02",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+          "quote_sha256": "48cacd16465e56e2e68286136b7295f601bdc52c3c1357beb2a12a8f6c7a6639",
+          "score": 3
+        }
+      ],
+      "rationale_code": "only_label_with_rule_hits",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_FOMC_20250129",
+      "field": "inflation_focus",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 2,
+      "evidence": [
+        {
+          "excerpt_id": "FED_FOMC_20250129_E01",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 7",
+          "quote_sha256": "d68543d5f476ba5e6997bcfd5a3e7d21aa23735e1f05f7570c57e9e0693a40e8",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_FOMC_20250129_E05",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+          "quote_sha256": "de747518f7b13b0f593084e2543decfbc173253a4ac926cdf9a485f968f57688",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_FOMC_20250129",
+      "field": "rate_direction",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "FED_FOMC_20250129_E04",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 8",
+          "quote_sha256": "70e8840c8fddcbaff56f2f5f103f0468fc6fe2924f077db50cf993f2440ace47",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_FOMC_20250129",
+      "field": "risk_appetite",
+      "label": "not_mentioned",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 0,
+      "evidence": [],
+      "rationale_code": "no_candidate_excerpts_for_topic",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_FOMC_20250129",
+      "field": "horizon",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "FED_FOMC_20250129_E03",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+          "quote_sha256": "677ef9a2f5190934b34f130f6069dfd69edf033942f8d15dae59107937d0608b",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "field": "market_stance",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 3,
+      "evidence": [
+        {
+          "excerpt_id": "FED_MPR_20250620_E01",
+          "locator": "pdf:page 68, block 1",
+          "quote_sha256": "aaa1c048ab6db131cefeb16d75f22a2068a1382c2f1924cd1d4450b1f188eef2",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_MPR_20250620_E02",
+          "locator": "pdf:page 66, block 1",
+          "quote_sha256": "9072a78323b10b9dd841ad4cbe79314d1db25f57cbfbeb28a8f4dc60fb5d8f02",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "field": "inflation_focus",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "FED_MPR_20250620_E01",
+          "locator": "pdf:page 68, block 1",
+          "quote_sha256": "aaa1c048ab6db131cefeb16d75f22a2068a1382c2f1924cd1d4450b1f188eef2",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "field": "rate_direction",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "FED_MPR_20250620_E04",
+          "locator": "pdf:page 71, block 1",
+          "quote_sha256": "2e99baf8293904edc47597b69c3466cfc18e6a00da0b5fdfc6256b1c3a41aa31",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "field": "risk_appetite",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "FED_MPR_20250620_E05",
+          "locator": "pdf:page 48, block 1",
+          "quote_sha256": "e1e69f48b1534618059624d5a88bd67fb9e43f704fd29769134325b33aacc950",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "field": "horizon",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 4,
+      "evidence": [
+        {
+          "excerpt_id": "FED_MPR_20250620_E01",
+          "locator": "pdf:page 68, block 1",
+          "quote_sha256": "aaa1c048ab6db131cefeb16d75f22a2068a1382c2f1924cd1d4450b1f188eef2",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_MPR_20250620_E02",
+          "locator": "pdf:page 66, block 1",
+          "quote_sha256": "9072a78323b10b9dd841ad4cbe79314d1db25f57cbfbeb28a8f4dc60fb5d8f02",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_FOMC_20260429",
+      "field": "market_stance",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 2,
+      "evidence": [
+        {
+          "excerpt_id": "FED_FOMC_20260429_E01",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+          "quote_sha256": "1e627ea2b03fbb0db73d99f5e263aaf5b4a2a94c5f4911fedd6b8b224869c9d4",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_FOMC_20260429_E02",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+          "quote_sha256": "d194bc1e7a07cdd0bf7c303e9d353a420eec0bf5942f474f55864ab3dafe85b5",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_FOMC_20260429",
+      "field": "inflation_focus",
+      "label": "not_mentioned",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 0,
+      "evidence": [],
+      "rationale_code": "no_candidate_excerpts_for_topic",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_FOMC_20260429",
+      "field": "rate_direction",
+      "label": "not_mentioned",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 0,
+      "evidence": [],
+      "rationale_code": "no_candidate_excerpts_for_topic",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_FOMC_20260429",
+      "field": "risk_appetite",
+      "label": "not_mentioned",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 0,
+      "evidence": [],
+      "rationale_code": "no_candidate_excerpts_for_topic",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_FOMC_20260429",
+      "field": "horizon",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "FED_FOMC_20260429_E01",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+          "quote_sha256": "1e627ea2b03fbb0db73d99f5e263aaf5b4a2a94c5f4911fedd6b8b224869c9d4",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "field": "market_stance",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 3,
+      "evidence": [
+        {
+          "excerpt_id": "FED_MPR_20260710_E01",
+          "locator": "pdf:page 64, block 1",
+          "quote_sha256": "453a525d69b42c487b337bd10fcda66b6c54c68db0b3adfcc4cb519692df79e9",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_MPR_20260710_E02",
+          "locator": "pdf:page 62, block 1",
+          "quote_sha256": "9d0fb2272317a13f47d842e183b26be3428ac17d0fd2dbbf3c64b7c96332155e",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "field": "inflation_focus",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 2,
+      "evidence": [
+        {
+          "excerpt_id": "FED_MPR_20260710_E01",
+          "locator": "pdf:page 64, block 1",
+          "quote_sha256": "453a525d69b42c487b337bd10fcda66b6c54c68db0b3adfcc4cb519692df79e9",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_MPR_20260710_E05",
+          "locator": "pdf:page 55, block 1",
+          "quote_sha256": "c48a5f3ff975e596dfd3684a477eb21116a163b679a844e216c1d9f8f89a2062",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "field": "rate_direction",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "FED_MPR_20260710_E03",
+          "locator": "pdf:page 39, block 1",
+          "quote_sha256": "a4ac2345b30c32ba746b13cc1ca4f538468c28f26d171c588991fc53682f8a6c",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "field": "risk_appetite",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "FED_MPR_20260710_E03",
+          "locator": "pdf:page 39, block 1",
+          "quote_sha256": "a4ac2345b30c32ba746b13cc1ca4f538468c28f26d171c588991fc53682f8a6c",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "field": "horizon",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 4,
+      "evidence": [
+        {
+          "excerpt_id": "FED_MPR_20260710_E01",
+          "locator": "pdf:page 64, block 1",
+          "quote_sha256": "453a525d69b42c487b337bd10fcda66b6c54c68db0b3adfcc4cb519692df79e9",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_MPR_20260710_E02",
+          "locator": "pdf:page 62, block 1",
+          "quote_sha256": "9d0fb2272317a13f47d842e183b26be3428ac17d0fd2dbbf3c64b7c96332155e",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202505",
+      "field": "market_stance",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 5,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202505_E01",
+          "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+          "quote_sha256": "c3c295093104a6b6f20e80ce7744627495bbf5752a92dca1bba97188924fa04f",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202505_E02",
+          "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+          "quote_sha256": "819c05bcaed69e05491a7e73e7ce88a8f63a12792875c9a03f9d05ac710ae24b",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202505",
+      "field": "inflation_focus",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202505_E01",
+          "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+          "quote_sha256": "c3c295093104a6b6f20e80ce7744627495bbf5752a92dca1bba97188924fa04f",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202505",
+      "field": "rate_direction",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 4,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202505_E01",
+          "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+          "quote_sha256": "c3c295093104a6b6f20e80ce7744627495bbf5752a92dca1bba97188924fa04f",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202505_E02",
+          "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+          "quote_sha256": "819c05bcaed69e05491a7e73e7ce88a8f63a12792875c9a03f9d05ac710ae24b",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202505",
+      "field": "risk_appetite",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202505_E03",
+          "locator": "html:div.section > 4 Non-bank financial sector > 4.2 Liquidity mismatches and increasing leverage in parts of the investment fund sector > Chart 4.4 > block 326",
+          "quote_sha256": "8d6f94bd738692744e583b742766d168ac348c11406cd2359810d9edf611b8ba",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202505",
+      "field": "horizon",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 2,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202505_E02",
+          "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+          "quote_sha256": "819c05bcaed69e05491a7e73e7ce88a8f63a12792875c9a03f9d05ac710ae24b",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202505_E04",
+          "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > Chart 4 > block 43",
+          "quote_sha256": "b0f2c3c4ae747638ed7e3ea82474078b9e1981129d92018ad3a5206b27b2dd75",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202511",
+      "field": "market_stance",
+      "label": "risk_on",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [
+        "risk_on_recession_probability_declined"
+      ],
+      "label_scores": {
+        "risk_on": 3
+      },
+      "topic_excerpt_count": 3,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202511_E05",
+          "locator": "html:div.section > 2 Financial markets > 2.2 Compressed risk pricing in equity and corporate bond markets > block 171",
+          "quote_sha256": "14699e20442583edb20599f9c4c5ba9966c542af86f3e146c8ac812aa04d0327",
+          "score": 3
+        }
+      ],
+      "rationale_code": "only_label_with_rule_hits",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202511",
+      "field": "inflation_focus",
+      "label": "near_target",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [
+        "infl_near_2pct"
+      ],
+      "label_scores": {
+        "near_target": 1
+      },
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202511_E03",
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Some fiscal paths may raise debt sustainability concerns > Chart 1.4 > block 87",
+          "quote_sha256": "c6465cb7307095fa4bec93b8f2c1fba81992bcbd2b8d639dc87e373fcbf0a1c2",
+          "score": 1
+        }
+      ],
+      "rationale_code": "only_label_with_rule_hits",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202511",
+      "field": "rate_direction",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 4,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202511_E01",
+          "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > block 10",
+          "quote_sha256": "99c766bfc2cd88378c781efc4edaca8c39ebf02ceb6196be4bf30cf44326b756",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202511_E02",
+          "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > Chart 1 > block 17",
+          "quote_sha256": "58b1effb91acfb80aa7a67d7097f928dde5e33c25c00fd4c58a7f2ffb011b8f7",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202511",
+      "field": "risk_appetite",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202511_E02",
+          "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > Chart 1 > block 17",
+          "quote_sha256": "58b1effb91acfb80aa7a67d7097f928dde5e33c25c00fd4c58a7f2ffb011b8f7",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202511",
+      "field": "horizon",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202511_E04",
+          "locator": "html:div.section > 3 Euro area banking sector > 3.1 An improving near-term outlook for banking sector profitability, although some downside risks remain > Chart 3.3 > block 232",
+          "quote_sha256": "273a201847140be487d08b37ad75e071535164ede4ab55548928285f4d795432",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202605",
+      "field": "market_stance",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 3,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202605_E02",
+          "locator": "html:div.section > Overview > Vulnerabilities among non-banks, including those active in private markets, could amplify financial market stress > Chart 3 > block 37",
+          "quote_sha256": "6c134dd54c066b97bf174a141297f2858a7f669d99aadcf33f46b5b889935e70",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202605_E03",
+          "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+          "quote_sha256": "d778fd20ba5d50f432e8ebec3dd7c9e24d714e0b489154d58b1add3635113344",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202605",
+      "field": "inflation_focus",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 4,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202605_E01",
+          "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+          "quote_sha256": "45573a53b694223975e59a7892cbf7757fc528246597799789d8d15dbef71a1b",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202605_E03",
+          "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+          "quote_sha256": "d778fd20ba5d50f432e8ebec3dd7c9e24d714e0b489154d58b1add3635113344",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202605",
+      "field": "rate_direction",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 4,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202605_E01",
+          "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+          "quote_sha256": "45573a53b694223975e59a7892cbf7757fc528246597799789d8d15dbef71a1b",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202605_E03",
+          "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+          "quote_sha256": "d778fd20ba5d50f432e8ebec3dd7c9e24d714e0b489154d58b1add3635113344",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202605",
+      "field": "risk_appetite",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202605_E02",
+          "locator": "html:div.section > Overview > Vulnerabilities among non-banks, including those active in private markets, could amplify financial market stress > Chart 3 > block 37",
+          "quote_sha256": "6c134dd54c066b97bf174a141297f2858a7f669d99aadcf33f46b5b889935e70",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202605",
+      "field": "horizon",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 2,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202605_E01",
+          "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+          "quote_sha256": "45573a53b694223975e59a7892cbf7757fc528246597799789d8d15dbef71a1b",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202605_E04",
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Trade fragmentation and energy supply disruptions are clouding the outlook for the euro area > Chart 1.1 > block 62",
+          "quote_sha256": "76f0c245931f83933cff6f6e31d47391157e19a514ff0edc2253214d3ddca778",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "field": "market_stance",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 2,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202611_E01",
+          "locator": "html:div.section > 2 Financial markets > Box 2 Unwinding of corporate spread compression: implications for euro area market repricing > block 165",
+          "quote_sha256": "7661bf8e04451814388e882508fda441317aadf91b0ac94dc0c2f91bd32d833a",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202611_E05",
+          "locator": "html:div.section > 3 Euro area banking sector > 3.1 The near-term outlook for bank profitability is still positive, but wide cross-country differences remain > Chart 3.2 > block 229",
+          "quote_sha256": "354c7ab2ce6ff468819ee41bc5e7f3dbeef0c7e17c861f373ce830e97698dc55",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "field": "inflation_focus",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202611_E01",
+          "locator": "html:div.section > 2 Financial markets > Box 2 Unwinding of corporate spread compression: implications for euro area market repricing > block 165",
+          "quote_sha256": "7661bf8e04451814388e882508fda441317aadf91b0ac94dc0c2f91bd32d833a",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "field": "rate_direction",
+      "label": "tightening",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [
+        "rate_tighten_hike",
+        "rate_tighten_hikes_ahead"
+      ],
+      "label_scores": {
+        "tightening": 5
+      },
+      "topic_excerpt_count": 2,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202611_E03",
+          "locator": "html:div.section > Overview > The financial stability outlook is clouded by risks from AI valuations, fiscal imbalances and geoeconomic tensions > block 11",
+          "quote_sha256": "27d82ba245e5ee325b1560be3dd05f18926d38e1bbe7d9d99d4d69667dd631b7",
+          "score": 2
+        }
+      ],
+      "rationale_code": "only_label_with_rule_hits",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "field": "risk_appetite",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 2,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202611_E02",
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Risks of global spillovers are adding to fiscal challenges > Chart 1.3 > block 77",
+          "quote_sha256": "93f3efcd4e8f1485a5c8683afa5d5947d376f98b35a38ebca15128f0d857cdd2",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202611_E04",
+          "locator": "html:div.section > 4 Non-bank financial sector > 4.4 A macroprudential lens is needed across the NBFI policy framework to protect market liquidity in times of stress > block 375",
+          "quote_sha256": "abe5ddd6f6bfa1ef146c123454299801afaba2f8fee709dd30ffc3dbd4349737",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "field": "horizon",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 2,
+      "evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202611_E02",
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Risks of global spillovers are adding to fiscal challenges > Chart 1.3 > block 77",
+          "quote_sha256": "93f3efcd4e8f1485a5c8683afa5d5947d376f98b35a38ebca15128f0d857cdd2",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202611_E05",
+          "locator": "html:div.section > 3 Euro area banking sector > 3.1 The near-term outlook for bank profitability is still positive, but wide cross-country differences remain > Chart 3.2 > block 229",
+          "quote_sha256": "354c7ab2ce6ff468819ee41bc5e7f3dbeef0c7e17c861f373ce830e97698dc55",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20250129",
+      "field": "market_stance",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 2,
+      "evidence": [
+        {
+          "excerpt_id": "BOC_MPR_20250129_E01",
+          "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 16",
+          "quote_sha256": "4f4a8d7634d13ea55c1d224fd6b9a3a144d2de91c63db0c1d8e278911004f70a",
+          "score": 0
+        },
+        {
+          "excerpt_id": "BOC_MPR_20250129_E04",
+          "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 15",
+          "quote_sha256": "fc1a3344596a98cd1bd5a90ce91f85fbdfb2dac227b0fc2b33f66263dc362e3b",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20250129",
+      "field": "inflation_focus",
+      "label": "near_target",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [
+        "infl_near_2pct"
+      ],
+      "label_scores": {
+        "near_target": 2
+      },
+      "topic_excerpt_count": 3,
+      "evidence": [
+        {
+          "excerpt_id": "BOC_MPR_20250129_E01",
+          "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 16",
+          "quote_sha256": "4f4a8d7634d13ea55c1d224fd6b9a3a144d2de91c63db0c1d8e278911004f70a",
+          "score": 1
+        },
+        {
+          "excerpt_id": "BOC_MPR_20250129_E03",
+          "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 12",
+          "quote_sha256": "d2fa63934239dfa46690d51f8fc29eee59bcdbc32f23024b6d386589d089d618",
+          "score": 1
+        }
+      ],
+      "rationale_code": "only_label_with_rule_hits",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20250129",
+      "field": "rate_direction",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "BOC_MPR_20250129_E02",
+          "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 11",
+          "quote_sha256": "7659e4f10059c5547d88a633f1724d5128f5099531258c3a2b8d6d0c2bda2035",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20250129",
+      "field": "risk_appetite",
+      "label": "not_mentioned",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 0,
+      "evidence": [],
+      "rationale_code": "no_candidate_excerpts_for_topic",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20250129",
+      "field": "horizon",
+      "label": "0_3_months",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [
+        "horizon_short_near_term"
+      ],
+      "label_scores": {
+        "0_3_months": 2
+      },
+      "topic_excerpt_count": 4,
+      "evidence": [
+        {
+          "excerpt_id": "BOC_MPR_20250129_E04",
+          "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 15",
+          "quote_sha256": "fc1a3344596a98cd1bd5a90ce91f85fbdfb2dac227b0fc2b33f66263dc362e3b",
+          "score": 2
+        }
+      ],
+      "rationale_code": "only_label_with_rule_hits",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20250416",
+      "field": "market_stance",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "BOC_MPR_20250416_E03",
+          "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Risks > block 15",
+          "quote_sha256": "0ed8306ece6c79a42118907db82f418ca830580e0992bd56b2a854a9f5ced2ab",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20250416",
+      "field": "inflation_focus",
+      "label": "near_target",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [
+        "infl_near_2pct"
+      ],
+      "label_scores": {
+        "near_target": 1
+      },
+      "topic_excerpt_count": 3,
+      "evidence": [
+        {
+          "excerpt_id": "BOC_MPR_20250416_E01",
+          "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Current conditions > block 7",
+          "quote_sha256": "95a74726c5e78f7fe0be9950f8c8ac9ef2c87cb5ce81645dea703066b5ff9d3b",
+          "score": 1
+        }
+      ],
+      "rationale_code": "only_label_with_rule_hits",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20250416",
+      "field": "rate_direction",
+      "label": "easing",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [
+        "rate_ease_cut"
+      ],
+      "label_scores": {
+        "easing": 2
+      },
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "BOC_MPR_20250416_E01",
+          "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Current conditions > block 7",
+          "quote_sha256": "95a74726c5e78f7fe0be9950f8c8ac9ef2c87cb5ce81645dea703066b5ff9d3b",
+          "score": 2
+        }
+      ],
+      "rationale_code": "only_label_with_rule_hits",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20250416",
+      "field": "risk_appetite",
+      "label": "not_mentioned",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 0,
+      "evidence": [],
+      "rationale_code": "no_candidate_excerpts_for_topic",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20250416",
+      "field": "horizon",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "BOC_MPR_20250416_E02",
+          "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Outlook > block 11",
+          "quote_sha256": "3fcd0b1ffc1a067b6c19dc18e55133cf620748b83638085977e0f6e59cf17b6f",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20251029",
+      "field": "market_stance",
+      "label": "not_mentioned",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 0,
+      "evidence": [],
+      "rationale_code": "no_candidate_excerpts_for_topic",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20251029",
+      "field": "inflation_focus",
+      "label": "near_target",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [
+        "infl_near_2pct"
+      ],
+      "label_scores": {
+        "near_target": 2
+      },
+      "topic_excerpt_count": 5,
+      "evidence": [
+        {
+          "excerpt_id": "BOC_MPR_20251029_E01",
+          "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Outlook > block 11",
+          "quote_sha256": "b6d9bbc081c2d7885566d0783b25b44efe73558222ff0bee3d701f05004588e9",
+          "score": 1
+        },
+        {
+          "excerpt_id": "BOC_MPR_20251029_E02",
+          "locator": "html:main#main-content > Monetary Policy Report—October 2025 > In focus > Assessing underlying inflation > block 20",
+          "quote_sha256": "bee21f2c5e858babe1e4223cd417ef331b55df10f8708d32dba1fd6495bfe879",
+          "score": 1
+        }
+      ],
+      "rationale_code": "only_label_with_rule_hits",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20251029",
+      "field": "rate_direction",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "BOC_MPR_20251029_E02",
+          "locator": "html:main#main-content > Monetary Policy Report—October 2025 > In focus > Assessing underlying inflation > block 20",
+          "quote_sha256": "bee21f2c5e858babe1e4223cd417ef331b55df10f8708d32dba1fd6495bfe879",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20251029",
+      "field": "risk_appetite",
+      "label": "not_mentioned",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 0,
+      "evidence": [],
+      "rationale_code": "no_candidate_excerpts_for_topic",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20251029",
+      "field": "horizon",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 2,
+      "evidence": [
+        {
+          "excerpt_id": "BOC_MPR_20251029_E01",
+          "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Outlook > block 11",
+          "quote_sha256": "b6d9bbc081c2d7885566d0783b25b44efe73558222ff0bee3d701f05004588e9",
+          "score": 0
+        },
+        {
+          "excerpt_id": "BOC_MPR_20251029_E03",
+          "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Projections > block 15",
+          "quote_sha256": "fd340d6e35d577f8158ea8be332822e8e4729c37b05df0c3cd39f6c85a9dbe6f",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20260429",
+      "field": "market_stance",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 2,
+      "evidence": [
+        {
+          "excerpt_id": "BOC_MPR_20260429_E02",
+          "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Outlook > block 11",
+          "quote_sha256": "2d6e60c5b83ea252961195f42933e6372d9521afe4741422138d86501764a2ee",
+          "score": 0
+        },
+        {
+          "excerpt_id": "BOC_MPR_20260429_E04",
+          "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Tariff and other assumptions > block 9",
+          "quote_sha256": "b27364d0215f7a162501a285b81f20f330e7eb48c33bc1da9f6d9e63f47cac41",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20260429",
+      "field": "inflation_focus",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 3,
+      "evidence": [
+        {
+          "excerpt_id": "BOC_MPR_20260429_E01",
+          "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Overview > block 5",
+          "quote_sha256": "ff7f3da595724e64c023bf6acb1c4d64d9a6d192670d9c5b52221609d0c48748",
+          "score": 0
+        },
+        {
+          "excerpt_id": "BOC_MPR_20260429_E03",
+          "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Current conditions > block 7",
+          "quote_sha256": "32944d9a6c2015a50e8c23d144ec4675b4b794a3600c1404cb94039f8ef30db9",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20260429",
+      "field": "rate_direction",
+      "label": "not_mentioned",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 0,
+      "evidence": [],
+      "rationale_code": "no_candidate_excerpts_for_topic",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20260429",
+      "field": "risk_appetite",
+      "label": "not_mentioned",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 0,
+      "evidence": [],
+      "rationale_code": "no_candidate_excerpts_for_topic",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "BOC_MPR_20260429",
+      "field": "horizon",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "BOC_MPR_20260429_E01",
+          "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Overview > block 5",
+          "quote_sha256": "ff7f3da595724e64c023bf6acb1c4d64d9a6d192670d9c5b52221609d0c48748",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20250708",
+      "field": "market_stance",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 3,
+      "evidence": [
+        {
+          "excerpt_id": "RBA_MPD_20250708_E01",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The outlook remains uncertain. > block 9",
+          "quote_sha256": "e5cba8921d54b4fa019952a6cfc94cf7ee549a2ed81a3e8485b0da40cd99b39e",
+          "score": 0
+        },
+        {
+          "excerpt_id": "RBA_MPD_20250708_E03",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The outlook remains uncertain. > block 6",
+          "quote_sha256": "7c74027260f0c0fcea759306ffdb7c51d067c8ded5875da741e16811aaf7d47b",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20250708",
+      "field": "inflation_focus",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 3,
+      "evidence": [
+        {
+          "excerpt_id": "RBA_MPD_20250708_E01",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The outlook remains uncertain. > block 9",
+          "quote_sha256": "e5cba8921d54b4fa019952a6cfc94cf7ee549a2ed81a3e8485b0da40cd99b39e",
+          "score": 0
+        },
+        {
+          "excerpt_id": "RBA_MPD_20250708_E02",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Inflation has continued to moderate. > block 4",
+          "quote_sha256": "c0b151e126a49973bd99d915abce8dbb56dec828fa820e031d73442331388018",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20250708",
+      "field": "rate_direction",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "RBA_MPD_20250708_E02",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Inflation has continued to moderate. > block 4",
+          "quote_sha256": "c0b151e126a49973bd99d915abce8dbb56dec828fa820e031d73442331388018",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20250708",
+      "field": "risk_appetite",
+      "label": "not_mentioned",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 0,
+      "evidence": [],
+      "rationale_code": "no_candidate_excerpts_for_topic",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20250708",
+      "field": "horizon",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 4,
+      "evidence": [
+        {
+          "excerpt_id": "RBA_MPD_20250708_E01",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The outlook remains uncertain. > block 9",
+          "quote_sha256": "e5cba8921d54b4fa019952a6cfc94cf7ee549a2ed81a3e8485b0da40cd99b39e",
+          "score": 0
+        },
+        {
+          "excerpt_id": "RBA_MPD_20250708_E03",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The outlook remains uncertain. > block 6",
+          "quote_sha256": "7c74027260f0c0fcea759306ffdb7c51d067c8ded5875da741e16811aaf7d47b",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20250930",
+      "field": "market_stance",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 2,
+      "evidence": [
+        {
+          "excerpt_id": "RBA_MPD_20250930_E03",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+          "quote_sha256": "af0622639f214c1732e3d59f22834279f6830526736ed8058a90a3ea739370f7",
+          "score": 0
+        },
+        {
+          "excerpt_id": "RBA_MPD_20250930_E04",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Domestic economic activity is recovering but the outlook remains uncertain. > block 6",
+          "quote_sha256": "f94b27ecc67dad86485d5efcc9b93ec53da5c202bc089fdcf553ded338bae2e6",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20250930",
+      "field": "inflation_focus",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "RBA_MPD_20250930_E02",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The decline in underlying inflation has slowed. > block 4",
+          "quote_sha256": "c1100c15e27228120b666e169c22ec3389d125a0daa890add60f807bf70627a4",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20250930",
+      "field": "rate_direction",
+      "label": "easing",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [
+        "rate_ease_policy"
+      ],
+      "label_scores": {
+        "easing": 2
+      },
+      "topic_excerpt_count": 2,
+      "evidence": [
+        {
+          "excerpt_id": "RBA_MPD_20250930_E01",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Domestic economic activity is recovering but the outlook remains uncertain. > block 10",
+          "quote_sha256": "bef1ac604791a98c06f18c9cffc3da1eceee698ba6c16f4b0e3d3bf8278ead8b",
+          "score": 2
+        }
+      ],
+      "rationale_code": "only_label_with_rule_hits",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20250930",
+      "field": "risk_appetite",
+      "label": "not_mentioned",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 0,
+      "evidence": [],
+      "rationale_code": "no_candidate_excerpts_for_topic",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20250930",
+      "field": "horizon",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 3,
+      "evidence": [
+        {
+          "excerpt_id": "RBA_MPD_20250930_E01",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Domestic economic activity is recovering but the outlook remains uncertain. > block 10",
+          "quote_sha256": "bef1ac604791a98c06f18c9cffc3da1eceee698ba6c16f4b0e3d3bf8278ead8b",
+          "score": 0
+        },
+        {
+          "excerpt_id": "RBA_MPD_20250930_E03",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+          "quote_sha256": "af0622639f214c1732e3d59f22834279f6830526736ed8058a90a3ea739370f7",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20260203",
+      "field": "market_stance",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 3,
+      "evidence": [
+        {
+          "excerpt_id": "RBA_MPD_20260203_E01",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 6",
+          "quote_sha256": "e5864ef74f7f2c4b2e661134ad2277e4a9bf5ad94e442ae6c0122aa8f1ac03e9",
+          "score": 0
+        },
+        {
+          "excerpt_id": "RBA_MPD_20260203_E02",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+          "quote_sha256": "a9a79260aa9bd823fa992a576f2aeba57345c29796f30983838d1cba0d6a88a9",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20260203",
+      "field": "inflation_focus",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 3,
+      "evidence": [
+        {
+          "excerpt_id": "RBA_MPD_20260203_E01",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 6",
+          "quote_sha256": "e5864ef74f7f2c4b2e661134ad2277e4a9bf5ad94e442ae6c0122aa8f1ac03e9",
+          "score": 0
+        },
+        {
+          "excerpt_id": "RBA_MPD_20260203_E04",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 8",
+          "quote_sha256": "d6fdc9cd0e926606a460ae899cf182e61a99db4f8029c071741099bd10ed9a79",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20260203",
+      "field": "rate_direction",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 2,
+      "evidence": [
+        {
+          "excerpt_id": "RBA_MPD_20260203_E01",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 6",
+          "quote_sha256": "e5864ef74f7f2c4b2e661134ad2277e4a9bf5ad94e442ae6c0122aa8f1ac03e9",
+          "score": 0
+        },
+        {
+          "excerpt_id": "RBA_MPD_20260203_E02",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+          "quote_sha256": "a9a79260aa9bd823fa992a576f2aeba57345c29796f30983838d1cba0d6a88a9",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20260203",
+      "field": "risk_appetite",
+      "label": "not_mentioned",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 0,
+      "evidence": [],
+      "rationale_code": "no_candidate_excerpts_for_topic",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20260203",
+      "field": "horizon",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 3,
+      "evidence": [
+        {
+          "excerpt_id": "RBA_MPD_20260203_E01",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 6",
+          "quote_sha256": "e5864ef74f7f2c4b2e661134ad2277e4a9bf5ad94e442ae6c0122aa8f1ac03e9",
+          "score": 0
+        },
+        {
+          "excerpt_id": "RBA_MPD_20260203_E03",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 5",
+          "quote_sha256": "3cdaf71c3d34f0c68fc99f322438fa86c49cf6636b36e4be5e5e7c0f30edf9cf",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20260811",
+      "field": "market_stance",
+      "label": "risk_off",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [
+        "risk_off_conditions_tightened"
+      ],
+      "label_scores": {
+        "risk_off": 2
+      },
+      "topic_excerpt_count": 3,
+      "evidence": [
+        {
+          "excerpt_id": "RBA_MPD_20260811_E05",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+          "quote_sha256": "a406ae8d85d311ce343ac4ebeeaefd2d7ce85ec8de1afd4db609d00c7880512f",
+          "score": 2
+        }
+      ],
+      "rationale_code": "only_label_with_rule_hits",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20260811",
+      "field": "inflation_focus",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 4,
+      "evidence": [
+        {
+          "excerpt_id": "RBA_MPD_20260811_E01",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 5",
+          "quote_sha256": "f370c3770c45e6fde61ee626d0e3704bf578eee461a47802ed15bfe18362f94e",
+          "score": 0
+        },
+        {
+          "excerpt_id": "RBA_MPD_20260811_E02",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 8",
+          "quote_sha256": "2575ab411b58343e1566abbe63883a6f2f0bc4b855e430853f8d6a48d04efdad",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20260811",
+      "field": "rate_direction",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "RBA_MPD_20260811_E02",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 8",
+          "quote_sha256": "2575ab411b58343e1566abbe63883a6f2f0bc4b855e430853f8d6a48d04efdad",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20260811",
+      "field": "risk_appetite",
+      "label": "not_mentioned",
+      "confidence": "medium",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 0,
+      "evidence": [],
+      "rationale_code": "no_candidate_excerpts_for_topic",
+      "direct_trade_instruction": false
+    },
+    {
+      "document_id": "RBA_MPD_20260811",
+      "field": "horizon",
+      "label": "unclear",
+      "confidence": "low",
+      "label_source": "deterministic_rule_table_v1",
+      "basis": "candidate_excerpts_not_full_document",
+      "classification_status": "baseline_only_unreviewed",
+      "human_review_status": "not_reviewed",
+      "rule_ids": [],
+      "label_scores": {},
+      "topic_excerpt_count": 1,
+      "evidence": [
+        {
+          "excerpt_id": "RBA_MPD_20260811_E01",
+          "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 5",
+          "quote_sha256": "f370c3770c45e6fde61ee626d0e3704bf578eee461a47802ed15bfe18362f94e",
+          "score": 0
+        }
+      ],
+      "rationale_code": "topic_present_without_specific_label_rule_hit",
+      "direct_trade_instruction": false
+    }
+  ],
+  "generated_at_utc": "2026-12-03T02:04:13.069101Z"
+}

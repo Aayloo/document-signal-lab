@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/document-signal-lab/deterministic-baseline.schema.json",
+  "title": "Deterministic evidence-rule baseline",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_for",
+    "status",
+    "rule_config",
+    "rule_config_sha256",
+    "evidence_catalog",
+    "evidence_catalog_sha256",
+    "label_source",
+    "human_reference_available",
+    "llm_used",
+    "direct_trade_instruction",
+    "summary",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {"const": "deterministic-rule-baseline-v1"},
+    "generated_for": {"const": "2026-12-03"},
+    "status": {"const": "baseline_complete_unreviewed"},
+    "rule_config": {"type": "string"},
+    "rule_config_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "evidence_catalog": {"type": "string"},
+    "evidence_catalog_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "label_source": {"const": "deterministic_rule_table_v1"},
+    "human_reference_available": {"const": false},
+    "llm_used": {"const": false},
+    "direct_trade_instruction": {"const": false},
+    "generated_at_utc": {"type": "string", "format": "date-time"},
+    "summary": {"type": "object"},
+    "records": {
+      "type": "array",
+      "minItems": 80,
+      "maxItems": 80,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "document_id",
+          "field",
+          "label",
+          "confidence",
+          "label_source",
+          "basis",
+          "classification_status",
+          "human_review_status",
+          "rule_ids",
+          "label_scores",
+          "topic_excerpt_count",
+          "evidence",
+          "rationale_code",
+          "direct_trade_instruction"
+        ],
+        "properties": {
+          "document_id": {"type": "string"},
+          "field": {
+            "enum": [
+              "market_stance",
+              "inflation_focus",
+              "rate_direction",
+              "risk_appetite",
+              "horizon"
+            ]
+          },
+          "label": {
+            "enum": [
+              "risk_on",
+              "neutral",
+              "risk_off",
+              "mixed",
+              "unclear",
+              "not_mentioned",
+              "above_target",
+              "near_target",
+              "below_target",
+              "easing",
+              "hold",
+              "tightening",
+              "increase",
+              "maintain",
+              "reduce",
+              "0_3_months",
+              "3_12_months",
+              "over_12_months"
+            ]
+          },
+          "confidence": {"enum": ["high", "medium", "low"]},
+          "label_source": {"const": "deterministic_rule_table_v1"},
+          "basis": {"const": "candidate_excerpts_not_full_document"},
+          "classification_status": {"const": "baseline_only_unreviewed"},
+          "human_review_status": {"const": "not_reviewed"},
+          "rule_ids": {"type": "array", "items": {"type": "string"}},
+          "label_scores": {
+            "type": "object",
+            "additionalProperties": {"type": "integer", "minimum": 1}
+          },
+          "topic_excerpt_count": {"type": "integer", "minimum": 0},
+          "evidence": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["excerpt_id", "locator", "quote_sha256", "score"],
+              "properties": {
+                "excerpt_id": {"type": "string"},
+                "locator": {"type": "string"},
+                "quote_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                "score": {"type": "integer", "minimum": 0}
+              }
+            }
+          },
+          "rationale_code": {"type": "string"},
+          "direct_trade_instruction": {"const": false}
+        }
+      }
+    }
+  }
+}
+

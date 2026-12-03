@@ -205,3 +205,50 @@ candidate excerpts to the five controlled field labels with evidence pointers an
 explicit `unclear`/`not_mentioned` abstention. Do not call an LLM, generate
 prices or start the backtest.
 
+## Day 5 — 2026-12-03
+
+**Status:** accepted after deterministic-baseline and provenance tests.
+
+### 已完成
+
+- Added a frozen rule table for all five controlled fields.
+- Produced 80 document-field baseline records across 16 documents.
+- Attached controlled labels or explicit `unclear`/`not_mentioned` abstention,
+  confidence, rule IDs, scores and one or two candidate-evidence pointers.
+- Marked every record `baseline_only_unreviewed`; no human ground truth is
+  claimed.
+- Removed ambiguous generic `recession` and `tightening` rules after evidence
+  review, before any human label or market-result evaluation.
+- Did not call an LLM, generate prices or start the backtest.
+
+### 验证结果
+
+- Records: **80**; unique document-field pairs: **80**.
+- Non-abstained labels: **11**.
+- `unclear`: **55**; `not_mentioned`: **14**.
+- Confidence: **23 medium, 57 low, 0 high**.
+- Evidence links point to **61 unique candidate excerpts**.
+- Rule, catalog and document-field evidence checks pass.
+- `python -m pytest -q`: **33 tests passed**.
+- Tests validated schema, allowed field-specific labels, deterministic
+  reproducibility, evidence-to-catalog reconciliation and preserved abstention
+  counts.
+
+### 未完成风险
+
+- This is a rule baseline, not human annotation or extraction accuracy.
+- Only 11/80 records receive a non-abstained label; downstream monthly signals
+  will be sparse.
+- `risk_appetite` receives no directional baseline label from the current
+  excerpts and must remain `unclear`/`not_mentioned`.
+- Candidate evidence can represent market commentary rather than the
+  publisher's own policy intention.
+- Human annotation and adjudication are required before any evaluation claim.
+
+### Day 6 唯一动作
+
+On **2026-12-04**, manually annotate the first eight frozen documents across the
+five controlled fields, recording exact evidence locators, confidence and
+adjudication notes without looking at portfolio returns. Do not call an LLM,
+generate prices or start the backtest.
+

@@ -12,10 +12,10 @@ models can produce trading calls. A document can only produce a categorical
 view with a source locator, an availability timestamp, and a human review state.
 Portfolio weights are computed later by deterministic code.
 
-## Current status: Day 4 accepted
+## Current status: Day 5 accepted
 
 The project has completed its contracts, source-freeze and text-structure
-stages, plus its unlabelled evidence shortlist:
+stages, its unlabelled evidence shortlist, and a deterministic baseline:
 
 - a frozen set of 16 public documents from four official publishers;
 - URLs, byte counts, SHA-256 values and local-only retention rules;
@@ -28,12 +28,13 @@ stages, plus its unlabelled evidence shortlist:
 - structure-preserving HTML/PDF extraction with section or page locators;
 - a parser-coverage audit for all 16 documents;
 - 77 short candidate-evidence excerpts with exact locators and hashes;
+- 80 document-field baseline records with explicit abstention;
 - contract tests and a project log.
 
 The two PDFs expose a text layer in the Day 2 probe, so they will use a PDF
-parser rather than OCR. No five-field label value is assigned yet, no LLM call
-exists, and no backtest has been run. There are therefore no
-extraction-accuracy, PnL, or real-money claims.
+parser rather than OCR. The five-field records are deterministic machine
+baselines, not human ground truth. No LLM call exists and no backtest has been
+run. There are therefore no extraction-accuracy, PnL, or real-money claims.
 
 ## Decision question
 
@@ -102,6 +103,7 @@ tests/                       Contract, extraction and evidence-catalog tests
 python scripts/freeze_sources.py
 python scripts/extract_text.py
 python scripts/build_evidence_catalog.py
+python scripts/build_rule_baseline.py
 python -m pytest -q
 ```
 
@@ -112,7 +114,7 @@ ledger, subject to each publisher's terms.
 
 ## Next workday
 
-Create a deterministic, evidence-grounded baseline labeler for the five fields,
-using only the candidate excerpts and explicit rule tables. Do not call an LLM,
-generate prices or start the backtest.
+Create the first human annotation batch for eight documents and record
+adjudication notes against the frozen deterministic baseline. Do not call an
+LLM, generate prices or start the backtest.
 
