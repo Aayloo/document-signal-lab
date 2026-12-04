@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/document-signal-lab/annotation-batch.schema.json",
+  "title": "Document Signal Lab annotation batch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "batch_id",
+    "generated_at_utc",
+    "review_mode",
+    "reviewer_id",
+    "human_reviewed",
+    "baseline_visible",
+    "independent_of_baseline",
+    "intended_use",
+    "status",
+    "decisions_sha256",
+    "source_manifest_sha256",
+    "extraction_manifest_sha256",
+    "evidence_catalog_sha256",
+    "baseline_sha256",
+    "documents"
+  ],
+  "properties": {
+    "schema_version": {"const": "annotation-batch-v1"},
+    "batch_id": {"const": "batch_01_first_8"},
+    "generated_at_utc": {"type": "string", "format": "date-time"},
+    "review_mode": {"const": "agent_assisted_source_review"},
+    "reviewer_id": {"const": "codex-assisted-source-review-v1"},
+    "human_reviewed": {"const": false},
+    "baseline_visible": {"const": true},
+    "independent_of_baseline": {"const": false},
+    "intended_use": {"const": "provisional_reference_pending_independent_human_review"},
+    "status": {"const": "provisional_review_pending_independent_human_review"},
+    "decisions_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "source_manifest_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "extraction_manifest_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "evidence_catalog_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "baseline_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "documents": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8
+    }
+  }
+}
+

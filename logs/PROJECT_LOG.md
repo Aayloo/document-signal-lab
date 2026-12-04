@@ -252,3 +252,48 @@ five controlled fields, recording exact evidence locators, confidence and
 adjudication notes without looking at portfolio returns. Do not call an LLM,
 generate prices or start the backtest.
 
+## Day 6 — 2026-12-04
+
+**Status:** accepted after annotation-schema and evidence-locator tests.
+
+### 已完成
+
+- Reviewed the first eight frozen documents and recorded 40 document-field
+  annotations.
+- Attached controlled labels, confidence, rationale and exact source evidence to
+  every field.
+- Added batch-level provenance linking the decisions to the source, extraction,
+  evidence and deterministic-baseline artifacts.
+- Preserved an explicit review caveat: this is an **agent-assisted source
+  review** with baseline visibility, not independent human gold.
+- Did not call an LLM, generate prices or start the backtest.
+
+### 验证结果
+
+- Documents: **8**; document-field records: **40**.
+- Evidence-backed records: **40**.
+- Confidence: **11 high, 19 medium, 10 low**.
+- Explicit abstention: **15**.
+- Every non-absence quote matches the cited local text block exactly.
+- Every absence record has a full-document screening locator.
+- `python -m pytest -q`: **39 tests passed**.
+- Tests validated both batch and per-document schemas, review-provenance
+  caveats, source/config hashes, document scope, five-field coverage and exact
+  evidence quotations against local text blocks.
+
+### 未完成风险
+
+- This batch is not independent human annotation because the baseline was
+  visible before review.
+- All eight `risk_appetite` records are `not_mentioned`; the source set does not
+  state portfolio risk preferences.
+- The first eight documents are concentrated in the Federal Reserve and ECB.
+- Provisional labels can be compared with the baseline, but agreement must not
+  be presented as human accuracy.
+
+### Day 7 唯一动作
+
+On **2026-12-07**, build the baseline-versus-provisional-review evaluation
+harness with per-field agreement, confusion matrices, confidence strata and an
+error taxonomy. Do not call an LLM, generate prices or start the backtest.
+

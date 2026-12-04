@@ -1,0 +1,315 @@
+{
+  "version": "annotation-decisions-v1",
+  "batch_id": "batch_01_first_8",
+  "review_mode": "agent_assisted_source_review",
+  "reviewer_id": "codex-assisted-source-review-v1",
+  "baseline_visible": true,
+  "independent_of_baseline": false,
+  "intended_use": "provisional_reference_pending_independent_human_review",
+  "documents": [
+    {
+      "document_id": "FED_FOMC_20250129",
+      "review_notes": "Statement-level review. No portfolio appetite or explicit signal-validity horizon is stated.",
+      "fields": {
+        "market_stance": {
+          "label": "risk_on",
+          "confidence": "medium",
+          "rationale": "Activity is expanding at a solid pace and labor-market conditions remain solid.",
+          "evidence": [{"block_id": "FED_FOMC_20250129_B00004", "match_text": "economic activity has continued to expand at a solid pace"}]
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "rationale": "The statement explicitly says inflation remains somewhat elevated.",
+          "evidence": [{"block_id": "FED_FOMC_20250129_B00004", "match_text": "Inflation remains somewhat elevated"}]
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "rationale": "The Committee maintained the federal funds target range.",
+          "evidence": [{"block_id": "FED_FOMC_20250129_B00006", "match_text": "maintain the target range for the federal funds rate"}]
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "rationale": "The statement describes economic and policy risks but does not state a portfolio risk-appetite preference.",
+          "evidence": [{"absence_locator": "full-document screening: portfolio risk appetite"}]
+        },
+        "horizon": {
+          "label": "unclear",
+          "confidence": "low",
+          "rationale": "The Committee discusses timing and the evolving outlook without a measurable horizon.",
+          "evidence": [{"block_id": "FED_FOMC_20250129_B00006", "match_text": "extent and timing of additional adjustments"}]
+        }
+      }
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "review_notes": "Report-level review using the summary and policy-strategy statements.",
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "confidence": "medium",
+          "rationale": "Labor-market conditions are solid, but growth paused and household and business sentiment declined.",
+          "evidence": [
+            {"block_id": "FED_MPR_20250620_B00008", "match_text": "The labor market is in solid shape"},
+            {"block_id": "FED_MPR_20250620_B00008", "match_text": "measures of household and business sentiment have declined"}
+          ]
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "rationale": "Inflation moderated but remained somewhat elevated.",
+          "evidence": [{"block_id": "FED_MPR_20250620_B00008", "match_text": "Inflation has continued to moderate this year, though it remains somewhat elevated"}]
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "rationale": "The FOMC maintained the target range and described the stance as positioned to wait.",
+          "evidence": [{"block_id": "FED_MPR_20250620_B00008", "match_text": "maintained the target range for the federal funds rate"}]
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "rationale": "The report discusses financial vulnerabilities but makes no stated portfolio risk-appetite choice.",
+          "evidence": [{"absence_locator": "full-document screening: portfolio risk appetite"}]
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "confidence": "medium",
+          "rationale": "Policy decisions are explicitly tied to the medium-term outlook.",
+          "evidence": [{"block_id": "FED_MPR_20250620_B00006", "match_text": "its medium-term outlook"}]
+        }
+      }
+    },
+    {
+      "document_id": "FED_FOMC_20260429",
+      "review_notes": "Statement-level review. Dissents concern policy timing and bias, not an asserted portfolio risk appetite.",
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "confidence": "medium",
+          "rationale": "Activity is expanding at a solid pace, but uncertainty is described as high.",
+          "evidence": [
+            {"block_id": "FED_FOMC_20260429_B00004", "match_text": "economic activity has been expanding at a solid pace"},
+            {"block_id": "FED_FOMC_20260429_B00005", "match_text": "high level of uncertainty about the economic outlook"}
+          ]
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "rationale": "The statement explicitly says inflation is elevated.",
+          "evidence": [{"block_id": "FED_FOMC_20260429_B00004", "match_text": "Inflation is elevated"}]
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "medium",
+          "rationale": "The Committee maintained the target range, despite dissents over timing and bias.",
+          "evidence": [{"block_id": "FED_FOMC_20260429_B00006", "match_text": "maintain the target range for the federal funds rate"}]
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "rationale": "The statement contains no explicit portfolio risk-appetite preference.",
+          "evidence": [{"absence_locator": "full-document screening: portfolio risk appetite"}]
+        },
+        "horizon": {
+          "label": "unclear",
+          "confidence": "low",
+          "rationale": "Timing is discussed without a measurable horizon.",
+          "evidence": [{"block_id": "FED_FOMC_20260429_B00006", "match_text": "extent and timing of additional adjustments"}]
+        }
+      }
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "review_notes": "Report-level review using the summary and monetary-policy strategy section.",
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "confidence": "medium",
+          "rationale": "Activity is solid, but inflation is elevated and uncertainty remains material.",
+          "evidence": [{"block_id": "FED_MPR_20260710_B00007", "match_text": "economic activity is expanding at a solid pace"}]
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "rationale": "Inflation is described as elevated relative to the 2 percent objective.",
+          "evidence": [{"block_id": "FED_MPR_20260710_B00007", "match_text": "Inflation has risen this year and remains elevated"}]
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "rationale": "The FOMC maintained the target range through the report period.",
+          "evidence": [{"block_id": "FED_MPR_20260710_B00007", "match_text": "maintained the target range for the federal funds rate"}]
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "rationale": "Financial vulnerabilities are discussed without a stated portfolio risk-appetite choice.",
+          "evidence": [{"absence_locator": "full-document screening: portfolio risk appetite"}]
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "confidence": "medium",
+          "rationale": "The policy decision is tied to the medium-term outlook.",
+          "evidence": [{"block_id": "FED_MPR_20260710_B00005", "match_text": "its medium-term outlook"}]
+        }
+      }
+    },
+    {
+      "document_id": "ECB_FSR_202505",
+      "review_notes": "Financial-stability report review. It describes risks and conditions rather than an allocation recommendation.",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "high",
+          "rationale": "The report highlights weak conditions, deteriorating credit risk and downside risks after a major uncertainty shock.",
+          "evidence": [
+            {"excerpt_id": "ECB_FSR_202505_E02"},
+            {"excerpt_id": "ECB_FSR_202505_E04"}
+          ]
+        },
+        "inflation_focus": {
+          "label": "unclear",
+          "confidence": "low",
+          "rationale": "The report says trade tensions could affect inflation but does not establish a directional inflation regime.",
+          "evidence": [{"excerpt_id": "ECB_FSR_202505_E01"}]
+        },
+        "rate_direction": {
+          "label": "easing",
+          "confidence": "low",
+          "rationale": "The report refers to easing monetary policy supporting commercial real estate, without specifying a future policy path.",
+          "evidence": [{"block_id": "ECB_FSR_202505_B00026", "match_text": "easing monetary policy"}]
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "rationale": "The report discusses risk sentiment and vulnerabilities but states no portfolio risk-appetite choice.",
+          "evidence": [{"absence_locator": "full-document screening: portfolio risk appetite"}]
+        },
+        "horizon": {
+          "label": "unclear",
+          "confidence": "low",
+          "rationale": "The report discusses current vulnerabilities and tail events without a single signal-validity horizon.",
+          "evidence": [{"excerpt_id": "ECB_FSR_202505_E05"}]
+        }
+      }
+    },
+    {
+      "document_id": "ECB_FSR_202511",
+      "review_notes": "Financial-stability report review using the overview and macro-financial sections.",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "high",
+          "rationale": "Vulnerabilities remain elevated and risk sentiment could deteriorate again.",
+          "evidence": [{"block_id": "ECB_FSR_202511_B00054", "match_text": "risk sentiment could deteriorate again"}]
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "confidence": "medium",
+          "rationale": "Inflation is described as stabilising around the ECB's 2 percent target.",
+          "evidence": [{"excerpt_id": "ECB_FSR_202511_E03"}]
+        },
+        "rate_direction": {
+          "label": "easing",
+          "confidence": "low",
+          "rationale": "The report cites expectations that US policy rates will fall sharply; the directional signal is market-based rather than an ECB decision.",
+          "evidence": [{"excerpt_id": "ECB_FSR_202511_E05"}]
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "rationale": "The report identifies leverage and liquidity vulnerabilities but states no portfolio risk-appetite preference.",
+          "evidence": [{"absence_locator": "full-document screening: portfolio risk appetite"}]
+        },
+        "horizon": {
+          "label": "unclear",
+          "confidence": "low",
+          "rationale": "Near- and longer-term risks are discussed without one document-level validity horizon.",
+          "evidence": [{"excerpt_id": "ECB_FSR_202511_E04"}]
+        }
+      }
+    },
+    {
+      "document_id": "ECB_FSR_202605",
+      "review_notes": "Financial-stability report review after an acute geopolitical and energy shock.",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "high",
+          "rationale": "The report is shaped by acute geopolitical stress, downside growth risks and possible abrupt market sell-offs.",
+          "evidence": [
+            {"excerpt_id": "ECB_FSR_202605_E02"},
+            {"excerpt_id": "ECB_FSR_202605_E04"}
+          ]
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "medium",
+          "rationale": "Risks are described as tilted to the upside for inflation after the energy shock.",
+          "evidence": [{"excerpt_id": "ECB_FSR_202605_E04"}]
+        },
+        "rate_direction": {
+          "label": "unclear",
+          "confidence": "low",
+          "rationale": "The report discusses consequences of higher rates but does not state one expected policy direction.",
+          "evidence": [{"excerpt_id": "ECB_FSR_202605_E03"}]
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "rationale": "The report warns about leverage and liquidity but states no portfolio risk-appetite preference.",
+          "evidence": [{"absence_locator": "full-document screening: portfolio risk appetite"}]
+        },
+        "horizon": {
+          "label": "unclear",
+          "confidence": "low",
+          "rationale": "The severity and duration of the fallout are explicitly uncertain.",
+          "evidence": [{"excerpt_id": "ECB_FSR_202605_E01"}]
+        }
+      }
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "review_notes": "Financial-stability report review combining near-term bank resilience with structural vulnerabilities.",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "high",
+          "rationale": "Financial-stability vulnerabilities remain high across AI valuations, sovereign risk and geopolitics.",
+          "evidence": [{"block_id": "ECB_FSR_202611_B00052", "match_text": "risks from AI valuations, sovereigns and geoeconomic tensions"}]
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "medium",
+          "rationale": "Energy and food price surges are adding to inflationary pressures.",
+          "evidence": [{"block_id": "ECB_FSR_202611_B00058", "match_text": "driving energy and food price surges, adding to inflationary pressures"}]
+        },
+        "rate_direction": {
+          "label": "tightening",
+          "confidence": "medium",
+          "rationale": "The report states that major central banks have been tightening and market participants expect further hikes.",
+          "evidence": [{"excerpt_id": "ECB_FSR_202611_E03"}]
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "rationale": "The report discusses risk premia and exposures but states no portfolio risk-appetite preference.",
+          "evidence": [{"absence_locator": "full-document screening: portfolio risk appetite"}]
+        },
+        "horizon": {
+          "label": "mixed",
+          "confidence": "low",
+          "rationale": "The report combines a near-term profitability outlook with longer-term structural challenges.",
+          "evidence": [
+            {"excerpt_id": "ECB_FSR_202611_E05"},
+            {"block_id": "ECB_FSR_202611_B00053", "match_text": "cross-cutting structural challenges"}
+          ]
+        }
+      }
+    }
+  ]
+}
+
