@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/document-signal-lab/baseline-evaluation.schema.json",
+  "title": "Baseline versus provisional reference evaluation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_for",
+    "status",
+    "metric_interpretation",
+    "baseline_sha256",
+    "reference_batch_sha256",
+    "reference_provenance",
+    "summary",
+    "fields",
+    "confusion_matrices",
+    "confidence_strata",
+    "errors",
+    "comparisons"
+  ],
+  "properties": {
+    "schema_version": {"const": "baseline-evaluation-v1"},
+    "generated_for": {"const": "2026-12-07"},
+    "status": {"const": "pilot_evaluation_complete"},
+    "metric_interpretation": {
+      "const": "agreement_with_provisional_agent_assisted_reference_not_human_accuracy"
+    },
+    "baseline_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "reference_batch_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "reference_provenance": {
+      "type": "object",
+      "required": [
+        "review_mode",
+        "human_reviewed",
+        "baseline_visible",
+        "independent_of_baseline",
+        "status"
+      ],
+      "properties": {
+        "review_mode": {"const": "agent_assisted_source_review"},
+        "human_reviewed": {"const": false},
+        "baseline_visible": {"const": true},
+        "independent_of_baseline": {"const": false},
+        "status": {"const": "provisional_review_pending_independent_human_review"}
+      }
+    },
+    "generated_at_utc": {"type": "string", "format": "date-time"},
+    "summary": {"type": "object"},
+    "fields": {"type": "object"},
+    "confusion_matrices": {"type": "object"},
+    "confidence_strata": {"type": "object"},
+    "errors": {"type": "array"},
+    "comparisons": {
+      "type": "array",
+      "minItems": 40,
+      "maxItems": 40
+    }
+  }
+}
+

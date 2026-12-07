@@ -1,0 +1,2448 @@
+{
+  "schema_version": "baseline-evaluation-v1",
+  "generated_for": "2026-12-07",
+  "status": "pilot_evaluation_complete",
+  "metric_interpretation": "agreement_with_provisional_agent_assisted_reference_not_human_accuracy",
+  "baseline_sha256": "01a71de4ce8ef7a29f394e6cad9292f77fc5634e49c617ae8e60a1902c3f3423",
+  "reference_batch_sha256": "7e8f359e74d64a51402f9a3702d884ab5592b2e690409999c5eabd6887e2d5af",
+  "reference_provenance": {
+    "review_mode": "agent_assisted_source_review",
+    "human_reviewed": false,
+    "baseline_visible": true,
+    "independent_of_baseline": false,
+    "status": "provisional_review_pending_independent_human_review"
+  },
+  "summary": {
+    "documents": 8,
+    "comparisons": 40,
+    "agreements": 12,
+    "agreement_rate": 0.3,
+    "macro_average_field_agreement": 0.3,
+    "cohen_kappa": 0.1642,
+    "baseline_specific_count": 4,
+    "reference_specific_count": 25,
+    "error_categories": {
+      "abstention_state_mismatch": 6,
+      "baseline_abstention_missed_reference_label": 21,
+      "conflicting_specific_labels": 1
+    }
+  },
+  "fields": {
+    "market_stance": {
+      "n": 8,
+      "agreement_count": 1,
+      "agreement_rate": 0.125,
+      "baseline_specific_count": 2,
+      "reference_specific_count": 8,
+      "both_abstain_count": 0,
+      "cohen_kappa": 0.0968,
+      "error_categories": {
+        "baseline_abstention_missed_reference_label": 6,
+        "conflicting_specific_labels": 1
+      }
+    },
+    "inflation_focus": {
+      "n": 8,
+      "agreement_count": 2,
+      "agreement_rate": 0.25,
+      "baseline_specific_count": 1,
+      "reference_specific_count": 7,
+      "both_abstain_count": 1,
+      "cohen_kappa": 0.1579,
+      "error_categories": {
+        "baseline_abstention_missed_reference_label": 6
+      }
+    },
+    "rate_direction": {
+      "n": 8,
+      "agreement_count": 2,
+      "agreement_rate": 0.25,
+      "baseline_specific_count": 1,
+      "reference_specific_count": 7,
+      "both_abstain_count": 1,
+      "cohen_kappa": 0.1579,
+      "error_categories": {
+        "baseline_abstention_missed_reference_label": 6
+      }
+    },
+    "risk_appetite": {
+      "n": 8,
+      "agreement_count": 2,
+      "agreement_rate": 0.25,
+      "baseline_specific_count": 0,
+      "reference_specific_count": 0,
+      "both_abstain_count": 8,
+      "cohen_kappa": 0.0,
+      "error_categories": {
+        "abstention_state_mismatch": 6
+      }
+    },
+    "horizon": {
+      "n": 8,
+      "agreement_count": 5,
+      "agreement_rate": 0.625,
+      "baseline_specific_count": 0,
+      "reference_specific_count": 3,
+      "both_abstain_count": 5,
+      "cohen_kappa": 0.0,
+      "error_categories": {
+        "baseline_abstention_missed_reference_label": 3
+      }
+    }
+  },
+  "confusion_matrices": {
+    "market_stance": {
+      "risk_on": {
+        "risk_on": 1,
+        "neutral": 0,
+        "risk_off": 1,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "neutral": {
+        "risk_on": 0,
+        "neutral": 0,
+        "risk_off": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "risk_off": {
+        "risk_on": 0,
+        "neutral": 0,
+        "risk_off": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "mixed": {
+        "risk_on": 0,
+        "neutral": 0,
+        "risk_off": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "unclear": {
+        "risk_on": 0,
+        "neutral": 0,
+        "risk_off": 3,
+        "mixed": 3,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "not_mentioned": {
+        "risk_on": 0,
+        "neutral": 0,
+        "risk_off": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      }
+    },
+    "inflation_focus": {
+      "above_target": {
+        "above_target": 0,
+        "near_target": 0,
+        "below_target": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "near_target": {
+        "above_target": 0,
+        "near_target": 1,
+        "below_target": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "below_target": {
+        "above_target": 0,
+        "near_target": 0,
+        "below_target": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "mixed": {
+        "above_target": 0,
+        "near_target": 0,
+        "below_target": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "unclear": {
+        "above_target": 5,
+        "near_target": 0,
+        "below_target": 0,
+        "mixed": 0,
+        "unclear": 1,
+        "not_mentioned": 0
+      },
+      "not_mentioned": {
+        "above_target": 1,
+        "near_target": 0,
+        "below_target": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      }
+    },
+    "rate_direction": {
+      "easing": {
+        "easing": 0,
+        "hold": 0,
+        "tightening": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "hold": {
+        "easing": 0,
+        "hold": 0,
+        "tightening": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "tightening": {
+        "easing": 0,
+        "hold": 0,
+        "tightening": 1,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "mixed": {
+        "easing": 0,
+        "hold": 0,
+        "tightening": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "unclear": {
+        "easing": 2,
+        "hold": 3,
+        "tightening": 0,
+        "mixed": 0,
+        "unclear": 1,
+        "not_mentioned": 0
+      },
+      "not_mentioned": {
+        "easing": 0,
+        "hold": 1,
+        "tightening": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      }
+    },
+    "risk_appetite": {
+      "increase": {
+        "increase": 0,
+        "maintain": 0,
+        "reduce": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "maintain": {
+        "increase": 0,
+        "maintain": 0,
+        "reduce": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "reduce": {
+        "increase": 0,
+        "maintain": 0,
+        "reduce": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "mixed": {
+        "increase": 0,
+        "maintain": 0,
+        "reduce": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "unclear": {
+        "increase": 0,
+        "maintain": 0,
+        "reduce": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 6
+      },
+      "not_mentioned": {
+        "increase": 0,
+        "maintain": 0,
+        "reduce": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 2
+      }
+    },
+    "horizon": {
+      "0_3_months": {
+        "0_3_months": 0,
+        "3_12_months": 0,
+        "over_12_months": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "3_12_months": {
+        "0_3_months": 0,
+        "3_12_months": 0,
+        "over_12_months": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "over_12_months": {
+        "0_3_months": 0,
+        "3_12_months": 0,
+        "over_12_months": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "mixed": {
+        "0_3_months": 0,
+        "3_12_months": 0,
+        "over_12_months": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      },
+      "unclear": {
+        "0_3_months": 0,
+        "3_12_months": 2,
+        "over_12_months": 0,
+        "mixed": 1,
+        "unclear": 5,
+        "not_mentioned": 0
+      },
+      "not_mentioned": {
+        "0_3_months": 0,
+        "3_12_months": 0,
+        "over_12_months": 0,
+        "mixed": 0,
+        "unclear": 0,
+        "not_mentioned": 0
+      }
+    }
+  },
+  "confidence_strata": {
+    "reference": {
+      "high": {
+        "n": 11,
+        "agreement_count": 0,
+        "agreement_rate": 0.0,
+        "error_categories": {
+          "baseline_abstention_missed_reference_label": 10,
+          "conflicting_specific_labels": 1
+        }
+      },
+      "medium": {
+        "n": 19,
+        "agreement_count": 5,
+        "agreement_rate": 0.2632,
+        "error_categories": {
+          "abstention_state_mismatch": 6,
+          "baseline_abstention_missed_reference_label": 8
+        }
+      },
+      "low": {
+        "n": 10,
+        "agreement_count": 7,
+        "agreement_rate": 0.7,
+        "error_categories": {
+          "baseline_abstention_missed_reference_label": 3
+        }
+      }
+    },
+    "baseline": {
+      "high": {
+        "n": 0,
+        "agreement_count": 0,
+        "agreement_rate": 0.0,
+        "error_categories": {}
+      },
+      "medium": {
+        "n": 7,
+        "agreement_count": 4,
+        "agreement_rate": 0.5714,
+        "error_categories": {
+          "baseline_abstention_missed_reference_label": 2,
+          "conflicting_specific_labels": 1
+        }
+      },
+      "low": {
+        "n": 33,
+        "agreement_count": 8,
+        "agreement_rate": 0.2424,
+        "error_categories": {
+          "abstention_state_mismatch": 6,
+          "baseline_abstention_missed_reference_label": 19
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "document_id": "ECB_FSR_202505",
+      "field": "market_stance",
+      "baseline_label": "unclear",
+      "reference_label": "risk_off",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report highlights weak conditions, deteriorating credit risk and downside risks after a major uncertainty shock.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202505_E01",
+          "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+          "quote_sha256": "c3c295093104a6b6f20e80ce7744627495bbf5752a92dca1bba97188924fa04f",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202505_E02",
+          "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+          "quote_sha256": "819c05bcaed69e05491a7e73e7ce88a8f63a12792875c9a03f9d05ac710ae24b",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+          "quote": "That said, the credit risk outlook for corporate and household portfolios remains tilted to the downside, given weak macro-financial conditions, the lagged impact of high interest rates on borrowers and escalating trade tensions.",
+          "quote_is_exact": true
+        },
+        {
+          "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > Chart 4 > block 43",
+          "quote": "However, weak economic conditions, coupled with rising protectionism and trade policy uncertainty, have led to a deteriorating credit risk outlook, exposing the NBFI sector to revaluation losses from unexpected downgrades and increasing default risk.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202505",
+      "field": "rate_direction",
+      "baseline_label": "unclear",
+      "reference_label": "easing",
+      "baseline_confidence": "low",
+      "reference_confidence": "low",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report refers to easing monetary policy supporting commercial real estate, without specifying a future policy path.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202505_E01",
+          "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+          "quote_sha256": "c3c295093104a6b6f20e80ce7744627495bbf5752a92dca1bba97188924fa04f",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202505_E02",
+          "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+          "quote_sha256": "819c05bcaed69e05491a7e73e7ce88a8f63a12792875c9a03f9d05ac710ae24b",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > Overview > Stretched valuations and declining non-bank liquidity make markets prone to further outsized reactions > block 26",
+          "quote": "n in euro area commercial real estate (CRE) markets appears to be bottoming out as recent price corrections have reduced broader overvaluation, while easing monetary policy has strengthened confidence in CRE markets to some extent ( Section 1.5 ). That said, downside risks prevail, as the sector continues to be challenged by structural factors such as lower demand for office space and for non-prime and non-energy efficient properties – which is a",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202505",
+      "field": "risk_appetite",
+      "baseline_label": "unclear",
+      "reference_label": "not_mentioned",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "abstention_state_mismatch",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report discusses risk sentiment and vulnerabilities but states no portfolio risk-appetite choice.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202505_E03",
+          "locator": "html:div.section > 4 Non-bank financial sector > 4.2 Liquidity mismatches and increasing leverage in parts of the investment fund sector > Chart 4.4 > block 326",
+          "quote_sha256": "8d6f94bd738692744e583b742766d168ac348c11406cd2359810d9edf611b8ba",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "full-document screening: portfolio risk appetite",
+          "quote": null,
+          "quote_is_exact": false
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202511",
+      "field": "market_stance",
+      "baseline_label": "risk_on",
+      "reference_label": "risk_off",
+      "baseline_confidence": "medium",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "conflicting_specific_labels",
+      "baseline_rationale_code": "only_label_with_rule_hits",
+      "reference_rationale": "Vulnerabilities remain elevated and risk sentiment could deteriorate again.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202511_E05",
+          "locator": "html:div.section > 2 Financial markets > 2.2 Compressed risk pricing in equity and corporate bond markets > block 171",
+          "quote_sha256": "14699e20442583edb20599f9c4c5ba9966c542af86f3e146c8ac812aa04d0327",
+          "score": 3
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > block 54",
+          "quote": "Additionally, it is possible that risk sentiment could deteriorate again as some risky asset valuations remain high, with relatively benign pricing seemingly at odds with prevailing uncertainties about macro-financial and geoeconomic conditions.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202511",
+      "field": "rate_direction",
+      "baseline_label": "unclear",
+      "reference_label": "easing",
+      "baseline_confidence": "low",
+      "reference_confidence": "low",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report cites expectations that US policy rates will fall sharply; the directional signal is market-based rather than an ECB decision.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202511_E01",
+          "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > block 10",
+          "quote_sha256": "99c766bfc2cd88378c781efc4edaca8c39ebf02ceb6196be4bf30cf44326b756",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202511_E02",
+          "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > Chart 1 > block 17",
+          "quote_sha256": "58b1effb91acfb80aa7a67d7097f928dde5e33c25c00fd4c58a7f2ffb011b8f7",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > 2 Financial markets > 2.2 Compressed risk pricing in equity and corporate bond markets > block 171",
+          "quote": "In the United States, policy rates are expected to fall sharply and the end of quantitative tightening has been announced, while the probability of recession has recently declined.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202511",
+      "field": "risk_appetite",
+      "baseline_label": "unclear",
+      "reference_label": "not_mentioned",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "abstention_state_mismatch",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report identifies leverage and liquidity vulnerabilities but states no portfolio risk-appetite preference.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202511_E02",
+          "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > Chart 1 > block 17",
+          "quote_sha256": "58b1effb91acfb80aa7a67d7097f928dde5e33c25c00fd4c58a7f2ffb011b8f7",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "full-document screening: portfolio risk appetite",
+          "quote": null,
+          "quote_is_exact": false
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202605",
+      "field": "inflation_focus",
+      "baseline_label": "unclear",
+      "reference_label": "above_target",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Risks are described as tilted to the upside for inflation after the energy shock.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202605_E01",
+          "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+          "quote_sha256": "45573a53b694223975e59a7892cbf7757fc528246597799789d8d15dbef71a1b",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202605_E03",
+          "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+          "quote_sha256": "d778fd20ba5d50f432e8ebec3dd7c9e24d714e0b489154d58b1add3635113344",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Trade fragmentation and energy supply disruptions are clouding the outlook for the euro area > Chart 1.1 > block 62",
+          "quote": "This baseline projection now appears increasingly benign, however, with risks tilted to the upside for inflation and to the downside for growth.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202605",
+      "field": "market_stance",
+      "baseline_label": "unclear",
+      "reference_label": "risk_off",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report is shaped by acute geopolitical stress, downside growth risks and possible abrupt market sell-offs.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202605_E02",
+          "locator": "html:div.section > Overview > Vulnerabilities among non-banks, including those active in private markets, could amplify financial market stress > Chart 3 > block 37",
+          "quote_sha256": "6c134dd54c066b97bf174a141297f2858a7f669d99aadcf33f46b5b889935e70",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202605_E03",
+          "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+          "quote_sha256": "d778fd20ba5d50f432e8ebec3dd7c9e24d714e0b489154d58b1add3635113344",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > Overview > Vulnerabilities among non-banks, including those active in private markets, could amplify financial market stress > Chart 3 > block 37",
+          "quote": "Inadequate liquidity buffers in times of heightened volatility ( Chart 3 , panel c) and liquidity mismatch in open-ended investment funds, especially in corporate bond and private credit funds, could exacerbate market volatility in times of stress through procyclical selling.",
+          "quote_is_exact": true
+        },
+        {
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Trade fragmentation and energy supply disruptions are clouding the outlook for the euro area > Chart 1.1 > block 62",
+          "quote": "This baseline projection now appears increasingly benign, however, with risks tilted to the upside for inflation and to the downside for growth.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202605",
+      "field": "risk_appetite",
+      "baseline_label": "unclear",
+      "reference_label": "not_mentioned",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "abstention_state_mismatch",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report warns about leverage and liquidity but states no portfolio risk-appetite preference.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202605_E02",
+          "locator": "html:div.section > Overview > Vulnerabilities among non-banks, including those active in private markets, could amplify financial market stress > Chart 3 > block 37",
+          "quote_sha256": "6c134dd54c066b97bf174a141297f2858a7f669d99aadcf33f46b5b889935e70",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "full-document screening: portfolio risk appetite",
+          "quote": null,
+          "quote_is_exact": false
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "field": "horizon",
+      "baseline_label": "unclear",
+      "reference_label": "mixed",
+      "baseline_confidence": "low",
+      "reference_confidence": "low",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report combines a near-term profitability outlook with longer-term structural challenges.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202611_E02",
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Risks of global spillovers are adding to fiscal challenges > Chart 1.3 > block 77",
+          "quote_sha256": "93f3efcd4e8f1485a5c8683afa5d5947d376f98b35a38ebca15128f0d857cdd2",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202611_E05",
+          "locator": "html:div.section > 3 Euro area banking sector > 3.1 The near-term outlook for bank profitability is still positive, but wide cross-country differences remain > Chart 3.2 > block 229",
+          "quote_sha256": "354c7ab2ce6ff468819ee41bc5e7f3dbeef0c7e17c861f373ce830e97698dc55",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > 3 Euro area banking sector > 3.1 The near-term outlook for bank profitability is still positive, but wide cross-country differences remain > Chart 3.2 > block 229",
+          "quote": "Analyst projections suggest a positive outlook for near-term profitability, but some downside risks remain.",
+          "quote_is_exact": true
+        },
+        {
+          "locator": "html:div.section > Overview > Financial stability vulnerabilities remain high, with risks from AI valuations, sovereigns and geopolitics looming > block 53",
+          "quote": "In addition, several cross-cutting structural challenges remain critical for financial stability, with the potential to amplify existing cyclical vulnerabilities.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "field": "inflation_focus",
+      "baseline_label": "unclear",
+      "reference_label": "above_target",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Energy and food price surges are adding to inflationary pressures.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202611_E01",
+          "locator": "html:div.section > 2 Financial markets > Box 2 Unwinding of corporate spread compression: implications for euro area market repricing > block 165",
+          "quote_sha256": "7661bf8e04451814388e882508fda441317aadf91b0ac94dc0c2f91bd32d833a",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Euro area economy balances resilience and headwinds > Chart 1.1 > block 58",
+          "quote": "Geopolitical conflicts and extreme weather events are driving energy and food price surges, adding to inflationary pressures and dragging on euro area economic activity",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "field": "market_stance",
+      "baseline_label": "unclear",
+      "reference_label": "risk_off",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Financial-stability vulnerabilities remain high across AI valuations, sovereign risk and geopolitics.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202611_E01",
+          "locator": "html:div.section > 2 Financial markets > Box 2 Unwinding of corporate spread compression: implications for euro area market repricing > block 165",
+          "quote_sha256": "7661bf8e04451814388e882508fda441317aadf91b0ac94dc0c2f91bd32d833a",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202611_E05",
+          "locator": "html:div.section > 3 Euro area banking sector > 3.1 The near-term outlook for bank profitability is still positive, but wide cross-country differences remain > Chart 3.2 > block 229",
+          "quote_sha256": "354c7ab2ce6ff468819ee41bc5e7f3dbeef0c7e17c861f373ce830e97698dc55",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > Overview > Financial stability vulnerabilities remain high, with risks from AI valuations, sovereigns and geopolitics looming > block 52",
+          "quote": "All in all, risks from AI valuations, sovereigns and geoeconomic tensions and are weighing on the outlook for euro area financial stability.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "field": "risk_appetite",
+      "baseline_label": "unclear",
+      "reference_label": "not_mentioned",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "abstention_state_mismatch",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report discusses risk premia and exposures but states no portfolio risk-appetite preference.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202611_E02",
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Risks of global spillovers are adding to fiscal challenges > Chart 1.3 > block 77",
+          "quote_sha256": "93f3efcd4e8f1485a5c8683afa5d5947d376f98b35a38ebca15128f0d857cdd2",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202611_E04",
+          "locator": "html:div.section > 4 Non-bank financial sector > 4.4 A macroprudential lens is needed across the NBFI policy framework to protect market liquidity in times of stress > block 375",
+          "quote_sha256": "abe5ddd6f6bfa1ef146c123454299801afaba2f8fee709dd30ffc3dbd4349737",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "full-document screening: portfolio risk appetite",
+          "quote": null,
+          "quote_is_exact": false
+        }
+      ]
+    },
+    {
+      "document_id": "FED_FOMC_20250129",
+      "field": "inflation_focus",
+      "baseline_label": "unclear",
+      "reference_label": "above_target",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The statement explicitly says inflation remains somewhat elevated.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_FOMC_20250129_E01",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 7",
+          "quote_sha256": "d68543d5f476ba5e6997bcfd5a3e7d21aa23735e1f05f7570c57e9e0693a40e8",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_FOMC_20250129_E05",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+          "quote_sha256": "de747518f7b13b0f593084e2543decfbc173253a4ac926cdf9a485f968f57688",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+          "quote": "Inflation remains somewhat elevated.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_FOMC_20250129",
+      "field": "rate_direction",
+      "baseline_label": "unclear",
+      "reference_label": "hold",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The Committee maintained the federal funds target range.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_FOMC_20250129_E04",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 8",
+          "quote_sha256": "70e8840c8fddcbaff56f2f5f103f0468fc6fe2924f077db50cf993f2440ace47",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+          "quote": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 4-1/4 to 4-1/2 percent.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_FOMC_20260429",
+      "field": "inflation_focus",
+      "baseline_label": "not_mentioned",
+      "reference_label": "above_target",
+      "baseline_confidence": "medium",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+      "reference_rationale": "The statement explicitly says inflation is elevated.",
+      "baseline_evidence": [],
+      "reference_evidence": [
+        {
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+          "quote": "Inflation is elevated, in part reflecting the recent increase in global energy prices.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_FOMC_20260429",
+      "field": "market_stance",
+      "baseline_label": "unclear",
+      "reference_label": "mixed",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Activity is expanding at a solid pace, but uncertainty is described as high.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_FOMC_20260429_E01",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+          "quote_sha256": "1e627ea2b03fbb0db73d99f5e263aaf5b4a2a94c5f4911fedd6b8b224869c9d4",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_FOMC_20260429_E02",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+          "quote_sha256": "d194bc1e7a07cdd0bf7c303e9d353a420eec0bf5942f474f55864ab3dafe85b5",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+          "quote": "Recent indicators suggest that economic activity has been expanding at a solid pace.",
+          "quote_is_exact": true
+        },
+        {
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+          "quote": "Developments in the Middle East are contributing to a high level of uncertainty about the economic outlook.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_FOMC_20260429",
+      "field": "rate_direction",
+      "baseline_label": "not_mentioned",
+      "reference_label": "hold",
+      "baseline_confidence": "medium",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+      "reference_rationale": "The Committee maintained the target range, despite dissents over timing and bias.",
+      "baseline_evidence": [],
+      "reference_evidence": [
+        {
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+          "quote": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 3‑1/2 to 3‑3/4 percent.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "field": "horizon",
+      "baseline_label": "unclear",
+      "reference_label": "3_12_months",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Policy decisions are explicitly tied to the medium-term outlook.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20250620_E01",
+          "locator": "pdf:page 68, block 1",
+          "quote_sha256": "aaa1c048ab6db131cefeb16d75f22a2068a1382c2f1924cd1d4450b1f188eef2",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_MPR_20250620_E02",
+          "locator": "pdf:page 66, block 1",
+          "quote_sha256": "9072a78323b10b9dd841ad4cbe79314d1db25f57cbfbeb28a8f4dc60fb5d8f02",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "pdf:page 8, block 1",
+          "quote": "Therefore, the Committee’s policy decisions reflect its longer-run goals, its medium-term outlook, and its assessments of the balance of risks, including risks to the financial system that could impede the attainment of the Committee’s goals.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "field": "inflation_focus",
+      "baseline_label": "unclear",
+      "reference_label": "above_target",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Inflation moderated but remained somewhat elevated.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20250620_E01",
+          "locator": "pdf:page 68, block 1",
+          "quote_sha256": "aaa1c048ab6db131cefeb16d75f22a2068a1382c2f1924cd1d4450b1f188eef2",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "pdf:page 11, block 1",
+          "quote": "1 Inflation has continued to moderate this year, though it remains somewhat elevated.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "field": "market_stance",
+      "baseline_label": "unclear",
+      "reference_label": "mixed",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Labor-market conditions are solid, but growth paused and household and business sentiment declined.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20250620_E01",
+          "locator": "pdf:page 68, block 1",
+          "quote_sha256": "aaa1c048ab6db131cefeb16d75f22a2068a1382c2f1924cd1d4450b1f188eef2",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_MPR_20250620_E02",
+          "locator": "pdf:page 66, block 1",
+          "quote_sha256": "9072a78323b10b9dd841ad4cbe79314d1db25f57cbfbeb28a8f4dc60fb5d8f02",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "pdf:page 11, block 1",
+          "quote": "The labor market is in solid shape, with a moderate pace of job gains so far this year and the unemploy- ment rate at a low level.",
+          "quote_is_exact": true
+        },
+        {
+          "locator": "pdf:page 11, block 1",
+          "quote": "However, measures of household and business sentiment have declined this year amid concerns about the effects of higher tariffs on inflation and employment as well as heightened uncertainty about the economic outlook.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "field": "rate_direction",
+      "baseline_label": "unclear",
+      "reference_label": "hold",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The FOMC maintained the target range and described the stance as positioned to wait.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20250620_E04",
+          "locator": "pdf:page 71, block 1",
+          "quote_sha256": "2e99baf8293904edc47597b69c3466cfc18e6a00da0b5fdfc6256b1c3a41aa31",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "pdf:page 11, block 1",
+          "quote": "With the labor market at or near maximum employment and inflation continuing to moderate, the Federal Open Market Committee (FOMC) has maintained the target range for the federal funds rate at 4¼ to 4½ percent.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "field": "risk_appetite",
+      "baseline_label": "unclear",
+      "reference_label": "not_mentioned",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "abstention_state_mismatch",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report discusses financial vulnerabilities but makes no stated portfolio risk-appetite choice.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20250620_E05",
+          "locator": "pdf:page 48, block 1",
+          "quote_sha256": "e1e69f48b1534618059624d5a88bd67fb9e43f704fd29769134325b33aacc950",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "full-document screening: portfolio risk appetite",
+          "quote": null,
+          "quote_is_exact": false
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "field": "horizon",
+      "baseline_label": "unclear",
+      "reference_label": "3_12_months",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The policy decision is tied to the medium-term outlook.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20260710_E01",
+          "locator": "pdf:page 64, block 1",
+          "quote_sha256": "453a525d69b42c487b337bd10fcda66b6c54c68db0b3adfcc4cb519692df79e9",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_MPR_20260710_E02",
+          "locator": "pdf:page 62, block 1",
+          "quote_sha256": "9d0fb2272317a13f47d842e183b26be3428ac17d0fd2dbbf3c64b7c96332155e",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "pdf:page 6, block 1",
+          "quote": "T herefore, the Committee’s policy decisions reflect its longer-run goals, its medium-term outlook, and its assessments of the balance of risks, including risks to the financial system that could impede the attainment of the Committee’s goals .",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "field": "inflation_focus",
+      "baseline_label": "unclear",
+      "reference_label": "above_target",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Inflation is described as elevated relative to the 2 percent objective.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20260710_E01",
+          "locator": "pdf:page 64, block 1",
+          "quote_sha256": "453a525d69b42c487b337bd10fcda66b6c54c68db0b3adfcc4cb519692df79e9",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_MPR_20260710_E05",
+          "locator": "pdf:page 55, block 1",
+          "quote_sha256": "c48a5f3ff975e596dfd3684a477eb21116a163b679a844e216c1d9f8f89a2062",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "pdf:page 9, block 1",
+          "quote": "1 Inflation has risen this year and remains elevated relative to the Federal Open Market Commit- tee’s (FOMC) longer-run objective of 2 percent, in part reflecting supply shocks that have driven price increases in certain sectors, including energy .",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "field": "market_stance",
+      "baseline_label": "unclear",
+      "reference_label": "mixed",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Activity is solid, but inflation is elevated and uncertainty remains material.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20260710_E01",
+          "locator": "pdf:page 64, block 1",
+          "quote_sha256": "453a525d69b42c487b337bd10fcda66b6c54c68db0b3adfcc4cb519692df79e9",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_MPR_20260710_E02",
+          "locator": "pdf:page 62, block 1",
+          "quote_sha256": "9d0fb2272317a13f47d842e183b26be3428ac17d0fd2dbbf3c64b7c96332155e",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "pdf:page 9, block 1",
+          "quote": "O verall, economic activity is expanding at a solid pace despite elevated uncer- tainty that owes, in part, to the conflict in the Middle East .",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "field": "rate_direction",
+      "baseline_label": "unclear",
+      "reference_label": "hold",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The FOMC maintained the target range through the report period.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20260710_E03",
+          "locator": "pdf:page 39, block 1",
+          "quote_sha256": "a4ac2345b30c32ba746b13cc1ca4f538468c28f26d171c588991fc53682f8a6c",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "pdf:page 9, block 1",
+          "quote": "Ag ainst this backdrop and in support of the Federal Reserve’s dual mandate, the FOMC has main- tained the target range for the federal funds rate at 3½ to 3¾ percent since the beginning of the year .",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "field": "risk_appetite",
+      "baseline_label": "unclear",
+      "reference_label": "not_mentioned",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "abstention_state_mismatch",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Financial vulnerabilities are discussed without a stated portfolio risk-appetite choice.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20260710_E03",
+          "locator": "pdf:page 39, block 1",
+          "quote_sha256": "a4ac2345b30c32ba746b13cc1ca4f538468c28f26d171c588991fc53682f8a6c",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "full-document screening: portfolio risk appetite",
+          "quote": null,
+          "quote_is_exact": false
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "document_id": "ECB_FSR_202505",
+      "field": "horizon",
+      "baseline_label": "unclear",
+      "reference_label": "unclear",
+      "baseline_confidence": "low",
+      "reference_confidence": "low",
+      "label_matches": true,
+      "error_category": "agreement",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report discusses current vulnerabilities and tail events without a single signal-validity horizon.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202505_E02",
+          "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+          "quote_sha256": "819c05bcaed69e05491a7e73e7ce88a8f63a12792875c9a03f9d05ac710ae24b",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202505_E04",
+          "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > Chart 4 > block 43",
+          "quote_sha256": "b0f2c3c4ae747638ed7e3ea82474078b9e1981129d92018ad3a5206b27b2dd75",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > Overview > Stretched valuations and declining non-bank liquidity make markets prone to further outsized reactions > block 26",
+          "quote": "In fact, real estate markets are highly sensitive to fluctuations in long-term interest rates and business cycle developments, which implies notable downside risks against the current backdrop of high macroeconomic uncertainty and geopolitical risks.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202505",
+      "field": "inflation_focus",
+      "baseline_label": "unclear",
+      "reference_label": "unclear",
+      "baseline_confidence": "low",
+      "reference_confidence": "low",
+      "label_matches": true,
+      "error_category": "agreement",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report says trade tensions could affect inflation but does not establish a directional inflation regime.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202505_E01",
+          "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+          "quote_sha256": "c3c295093104a6b6f20e80ce7744627495bbf5752a92dca1bba97188924fa04f",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+          "quote": "Although the announcements of trade agreements between the United States and some of its trading partners point towards an easing of trade tensions, concerns remain that these tensions could escalate into a trade war with the potential for significant adverse impacts on global growth, inflation and asset prices.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202505",
+      "field": "market_stance",
+      "baseline_label": "unclear",
+      "reference_label": "risk_off",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report highlights weak conditions, deteriorating credit risk and downside risks after a major uncertainty shock.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202505_E01",
+          "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+          "quote_sha256": "c3c295093104a6b6f20e80ce7744627495bbf5752a92dca1bba97188924fa04f",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202505_E02",
+          "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+          "quote_sha256": "819c05bcaed69e05491a7e73e7ce88a8f63a12792875c9a03f9d05ac710ae24b",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+          "quote": "That said, the credit risk outlook for corporate and household portfolios remains tilted to the downside, given weak macro-financial conditions, the lagged impact of high interest rates on borrowers and escalating trade tensions.",
+          "quote_is_exact": true
+        },
+        {
+          "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > Chart 4 > block 43",
+          "quote": "However, weak economic conditions, coupled with rising protectionism and trade policy uncertainty, have led to a deteriorating credit risk outlook, exposing the NBFI sector to revaluation losses from unexpected downgrades and increasing default risk.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202505",
+      "field": "rate_direction",
+      "baseline_label": "unclear",
+      "reference_label": "easing",
+      "baseline_confidence": "low",
+      "reference_confidence": "low",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report refers to easing monetary policy supporting commercial real estate, without specifying a future policy path.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202505_E01",
+          "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+          "quote_sha256": "c3c295093104a6b6f20e80ce7744627495bbf5752a92dca1bba97188924fa04f",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202505_E02",
+          "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+          "quote_sha256": "819c05bcaed69e05491a7e73e7ce88a8f63a12792875c9a03f9d05ac710ae24b",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > Overview > Stretched valuations and declining non-bank liquidity make markets prone to further outsized reactions > block 26",
+          "quote": "n in euro area commercial real estate (CRE) markets appears to be bottoming out as recent price corrections have reduced broader overvaluation, while easing monetary policy has strengthened confidence in CRE markets to some extent ( Section 1.5 ). That said, downside risks prevail, as the sector continues to be challenged by structural factors such as lower demand for office space and for non-prime and non-energy efficient properties – which is a",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202505",
+      "field": "risk_appetite",
+      "baseline_label": "unclear",
+      "reference_label": "not_mentioned",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "abstention_state_mismatch",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report discusses risk sentiment and vulnerabilities but states no portfolio risk-appetite choice.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202505_E03",
+          "locator": "html:div.section > 4 Non-bank financial sector > 4.2 Liquidity mismatches and increasing leverage in parts of the investment fund sector > Chart 4.4 > block 326",
+          "quote_sha256": "8d6f94bd738692744e583b742766d168ac348c11406cd2359810d9edf611b8ba",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "full-document screening: portfolio risk appetite",
+          "quote": null,
+          "quote_is_exact": false
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202511",
+      "field": "horizon",
+      "baseline_label": "unclear",
+      "reference_label": "unclear",
+      "baseline_confidence": "low",
+      "reference_confidence": "low",
+      "label_matches": true,
+      "error_category": "agreement",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Near- and longer-term risks are discussed without one document-level validity horizon.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202511_E04",
+          "locator": "html:div.section > 3 Euro area banking sector > 3.1 An improving near-term outlook for banking sector profitability, although some downside risks remain > Chart 3.3 > block 232",
+          "quote_sha256": "273a201847140be487d08b37ad75e071535164ede4ab55548928285f4d795432",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > 3 Euro area banking sector > 3.1 An improving near-term outlook for banking sector profitability, although some downside risks remain > Chart 3.3 > block 232",
+          "quote": "That said, these benign profitability projections remain subject to downside risks.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202511",
+      "field": "inflation_focus",
+      "baseline_label": "near_target",
+      "reference_label": "near_target",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": true,
+      "error_category": "agreement",
+      "baseline_rationale_code": "only_label_with_rule_hits",
+      "reference_rationale": "Inflation is described as stabilising around the ECB's 2 percent target.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202511_E03",
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Some fiscal paths may raise debt sustainability concerns > Chart 1.4 > block 87",
+          "quote_sha256": "c6465cb7307095fa4bec93b8f2c1fba81992bcbd2b8d639dc87e373fcbf0a1c2",
+          "score": 1
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Some fiscal paths may raise debt sustainability concerns > Chart 1.4 > block 87",
+          "quote": "Higher interest rates, coupled with inflation stabilising around the ECB’s 2% target and subdued real economic growth, imply that the favourable impact of the interest rate-growth differential on debt levels will fade.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202511",
+      "field": "market_stance",
+      "baseline_label": "risk_on",
+      "reference_label": "risk_off",
+      "baseline_confidence": "medium",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "conflicting_specific_labels",
+      "baseline_rationale_code": "only_label_with_rule_hits",
+      "reference_rationale": "Vulnerabilities remain elevated and risk sentiment could deteriorate again.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202511_E05",
+          "locator": "html:div.section > 2 Financial markets > 2.2 Compressed risk pricing in equity and corporate bond markets > block 171",
+          "quote_sha256": "14699e20442583edb20599f9c4c5ba9966c542af86f3e146c8ac812aa04d0327",
+          "score": 3
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > block 54",
+          "quote": "Additionally, it is possible that risk sentiment could deteriorate again as some risky asset valuations remain high, with relatively benign pricing seemingly at odds with prevailing uncertainties about macro-financial and geoeconomic conditions.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202511",
+      "field": "rate_direction",
+      "baseline_label": "unclear",
+      "reference_label": "easing",
+      "baseline_confidence": "low",
+      "reference_confidence": "low",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report cites expectations that US policy rates will fall sharply; the directional signal is market-based rather than an ECB decision.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202511_E01",
+          "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > block 10",
+          "quote_sha256": "99c766bfc2cd88378c781efc4edaca8c39ebf02ceb6196be4bf30cf44326b756",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202511_E02",
+          "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > Chart 1 > block 17",
+          "quote_sha256": "58b1effb91acfb80aa7a67d7097f928dde5e33c25c00fd4c58a7f2ffb011b8f7",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > 2 Financial markets > 2.2 Compressed risk pricing in equity and corporate bond markets > block 171",
+          "quote": "In the United States, policy rates are expected to fall sharply and the end of quantitative tightening has been announced, while the probability of recession has recently declined.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202511",
+      "field": "risk_appetite",
+      "baseline_label": "unclear",
+      "reference_label": "not_mentioned",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "abstention_state_mismatch",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report identifies leverage and liquidity vulnerabilities but states no portfolio risk-appetite preference.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202511_E02",
+          "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > Chart 1 > block 17",
+          "quote_sha256": "58b1effb91acfb80aa7a67d7097f928dde5e33c25c00fd4c58a7f2ffb011b8f7",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "full-document screening: portfolio risk appetite",
+          "quote": null,
+          "quote_is_exact": false
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202605",
+      "field": "horizon",
+      "baseline_label": "unclear",
+      "reference_label": "unclear",
+      "baseline_confidence": "low",
+      "reference_confidence": "low",
+      "label_matches": true,
+      "error_category": "agreement",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The severity and duration of the fallout are explicitly uncertain.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202605_E01",
+          "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+          "quote_sha256": "45573a53b694223975e59a7892cbf7757fc528246597799789d8d15dbef71a1b",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202605_E04",
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Trade fragmentation and energy supply disruptions are clouding the outlook for the euro area > Chart 1.1 > block 62",
+          "quote_sha256": "76f0c245931f83933cff6f6e31d47391157e19a514ff0edc2253214d3ddca778",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+          "quote": "Negative surprises – including sharply deteriorating outlooks for energy markets, inflation and growth, a re-escalation of trade tensions, sudden shifts in monetary policy expectations or intensifying market concerns about AI disruption risk – could trigger abrupt sentiment shifts, with spillovers across asset classes and regions.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202605",
+      "field": "inflation_focus",
+      "baseline_label": "unclear",
+      "reference_label": "above_target",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Risks are described as tilted to the upside for inflation after the energy shock.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202605_E01",
+          "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+          "quote_sha256": "45573a53b694223975e59a7892cbf7757fc528246597799789d8d15dbef71a1b",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202605_E03",
+          "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+          "quote_sha256": "d778fd20ba5d50f432e8ebec3dd7c9e24d714e0b489154d58b1add3635113344",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Trade fragmentation and energy supply disruptions are clouding the outlook for the euro area > Chart 1.1 > block 62",
+          "quote": "This baseline projection now appears increasingly benign, however, with risks tilted to the upside for inflation and to the downside for growth.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202605",
+      "field": "market_stance",
+      "baseline_label": "unclear",
+      "reference_label": "risk_off",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report is shaped by acute geopolitical stress, downside growth risks and possible abrupt market sell-offs.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202605_E02",
+          "locator": "html:div.section > Overview > Vulnerabilities among non-banks, including those active in private markets, could amplify financial market stress > Chart 3 > block 37",
+          "quote_sha256": "6c134dd54c066b97bf174a141297f2858a7f669d99aadcf33f46b5b889935e70",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202605_E03",
+          "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+          "quote_sha256": "d778fd20ba5d50f432e8ebec3dd7c9e24d714e0b489154d58b1add3635113344",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > Overview > Vulnerabilities among non-banks, including those active in private markets, could amplify financial market stress > Chart 3 > block 37",
+          "quote": "Inadequate liquidity buffers in times of heightened volatility ( Chart 3 , panel c) and liquidity mismatch in open-ended investment funds, especially in corporate bond and private credit funds, could exacerbate market volatility in times of stress through procyclical selling.",
+          "quote_is_exact": true
+        },
+        {
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Trade fragmentation and energy supply disruptions are clouding the outlook for the euro area > Chart 1.1 > block 62",
+          "quote": "This baseline projection now appears increasingly benign, however, with risks tilted to the upside for inflation and to the downside for growth.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202605",
+      "field": "rate_direction",
+      "baseline_label": "unclear",
+      "reference_label": "unclear",
+      "baseline_confidence": "low",
+      "reference_confidence": "low",
+      "label_matches": true,
+      "error_category": "agreement",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report discusses consequences of higher rates but does not state one expected policy direction.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202605_E01",
+          "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+          "quote_sha256": "45573a53b694223975e59a7892cbf7757fc528246597799789d8d15dbef71a1b",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202605_E03",
+          "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+          "quote_sha256": "d778fd20ba5d50f432e8ebec3dd7c9e24d714e0b489154d58b1add3635113344",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+          "quote": "Rising energy prices and higher interest rates would exacerbate cost pressures, as would lingering tariff-related uncertainty and potential supply chain disruptions.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202605",
+      "field": "risk_appetite",
+      "baseline_label": "unclear",
+      "reference_label": "not_mentioned",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "abstention_state_mismatch",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report warns about leverage and liquidity but states no portfolio risk-appetite preference.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202605_E02",
+          "locator": "html:div.section > Overview > Vulnerabilities among non-banks, including those active in private markets, could amplify financial market stress > Chart 3 > block 37",
+          "quote_sha256": "6c134dd54c066b97bf174a141297f2858a7f669d99aadcf33f46b5b889935e70",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "full-document screening: portfolio risk appetite",
+          "quote": null,
+          "quote_is_exact": false
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "field": "horizon",
+      "baseline_label": "unclear",
+      "reference_label": "mixed",
+      "baseline_confidence": "low",
+      "reference_confidence": "low",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report combines a near-term profitability outlook with longer-term structural challenges.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202611_E02",
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Risks of global spillovers are adding to fiscal challenges > Chart 1.3 > block 77",
+          "quote_sha256": "93f3efcd4e8f1485a5c8683afa5d5947d376f98b35a38ebca15128f0d857cdd2",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202611_E05",
+          "locator": "html:div.section > 3 Euro area banking sector > 3.1 The near-term outlook for bank profitability is still positive, but wide cross-country differences remain > Chart 3.2 > block 229",
+          "quote_sha256": "354c7ab2ce6ff468819ee41bc5e7f3dbeef0c7e17c861f373ce830e97698dc55",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > 3 Euro area banking sector > 3.1 The near-term outlook for bank profitability is still positive, but wide cross-country differences remain > Chart 3.2 > block 229",
+          "quote": "Analyst projections suggest a positive outlook for near-term profitability, but some downside risks remain.",
+          "quote_is_exact": true
+        },
+        {
+          "locator": "html:div.section > Overview > Financial stability vulnerabilities remain high, with risks from AI valuations, sovereigns and geopolitics looming > block 53",
+          "quote": "In addition, several cross-cutting structural challenges remain critical for financial stability, with the potential to amplify existing cyclical vulnerabilities.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "field": "inflation_focus",
+      "baseline_label": "unclear",
+      "reference_label": "above_target",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Energy and food price surges are adding to inflationary pressures.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202611_E01",
+          "locator": "html:div.section > 2 Financial markets > Box 2 Unwinding of corporate spread compression: implications for euro area market repricing > block 165",
+          "quote_sha256": "7661bf8e04451814388e882508fda441317aadf91b0ac94dc0c2f91bd32d833a",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Euro area economy balances resilience and headwinds > Chart 1.1 > block 58",
+          "quote": "Geopolitical conflicts and extreme weather events are driving energy and food price surges, adding to inflationary pressures and dragging on euro area economic activity",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "field": "market_stance",
+      "baseline_label": "unclear",
+      "reference_label": "risk_off",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Financial-stability vulnerabilities remain high across AI valuations, sovereign risk and geopolitics.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202611_E01",
+          "locator": "html:div.section > 2 Financial markets > Box 2 Unwinding of corporate spread compression: implications for euro area market repricing > block 165",
+          "quote_sha256": "7661bf8e04451814388e882508fda441317aadf91b0ac94dc0c2f91bd32d833a",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202611_E05",
+          "locator": "html:div.section > 3 Euro area banking sector > 3.1 The near-term outlook for bank profitability is still positive, but wide cross-country differences remain > Chart 3.2 > block 229",
+          "quote_sha256": "354c7ab2ce6ff468819ee41bc5e7f3dbeef0c7e17c861f373ce830e97698dc55",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > Overview > Financial stability vulnerabilities remain high, with risks from AI valuations, sovereigns and geopolitics looming > block 52",
+          "quote": "All in all, risks from AI valuations, sovereigns and geoeconomic tensions and are weighing on the outlook for euro area financial stability.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "field": "rate_direction",
+      "baseline_label": "tightening",
+      "reference_label": "tightening",
+      "baseline_confidence": "medium",
+      "reference_confidence": "medium",
+      "label_matches": true,
+      "error_category": "agreement",
+      "baseline_rationale_code": "only_label_with_rule_hits",
+      "reference_rationale": "The report states that major central banks have been tightening and market participants expect further hikes.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202611_E03",
+          "locator": "html:div.section > Overview > The financial stability outlook is clouded by risks from AI valuations, fiscal imbalances and geoeconomic tensions > block 11",
+          "quote_sha256": "27d82ba245e5ee325b1560be3dd05f18926d38e1bbe7d9d99d4d69667dd631b7",
+          "score": 2
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:div.section > Overview > The financial stability outlook is clouded by risks from AI valuations, fiscal imbalances and geoeconomic tensions > block 11",
+          "quote": "In response, major central banks worldwide have been tightening their monetary policy stances, with market participants expecting further interest rate hikes ahead ( Chart 1 , panel b).",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "field": "risk_appetite",
+      "baseline_label": "unclear",
+      "reference_label": "not_mentioned",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "abstention_state_mismatch",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report discusses risk premia and exposures but states no portfolio risk-appetite preference.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "ECB_FSR_202611_E02",
+          "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Risks of global spillovers are adding to fiscal challenges > Chart 1.3 > block 77",
+          "quote_sha256": "93f3efcd4e8f1485a5c8683afa5d5947d376f98b35a38ebca15128f0d857cdd2",
+          "score": 0
+        },
+        {
+          "excerpt_id": "ECB_FSR_202611_E04",
+          "locator": "html:div.section > 4 Non-bank financial sector > 4.4 A macroprudential lens is needed across the NBFI policy framework to protect market liquidity in times of stress > block 375",
+          "quote_sha256": "abe5ddd6f6bfa1ef146c123454299801afaba2f8fee709dd30ffc3dbd4349737",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "full-document screening: portfolio risk appetite",
+          "quote": null,
+          "quote_is_exact": false
+        }
+      ]
+    },
+    {
+      "document_id": "FED_FOMC_20250129",
+      "field": "horizon",
+      "baseline_label": "unclear",
+      "reference_label": "unclear",
+      "baseline_confidence": "low",
+      "reference_confidence": "low",
+      "label_matches": true,
+      "error_category": "agreement",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The Committee discusses timing and the evolving outlook without a measurable horizon.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_FOMC_20250129_E03",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+          "quote_sha256": "677ef9a2f5190934b34f130f6069dfd69edf033942f8d15dae59107937d0608b",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+          "quote": "In considering the extent and timing of additional adjustments to the target range for the federal funds rate, the Committee will carefully assess incoming data, the evolving outlook, and the balance of risks.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_FOMC_20250129",
+      "field": "inflation_focus",
+      "baseline_label": "unclear",
+      "reference_label": "above_target",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The statement explicitly says inflation remains somewhat elevated.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_FOMC_20250129_E01",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 7",
+          "quote_sha256": "d68543d5f476ba5e6997bcfd5a3e7d21aa23735e1f05f7570c57e9e0693a40e8",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_FOMC_20250129_E05",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+          "quote_sha256": "de747518f7b13b0f593084e2543decfbc173253a4ac926cdf9a485f968f57688",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+          "quote": "Inflation remains somewhat elevated.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_FOMC_20250129",
+      "field": "market_stance",
+      "baseline_label": "risk_on",
+      "reference_label": "risk_on",
+      "baseline_confidence": "medium",
+      "reference_confidence": "medium",
+      "label_matches": true,
+      "error_category": "agreement",
+      "baseline_rationale_code": "only_label_with_rule_hits",
+      "reference_rationale": "Activity is expanding at a solid pace and labor-market conditions remain solid.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_FOMC_20250129_E02",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+          "quote_sha256": "48cacd16465e56e2e68286136b7295f601bdc52c3c1357beb2a12a8f6c7a6639",
+          "score": 3
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+          "quote": "Recent indicators suggest that economic activity has continued to expand at a solid pace.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_FOMC_20250129",
+      "field": "rate_direction",
+      "baseline_label": "unclear",
+      "reference_label": "hold",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The Committee maintained the federal funds target range.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_FOMC_20250129_E04",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 8",
+          "quote_sha256": "70e8840c8fddcbaff56f2f5f103f0468fc6fe2924f077db50cf993f2440ace47",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+          "quote": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 4-1/4 to 4-1/2 percent.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_FOMC_20250129",
+      "field": "risk_appetite",
+      "baseline_label": "not_mentioned",
+      "reference_label": "not_mentioned",
+      "baseline_confidence": "medium",
+      "reference_confidence": "medium",
+      "label_matches": true,
+      "error_category": "agreement",
+      "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+      "reference_rationale": "The statement describes economic and policy risks but does not state a portfolio risk-appetite preference.",
+      "baseline_evidence": [],
+      "reference_evidence": [
+        {
+          "locator": "full-document screening: portfolio risk appetite",
+          "quote": null,
+          "quote_is_exact": false
+        }
+      ]
+    },
+    {
+      "document_id": "FED_FOMC_20260429",
+      "field": "horizon",
+      "baseline_label": "unclear",
+      "reference_label": "unclear",
+      "baseline_confidence": "low",
+      "reference_confidence": "low",
+      "label_matches": true,
+      "error_category": "agreement",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Timing is discussed without a measurable horizon.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_FOMC_20260429_E01",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+          "quote_sha256": "1e627ea2b03fbb0db73d99f5e263aaf5b4a2a94c5f4911fedd6b8b224869c9d4",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+          "quote": "In considering the extent and timing of additional adjustments to the target range for the federal funds rate, the Committee will carefully assess incoming data, the evolving outlook, and the balance of risks.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_FOMC_20260429",
+      "field": "inflation_focus",
+      "baseline_label": "not_mentioned",
+      "reference_label": "above_target",
+      "baseline_confidence": "medium",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+      "reference_rationale": "The statement explicitly says inflation is elevated.",
+      "baseline_evidence": [],
+      "reference_evidence": [
+        {
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+          "quote": "Inflation is elevated, in part reflecting the recent increase in global energy prices.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_FOMC_20260429",
+      "field": "market_stance",
+      "baseline_label": "unclear",
+      "reference_label": "mixed",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Activity is expanding at a solid pace, but uncertainty is described as high.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_FOMC_20260429_E01",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+          "quote_sha256": "1e627ea2b03fbb0db73d99f5e263aaf5b4a2a94c5f4911fedd6b8b224869c9d4",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_FOMC_20260429_E02",
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+          "quote_sha256": "d194bc1e7a07cdd0bf7c303e9d353a420eec0bf5942f474f55864ab3dafe85b5",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+          "quote": "Recent indicators suggest that economic activity has been expanding at a solid pace.",
+          "quote_is_exact": true
+        },
+        {
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+          "quote": "Developments in the Middle East are contributing to a high level of uncertainty about the economic outlook.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_FOMC_20260429",
+      "field": "rate_direction",
+      "baseline_label": "not_mentioned",
+      "reference_label": "hold",
+      "baseline_confidence": "medium",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+      "reference_rationale": "The Committee maintained the target range, despite dissents over timing and bias.",
+      "baseline_evidence": [],
+      "reference_evidence": [
+        {
+          "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+          "quote": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 3‑1/2 to 3‑3/4 percent.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_FOMC_20260429",
+      "field": "risk_appetite",
+      "baseline_label": "not_mentioned",
+      "reference_label": "not_mentioned",
+      "baseline_confidence": "medium",
+      "reference_confidence": "medium",
+      "label_matches": true,
+      "error_category": "agreement",
+      "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+      "reference_rationale": "The statement contains no explicit portfolio risk-appetite preference.",
+      "baseline_evidence": [],
+      "reference_evidence": [
+        {
+          "locator": "full-document screening: portfolio risk appetite",
+          "quote": null,
+          "quote_is_exact": false
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "field": "horizon",
+      "baseline_label": "unclear",
+      "reference_label": "3_12_months",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Policy decisions are explicitly tied to the medium-term outlook.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20250620_E01",
+          "locator": "pdf:page 68, block 1",
+          "quote_sha256": "aaa1c048ab6db131cefeb16d75f22a2068a1382c2f1924cd1d4450b1f188eef2",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_MPR_20250620_E02",
+          "locator": "pdf:page 66, block 1",
+          "quote_sha256": "9072a78323b10b9dd841ad4cbe79314d1db25f57cbfbeb28a8f4dc60fb5d8f02",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "pdf:page 8, block 1",
+          "quote": "Therefore, the Committee’s policy decisions reflect its longer-run goals, its medium-term outlook, and its assessments of the balance of risks, including risks to the financial system that could impede the attainment of the Committee’s goals.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "field": "inflation_focus",
+      "baseline_label": "unclear",
+      "reference_label": "above_target",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Inflation moderated but remained somewhat elevated.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20250620_E01",
+          "locator": "pdf:page 68, block 1",
+          "quote_sha256": "aaa1c048ab6db131cefeb16d75f22a2068a1382c2f1924cd1d4450b1f188eef2",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "pdf:page 11, block 1",
+          "quote": "1 Inflation has continued to moderate this year, though it remains somewhat elevated.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "field": "market_stance",
+      "baseline_label": "unclear",
+      "reference_label": "mixed",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Labor-market conditions are solid, but growth paused and household and business sentiment declined.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20250620_E01",
+          "locator": "pdf:page 68, block 1",
+          "quote_sha256": "aaa1c048ab6db131cefeb16d75f22a2068a1382c2f1924cd1d4450b1f188eef2",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_MPR_20250620_E02",
+          "locator": "pdf:page 66, block 1",
+          "quote_sha256": "9072a78323b10b9dd841ad4cbe79314d1db25f57cbfbeb28a8f4dc60fb5d8f02",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "pdf:page 11, block 1",
+          "quote": "The labor market is in solid shape, with a moderate pace of job gains so far this year and the unemploy- ment rate at a low level.",
+          "quote_is_exact": true
+        },
+        {
+          "locator": "pdf:page 11, block 1",
+          "quote": "However, measures of household and business sentiment have declined this year amid concerns about the effects of higher tariffs on inflation and employment as well as heightened uncertainty about the economic outlook.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "field": "rate_direction",
+      "baseline_label": "unclear",
+      "reference_label": "hold",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The FOMC maintained the target range and described the stance as positioned to wait.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20250620_E04",
+          "locator": "pdf:page 71, block 1",
+          "quote_sha256": "2e99baf8293904edc47597b69c3466cfc18e6a00da0b5fdfc6256b1c3a41aa31",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "pdf:page 11, block 1",
+          "quote": "With the labor market at or near maximum employment and inflation continuing to moderate, the Federal Open Market Committee (FOMC) has maintained the target range for the federal funds rate at 4¼ to 4½ percent.",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "field": "risk_appetite",
+      "baseline_label": "unclear",
+      "reference_label": "not_mentioned",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "abstention_state_mismatch",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The report discusses financial vulnerabilities but makes no stated portfolio risk-appetite choice.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20250620_E05",
+          "locator": "pdf:page 48, block 1",
+          "quote_sha256": "e1e69f48b1534618059624d5a88bd67fb9e43f704fd29769134325b33aacc950",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "full-document screening: portfolio risk appetite",
+          "quote": null,
+          "quote_is_exact": false
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "field": "horizon",
+      "baseline_label": "unclear",
+      "reference_label": "3_12_months",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The policy decision is tied to the medium-term outlook.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20260710_E01",
+          "locator": "pdf:page 64, block 1",
+          "quote_sha256": "453a525d69b42c487b337bd10fcda66b6c54c68db0b3adfcc4cb519692df79e9",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_MPR_20260710_E02",
+          "locator": "pdf:page 62, block 1",
+          "quote_sha256": "9d0fb2272317a13f47d842e183b26be3428ac17d0fd2dbbf3c64b7c96332155e",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "pdf:page 6, block 1",
+          "quote": "T herefore, the Committee’s policy decisions reflect its longer-run goals, its medium-term outlook, and its assessments of the balance of risks, including risks to the financial system that could impede the attainment of the Committee’s goals .",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "field": "inflation_focus",
+      "baseline_label": "unclear",
+      "reference_label": "above_target",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Inflation is described as elevated relative to the 2 percent objective.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20260710_E01",
+          "locator": "pdf:page 64, block 1",
+          "quote_sha256": "453a525d69b42c487b337bd10fcda66b6c54c68db0b3adfcc4cb519692df79e9",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_MPR_20260710_E05",
+          "locator": "pdf:page 55, block 1",
+          "quote_sha256": "c48a5f3ff975e596dfd3684a477eb21116a163b679a844e216c1d9f8f89a2062",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "pdf:page 9, block 1",
+          "quote": "1 Inflation has risen this year and remains elevated relative to the Federal Open Market Commit- tee’s (FOMC) longer-run objective of 2 percent, in part reflecting supply shocks that have driven price increases in certain sectors, including energy .",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "field": "market_stance",
+      "baseline_label": "unclear",
+      "reference_label": "mixed",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Activity is solid, but inflation is elevated and uncertainty remains material.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20260710_E01",
+          "locator": "pdf:page 64, block 1",
+          "quote_sha256": "453a525d69b42c487b337bd10fcda66b6c54c68db0b3adfcc4cb519692df79e9",
+          "score": 0
+        },
+        {
+          "excerpt_id": "FED_MPR_20260710_E02",
+          "locator": "pdf:page 62, block 1",
+          "quote_sha256": "9d0fb2272317a13f47d842e183b26be3428ac17d0fd2dbbf3c64b7c96332155e",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "pdf:page 9, block 1",
+          "quote": "O verall, economic activity is expanding at a solid pace despite elevated uncer- tainty that owes, in part, to the conflict in the Middle East .",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "field": "rate_direction",
+      "baseline_label": "unclear",
+      "reference_label": "hold",
+      "baseline_confidence": "low",
+      "reference_confidence": "high",
+      "label_matches": false,
+      "error_category": "baseline_abstention_missed_reference_label",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "The FOMC maintained the target range through the report period.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20260710_E03",
+          "locator": "pdf:page 39, block 1",
+          "quote_sha256": "a4ac2345b30c32ba746b13cc1ca4f538468c28f26d171c588991fc53682f8a6c",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "pdf:page 9, block 1",
+          "quote": "Ag ainst this backdrop and in support of the Federal Reserve’s dual mandate, the FOMC has main- tained the target range for the federal funds rate at 3½ to 3¾ percent since the beginning of the year .",
+          "quote_is_exact": true
+        }
+      ]
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "field": "risk_appetite",
+      "baseline_label": "unclear",
+      "reference_label": "not_mentioned",
+      "baseline_confidence": "low",
+      "reference_confidence": "medium",
+      "label_matches": false,
+      "error_category": "abstention_state_mismatch",
+      "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+      "reference_rationale": "Financial vulnerabilities are discussed without a stated portfolio risk-appetite choice.",
+      "baseline_evidence": [
+        {
+          "excerpt_id": "FED_MPR_20260710_E03",
+          "locator": "pdf:page 39, block 1",
+          "quote_sha256": "a4ac2345b30c32ba746b13cc1ca4f538468c28f26d171c588991fc53682f8a6c",
+          "score": 0
+        }
+      ],
+      "reference_evidence": [
+        {
+          "locator": "full-document screening: portfolio risk appetite",
+          "quote": null,
+          "quote_is_exact": false
+        }
+      ]
+    }
+  ],
+  "generated_at_utc": "2026-12-07T02:00:18.444800Z"
+}

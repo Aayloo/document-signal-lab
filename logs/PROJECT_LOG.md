@@ -297,3 +297,50 @@ On **2026-12-07**, build the baseline-versus-provisional-review evaluation
 harness with per-field agreement, confusion matrices, confidence strata and an
 error taxonomy. Do not call an LLM, generate prices or start the backtest.
 
+## Day 7 — 2026-12-07
+
+**Status:** accepted after evaluation-schema, confusion-matrix and reproducibility
+tests.
+
+### 已完成
+
+- Added a baseline-versus-provisional-review evaluation harness.
+- Generated per-field exact agreement, confusion matrices, Cohen's kappa,
+  confidence strata and an error taxonomy.
+- Preserved the non-human reference status in every artifact.
+- Kept the frozen baseline unchanged after observing the low result.
+- Did not call an LLM, generate prices or start the backtest.
+
+### 验证结果
+
+- Comparisons: **40**.
+- Exact agreements: **12 / 40 (30.0%)**.
+- Provisional-reference high confidence: **11**, with **0** exact agreements.
+- Error categories: **21** missed reference labels, **6** abstention-state
+  mismatches, **1** conflicting specific labels.
+- All confusion matrices reconcile to eight comparisons per field.
+- `python -m pytest -q`: **47 tests passed**.
+- Tests validated evaluation schema, metric caveat, comparison counts,
+  confusion-matrix identities, confidence-stratum totals, error taxonomy,
+  provenance hashes and deterministic reproduction.
+
+### 未完成风险
+
+- The provisional reference is not independent human gold; agreement is not
+  accuracy.
+- The baseline is too conservative relative to the provisional document-level
+  review, especially where the source clearly states inflation, hold/easing or
+  mixed market conditions.
+- Exact agreement penalizes `unclear` versus `not_mentioned`, although both are
+  abstentions.
+- The sample is only eight documents and is concentrated in two publishers.
+- Improving the baseline after seeing this result would contaminate the held-out
+  comparison; the rule table remains frozen.
+
+### Day 8 唯一动作
+
+On **2026-12-08**, implement an optional schema-constrained LLM extractor with a
+persistent cache, fixed evidence pointers and explicit abstention. Keep it
+disabled by default and test it with mocked model outputs before any real model
+call. Do not generate prices or start the backtest.
+

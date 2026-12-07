@@ -12,7 +12,7 @@ models can produce trading calls. A document can only produce a categorical
 view with a source locator, an availability timestamp, and a human review state.
 Portfolio weights are computed later by deterministic code.
 
-## Current status: Day 6 accepted
+## Current status: Day 7 accepted
 
 The project has completed its contracts, source-freeze and text-structure
 stages, its unlabelled evidence shortlist, and a deterministic baseline:
@@ -30,12 +30,14 @@ stages, its unlabelled evidence shortlist, and a deterministic baseline:
 - 77 short candidate-evidence excerpts with exact locators and hashes;
 - 80 document-field baseline records with explicit abstention;
 - a provisional 8-document, 40-field source-review batch;
+- a pilot agreement/error evaluation with explicit non-human reference status;
 - contract tests and a project log.
 
 The two PDFs expose a text layer in the Day 2 probe, so they will use a PDF
 parser rather than OCR. The five-field records include a deterministic machine
 baseline and a provisional agent-assisted review, not independent human ground
-truth. No LLM call exists and no backtest has been run. There are therefore no
+truth. The pilot baseline/reference agreement is 12/40 and must not be called
+accuracy. No LLM call exists and no backtest has been run. There are therefore no
 extraction-accuracy, PnL, or real-money claims.
 
 ## Decision question
@@ -107,6 +109,7 @@ python scripts/extract_text.py
 python scripts/build_evidence_catalog.py
 python scripts/build_rule_baseline.py
 python scripts/finalize_annotation_batch.py
+python scripts/evaluate_baseline.py
 python -m pytest -q
 ```
 
@@ -117,7 +120,8 @@ ledger, subject to each publisher's terms.
 
 ## Next workday
 
-Build the baseline-versus-provisional-review evaluation harness, including
-per-field agreement, confusion matrices, confidence strata and an error taxonomy.
-Do not call an LLM, generate prices or start the backtest.
+Implement an optional schema-constrained LLM extractor with a persistent cache,
+fixed evidence pointers and explicit abstention. Keep it disabled by default and
+test it with mocked outputs before any real model call. Do not generate prices
+or start the backtest.
 
