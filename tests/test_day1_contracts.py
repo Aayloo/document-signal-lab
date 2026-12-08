@@ -166,7 +166,7 @@ def test_text_extraction_exists_but_signal_model_and_backtest_do_not():
     assert "overlay.py" not in source_files
     assert "backtest.py" not in source_files
     readme = " ".join((PROJECT_ROOT / "README.md").read_text(encoding="utf-8").lower().split())
-    assert "no llm call exists" in readme
+    assert "no external model has been called" in readme
     assert "no backtest has been run" in readme
     assert "not investment advice" in readme
     assert "employer data" in readme

@@ -344,3 +344,49 @@ persistent cache, fixed evidence pointers and explicit abstention. Keep it
 disabled by default and test it with mocked model outputs before any real model
 call. Do not generate prices or start the backtest.
 
+## Day 8 — 2026-12-08
+
+**Status:** accepted after mock-only contract and cache tests.
+
+### 已完成
+
+- Added a disabled-by-default, injected-client extraction interface.
+- Added strict output schema, controlled field vocabularies and explicit
+  `unclear`/`not_mentioned` support.
+- Restricted the model to fixed short excerpts and allowed only supplied
+  evidence IDs.
+- Added deterministic evidence hydration so the model cannot invent or alter
+  quotes, URLs, locators or availability times.
+- Added an append-only JSONL cache keyed by prompt, model and bundle hashes.
+- Added malformed-output rejection for unknown evidence, wrong labels, missing
+  evidence on specific labels and direct trade instructions.
+- Did not call a real model, generate prices or start the backtest.
+
+### 验证结果
+
+- Extractor default: **disabled**.
+- Real model calls: **0**.
+- Provider: **injected client only**.
+- Mock tests cover success, cache reuse, unknown evidence, controlled labels,
+  missing evidence and prohibited trade instructions.
+- `python -m pytest -q`: **56 tests passed**.
+- Tests verified default-off behavior, strict schema, controlled labels,
+  evidence-ID boundaries, exact quote hydration, cache reuse, malformed-output
+  rejection and zero direct trade instructions.
+
+### 未完成风险
+
+- Mock outputs validate the contract, not model quality.
+- No real-model extraction accuracy or error rate exists.
+- The local file cache does not coordinate concurrent writers.
+- The model still depends on short candidate excerpts, so broader context may
+  remain missing.
+- Any real run must use public sources only and be explicitly enabled.
+
+### Day 9 唯一动作
+
+On **2026-12-09**, create the second provisional source-review batch for the
+remaining eight documents, with exact evidence locators and the same
+non-independent review caveat. Do not call a real model, generate prices or
+start the backtest.
+

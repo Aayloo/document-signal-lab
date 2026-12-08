@@ -12,7 +12,7 @@ models can produce trading calls. A document can only produce a categorical
 view with a source locator, an availability timestamp, and a human review state.
 Portfolio weights are computed later by deterministic code.
 
-## Current status: Day 7 accepted
+## Current status: Day 8 accepted
 
 The project has completed its contracts, source-freeze and text-structure
 stages, its unlabelled evidence shortlist, and a deterministic baseline:
@@ -31,14 +31,15 @@ stages, its unlabelled evidence shortlist, and a deterministic baseline:
 - 80 document-field baseline records with explicit abstention;
 - a provisional 8-document, 40-field source-review batch;
 - a pilot agreement/error evaluation with explicit non-human reference status;
+- a disabled-by-default, schema-constrained LLM extractor contract with cache;
 - contract tests and a project log.
 
 The two PDFs expose a text layer in the Day 2 probe, so they will use a PDF
 parser rather than OCR. The five-field records include a deterministic machine
 baseline and a provisional agent-assisted review, not independent human ground
 truth. The pilot baseline/reference agreement is 12/40 and must not be called
-accuracy. No LLM call exists and no backtest has been run. There are therefore no
-extraction-accuracy, PnL, or real-money claims.
+accuracy. No external model has been called and no backtest has been run. There
+are therefore no extraction-accuracy, PnL, or real-money claims.
 
 ## Decision question
 
@@ -120,8 +121,7 @@ ledger, subject to each publisher's terms.
 
 ## Next workday
 
-Implement an optional schema-constrained LLM extractor with a persistent cache,
-fixed evidence pointers and explicit abstention. Keep it disabled by default and
-test it with mocked outputs before any real model call. Do not generate prices
-or start the backtest.
+Create the second provisional source-review batch for the remaining eight
+documents. Preserve exact evidence locators and review-provenance caveats. Do not
+call a real model, generate prices or start the backtest.
 

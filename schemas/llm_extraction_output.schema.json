@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/document-signal-lab/llm-extraction-output.schema.json",
+  "title": "Schema-constrained document extraction output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["document_id", "fields", "direct_trade_instruction"],
+  "properties": {
+    "document_id": {"type": "string"},
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "market_stance",
+        "inflation_focus",
+        "rate_direction",
+        "risk_appetite",
+        "horizon"
+      ],
+      "properties": {
+        "market_stance": {"$ref": "#/$defs/field"},
+        "inflation_focus": {"$ref": "#/$defs/field"},
+        "rate_direction": {"$ref": "#/$defs/field"},
+        "risk_appetite": {"$ref": "#/$defs/field"},
+        "horizon": {"$ref": "#/$defs/field"}
+      }
+    },
+    "direct_trade_instruction": {"const": false}
+  },
+  "$defs": {
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "confidence", "evidence_excerpt_ids", "rationale"],
+      "properties": {
+        "label": {"type": "string"},
+        "confidence": {"enum": ["high", "medium", "low"]},
+        "evidence_excerpt_ids": {
+          "type": "array",
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {"type": "string"}
+        },
+        "rationale": {"type": "string", "minLength": 2, "maxLength": 300}
+      }
+    }
+  }
+}
+

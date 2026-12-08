@@ -1,0 +1,32 @@
+{
+  "version": "llm-extractor-v1",
+  "enabled": false,
+  "provider": "injected_client_only",
+  "prompt_version": "document-signal-typed-extraction-v1",
+  "cache_format": "jsonl",
+  "max_rationale_chars": 300,
+  "system_prompt": "You are a controlled document-field extractor. Use only the supplied evidence excerpts. Return exactly the requested JSON object. Each field value must be one allowed label. Cite only supplied excerpt IDs. If the excerpts do not support a controlled label, return unclear or not_mentioned and do not guess. Do not output portfolio weights, expected returns, buy or sell instructions, or investment advice.",
+  "field_definitions": {
+    "market_stance": {
+      "description": "Overall risk direction expressed by the document.",
+      "labels": ["risk_on", "neutral", "risk_off", "mixed", "unclear", "not_mentioned"]
+    },
+    "inflation_focus": {
+      "description": "Inflation regime emphasized by the document.",
+      "labels": ["above_target", "near_target", "below_target", "mixed", "unclear", "not_mentioned"]
+    },
+    "rate_direction": {
+      "description": "Expected or enacted policy-rate direction.",
+      "labels": ["easing", "hold", "tightening", "mixed", "unclear", "not_mentioned"]
+    },
+    "risk_appetite": {
+      "description": "Explicit portfolio or market risk-appetite direction stated by the document.",
+      "labels": ["increase", "maintain", "reduce", "mixed", "unclear", "not_mentioned"]
+    },
+    "horizon": {
+      "description": "Explicit validity horizon for the document's main signal.",
+      "labels": ["0_3_months", "3_12_months", "over_12_months", "mixed", "unclear", "not_mentioned"]
+    }
+  }
+}
+
