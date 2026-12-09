@@ -1,0 +1,306 @@
+{
+  "version": "annotation-decisions-v1",
+  "batch_id": "batch_02_remaining_8",
+  "review_mode": "agent_assisted_source_review",
+  "reviewer_id": "codex-assisted-source-review-v1",
+  "baseline_visible": true,
+  "independent_of_baseline": false,
+  "intended_use": "provisional_reference_pending_independent_human_review",
+  "documents": [
+    {
+      "document_id": "BOC_MPR_20250129",
+      "review_notes": "Bank of Canada report review. Growth and inflation are constructive, but US tariff risk creates material uncertainty.",
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "confidence": "medium",
+          "rationale": "Growth is expected to strengthen without new tariffs, but tariff threats are a major source of uncertainty.",
+          "evidence": [
+            {"block_id": "BOC_MPR_20250129_B00004", "match_text": "growth is forecast to strengthen"},
+            {"excerpt_id": "BOC_MPR_20250129_E01"}
+          ]
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "confidence": "high",
+          "rationale": "Inflation is expected to remain near the 2 percent target over the projection horizon.",
+          "evidence": [{"excerpt_id": "BOC_MPR_20250129_E03"}]
+        },
+        "rate_direction": {
+          "label": "easing",
+          "confidence": "high",
+          "rationale": "The Bank reduced the overnight rate target by 25 basis points.",
+          "evidence": [{"block_id": "BOC_MPR_20250129_B00007", "match_text": "reduced its target for the overnight rate to 3%"}]
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "rationale": "The report states no portfolio or market risk-appetite preference.",
+          "evidence": [{"absence_locator": "full-document screening: portfolio risk appetite"}]
+        },
+        "horizon": {
+          "label": "over_12_months",
+          "confidence": "medium",
+          "rationale": "The projection covers growth in both 2025 and 2026.",
+          "evidence": [{"block_id": "BOC_MPR_20250129_B00014", "match_text": "forecast to average 1.8% in 2025 and 2026"}]
+        }
+      }
+    },
+    {
+      "document_id": "BOC_MPR_20250416",
+      "review_notes": "Trade conflict creates opposing inflation and growth effects; no portfolio risk-appetite statement.",
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "confidence": "medium",
+          "rationale": "Prior growth was strong, but tariffs and trade uncertainty are expected to weaken activity while affecting prices.",
+          "evidence": [{"block_id": "BOC_MPR_20250416_B00005", "match_text": "escalating trade conflict is diminishing growth prospects"}]
+        },
+        "inflation_focus": {
+          "label": "mixed",
+          "confidence": "medium",
+          "rationale": "Tariffs add price pressures while removal of the carbon tax lowers energy prices.",
+          "evidence": [{"excerpt_id": "BOC_MPR_20250416_E05"}]
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "rationale": "The Bank held the policy rate at 2.75 percent.",
+          "evidence": [{"block_id": "BOC_MPR_20250416_B00023", "match_text": "holds policy rate at 2¾%"}]
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "rationale": "No portfolio or market risk-appetite choice is stated.",
+          "evidence": [{"absence_locator": "full-document screening: portfolio risk appetite"}]
+        },
+        "horizon": {
+          "label": "unclear",
+          "confidence": "low",
+          "rationale": "The report presents a wide range of scenarios without one signal-validity horizon.",
+          "evidence": [{"excerpt_id": "BOC_MPR_20250416_E02"}]
+        }
+      }
+    },
+    {
+      "document_id": "BOC_MPR_20251029",
+      "review_notes": "Growth weakens under tariffs while total inflation remains near target.",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "high",
+          "rationale": "Tariffs reduce demand and the report describes a lasting negative impact on activity.",
+          "evidence": [{"block_id": "BOC_MPR_20251029_B00011", "match_text": "lasting negative impact on economic activity"}]
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "confidence": "medium",
+          "rationale": "Total inflation is near 2 percent and projected to remain around target, although underlying inflation is somewhat higher.",
+          "evidence": [{"excerpt_id": "BOC_MPR_20251029_E03"}, {"excerpt_id": "BOC_MPR_20251029_E04"}]
+        },
+        "rate_direction": {
+          "label": "easing",
+          "confidence": "high",
+          "rationale": "The Bank lowered the policy rate to 2.25 percent.",
+          "evidence": [{"block_id": "BOC_MPR_20251029_B00024", "match_text": "lowers policy rate to 2¼%"}]
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "rationale": "No portfolio or market risk-appetite choice is stated.",
+          "evidence": [{"absence_locator": "full-document screening: portfolio risk appetite"}]
+        },
+        "horizon": {
+          "label": "over_12_months",
+          "confidence": "medium",
+          "rationale": "Projections extend through 2026 and 2027.",
+          "evidence": [{"block_id": "BOC_MPR_20251029_B00015", "match_text": "annual growth averaging 1.4% over 2026 and 2027"}]
+        }
+      }
+    },
+    {
+      "document_id": "BOC_MPR_20260429",
+      "review_notes": "Oil shock raises near-term inflation and uncertainty; policy rate is held.",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "medium",
+          "rationale": "Activity is on a lower path and inflation is higher after the energy shock.",
+          "evidence": [{"excerpt_id": "BOC_MPR_20260429_E02"}]
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "rationale": "Inflation rose and is expected to rise further before easing toward target.",
+          "evidence": [{"block_id": "BOC_MPR_20260429_B00007", "match_text": "inflation increased in March"}]
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "rationale": "The Bank maintained the policy rate at 2.25 percent.",
+          "evidence": [{"block_id": "BOC_MPR_20260429_B00027", "match_text": "maintains policy rate at 2¼%"}]
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "rationale": "No portfolio or market risk-appetite choice is stated.",
+          "evidence": [{"absence_locator": "full-document screening: portfolio risk appetite"}]
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "confidence": "medium",
+          "rationale": "Inflation is projected to rise in the near term before easing toward 2 percent in early 2027.",
+          "evidence": [{"block_id": "BOC_MPR_20260429_B00011", "match_text": "near term before easing toward 2% in early 2027"}]
+        }
+      }
+    },
+    {
+      "document_id": "RBA_MPD_20250708",
+      "review_notes": "RBA left rates unchanged with inflation risks more balanced, while retaining an uncertain outlook.",
+      "fields": {
+        "market_stance": {
+          "label": "neutral",
+          "confidence": "medium",
+          "rationale": "The Board judges inflation risks more balanced and is waiting for more information.",
+          "evidence": [{"block_id": "RBA_MPD_20250708_B00012", "match_text": "risks to inflation have become more balanced"}]
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "confidence": "medium",
+          "rationale": "Headline inflation was at the target midpoint and underlying inflation was moderating.",
+          "evidence": [{"block_id": "RBA_MPD_20250708_B00004", "match_text": "headline inflation"}]
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "rationale": "The Board left the cash rate target unchanged.",
+          "evidence": [{"block_id": "RBA_MPD_20250708_B00002", "match_text": "leave the cash rate target unchanged"}]
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "rationale": "No portfolio or market risk-appetite choice is stated.",
+          "evidence": [{"absence_locator": "full-document screening: portfolio risk appetite"}]
+        },
+        "horizon": {
+          "label": "0_3_months",
+          "confidence": "medium",
+          "rationale": "The Board chose to wait for a little more information before its next assessment.",
+          "evidence": [{"block_id": "RBA_MPD_20250708_B00012", "match_text": "wait for a little more information"}]
+        }
+      }
+    },
+    {
+      "document_id": "RBA_MPD_20250930",
+      "review_notes": "Domestic activity is recovering while uncertainty and inflation persistence remain.",
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "confidence": "medium",
+          "rationale": "Private demand is recovering but the Board remains alert to heightened uncertainty.",
+          "evidence": [
+            {"excerpt_id": "RBA_MPD_20250930_E04"},
+            {"excerpt_id": "RBA_MPD_20250930_E03"}
+          ]
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "confidence": "medium",
+          "rationale": "Headline and trimmed mean inflation were within the 2-3 percent target range, though the decline in underlying inflation slowed.",
+          "evidence": [{"block_id": "RBA_MPD_20250930_B00004", "match_text": "within the 2–3 per cent range"}]
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "rationale": "The Board left the cash rate unchanged.",
+          "evidence": [{"block_id": "RBA_MPD_20250930_B00002", "match_text": "leave the cash rate unchanged"}]
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "rationale": "No portfolio or market risk-appetite choice is stated.",
+          "evidence": [{"absence_locator": "full-document screening: portfolio risk appetite"}]
+        },
+        "horizon": {
+          "label": "0_3_months",
+          "confidence": "low",
+          "rationale": "The Board remains cautious and plans to update its view as incoming data evolve at upcoming meetings.",
+          "evidence": [{"block_id": "RBA_MPD_20250930_B00012", "match_text": "updating its view of the outlook as the data evolve"}]
+        }
+      }
+    },
+    {
+      "document_id": "RBA_MPD_20260203",
+      "review_notes": "RBA raised rates as inflation and demand pressures strengthened.",
+      "fields": {
+        "market_stance": {
+          "label": "risk_on",
+          "confidence": "medium",
+          "rationale": "Private demand and activity strengthened more than expected, alongside stronger inflation and capacity pressures.",
+          "evidence": [{"block_id": "RBA_MPD_20260203_B00004", "match_text": "Growth in private demand has strengthened substantially more than expected"}]
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "rationale": "Inflation picked up materially and is expected to remain above target for some time.",
+          "evidence": [{"block_id": "RBA_MPD_20260203_B00003", "match_text": "inflation is likely to remain above target for some time"}]
+        },
+        "rate_direction": {
+          "label": "tightening",
+          "confidence": "high",
+          "rationale": "The Board increased the cash rate target by 25 basis points.",
+          "evidence": [{"block_id": "RBA_MPD_20260203_B00002", "match_text": "increase the cash rate target by 25 basis points"}]
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "rationale": "No portfolio or market risk-appetite choice is stated.",
+          "evidence": [{"absence_locator": "full-document screening: portfolio risk appetite"}]
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "confidence": "low",
+          "rationale": "The Board expects inflation to remain above target for some time and monitors evolving data.",
+          "evidence": [{"block_id": "RBA_MPD_20260203_B00009", "match_text": "remain above target for some time"}]
+        }
+      }
+    },
+    {
+      "document_id": "RBA_MPD_20260811",
+      "review_notes": "Rates held at a restrictive level after three increases; inflation remains too high and return to target is distant.",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "high",
+          "rationale": "Financial conditions tightened, growth is slowing and inflation remains too high.",
+          "evidence": [{"excerpt_id": "RBA_MPD_20260811_E05"}]
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "rationale": "Headline inflation is still too high and is expected to remain high for some time.",
+          "evidence": [{"excerpt_id": "RBA_MPD_20260811_E03"}]
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "rationale": "The Board left the cash rate unchanged while retaining a tightening bias if upside inflation risks materialise.",
+          "evidence": [{"block_id": "RBA_MPD_20260811_B00002", "match_text": "leave the cash rate target unchanged"}]
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "rationale": "No portfolio or market risk-appetite choice is stated.",
+          "evidence": [{"absence_locator": "full-document screening: portfolio risk appetite"}]
+        },
+        "horizon": {
+          "label": "over_12_months",
+          "confidence": "medium",
+          "rationale": "Inflation is not expected to return to the midpoint until late 2027.",
+          "evidence": [{"block_id": "RBA_MPD_20260811_B00008", "match_text": "not expected to return to around the midpoint of the target range until late 2027"}]
+        }
+      }
+    }
+  ]
+}
+

@@ -24,7 +24,9 @@
   ],
   "properties": {
     "schema_version": {"const": "annotation-batch-v1"},
-    "batch_id": {"const": "batch_01_first_8"},
+    "batch_id": {
+      "enum": ["batch_01_first_8", "batch_02_remaining_8"]
+    },
     "generated_at_utc": {"type": "string", "format": "date-time"},
     "review_mode": {"const": "agent_assisted_source_review"},
     "reviewer_id": {"const": "codex-assisted-source-review-v1"},

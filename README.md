@@ -12,7 +12,7 @@ models can produce trading calls. A document can only produce a categorical
 view with a source locator, an availability timestamp, and a human review state.
 Portfolio weights are computed later by deterministic code.
 
-## Current status: Day 8 accepted
+## Current status: Day 9 accepted
 
 The project has completed its contracts, source-freeze and text-structure
 stages, its unlabelled evidence shortlist, and a deterministic baseline:
@@ -29,7 +29,7 @@ stages, its unlabelled evidence shortlist, and a deterministic baseline:
 - a parser-coverage audit for all 16 documents;
 - 77 short candidate-evidence excerpts with exact locators and hashes;
 - 80 document-field baseline records with explicit abstention;
-- a provisional 8-document, 40-field source-review batch;
+- two provisional 8-document, 40-field source-review batches;
 - a pilot agreement/error evaluation with explicit non-human reference status;
 - a disabled-by-default, schema-constrained LLM extractor contract with cache;
 - contract tests and a project log.
@@ -121,7 +121,8 @@ ledger, subject to each publisher's terms.
 
 ## Next workday
 
-Create the second provisional source-review batch for the remaining eight
-documents. Preserve exact evidence locators and review-provenance caveats. Do not
-call a real model, generate prices or start the backtest.
+Combine both provisional annotation batches into a single 16-document reference
+artifact and rerun the baseline evaluation. Preserve the non-human provenance and
+do not tune the frozen baseline. Do not call a real model, generate prices or
+start the backtest.
 

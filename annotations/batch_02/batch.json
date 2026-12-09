@@ -1,0 +1,682 @@
+{
+  "schema_version": "annotation-batch-v1",
+  "batch_id": "batch_02_remaining_8",
+  "generated_at_utc": "2026-12-09T02:02:42.600614Z",
+  "review_mode": "agent_assisted_source_review",
+  "reviewer_id": "codex-assisted-source-review-v1",
+  "human_reviewed": false,
+  "baseline_visible": true,
+  "independent_of_baseline": false,
+  "intended_use": "provisional_reference_pending_independent_human_review",
+  "status": "provisional_review_pending_independent_human_review",
+  "decisions_sha256": "025b33921006a69fa956cf367171889f25ec56ca3e7db6362afd426823ff7704",
+  "source_manifest_sha256": "1e2d8d4d4789e13cb26a1e3c75ea2eaf794fdaa793b62e4cb3ce71c3e694d871",
+  "extraction_manifest_sha256": "b0bfa293c1cf728820fc06a82948871cb8df54db8d05917377dbec93197333c0",
+  "evidence_catalog_sha256": "7709002b7823de8e825395247622c6ead05c7f4d0df3db7229e23a4894b951f6",
+  "baseline_sha256": "01a71de4ce8ef7a29f394e6cad9292f77fc5634e49c617ae8e60a1902c3f3423",
+  "documents": [
+    {
+      "document_id": "BOC_MPR_20250129",
+      "source": {
+        "publisher": "Bank of Canada",
+        "title": "Monetary Policy Report—January 2025",
+        "source_url": "https://www.bankofcanada.ca/publications/mpr/mpr-2025-01-29/",
+        "publication_date": "2025-01-29",
+        "publication_timezone": "America/Toronto",
+        "available_at_utc": "2025-01-30T05:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "2828ae42299c7340d4c832d74743184337a9961d1bba0b7b201a3f96848dbf94"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—January 2025 > block 4",
+              "quote": "In the absence of new tariffs, growth is forecast to strengthen, and inflation remains close to 2%.",
+              "quote_is_exact": true
+            },
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 16",
+              "quote": "Both upside and downside risks surround the outlook, and the Bank is equally concerned with inflation rising above the 2% target or falling below it.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Growth is expected to strengthen without new tariffs, but tariff threats are a major source of uncertainty."
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 12",
+              "quote": "Inflation is expected to remain near the 2% target over the projection horizon .",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Inflation is expected to remain near the 2 percent target over the projection horizon."
+        },
+        "rate_direction": {
+          "label": "easing",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Bank of Canada reduces policy rate by 25 basis points to 3%, announces end of quantitative tightening > block 7",
+              "quote": "The Bank of Canada today reduced its target for the overnight rate to 3%, with the Bank Rate at 3.25% and the deposit rate at 2.95%.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Bank reduced the overnight rate target by 25 basis points."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "The report states no portfolio or market risk-appetite preference."
+        },
+        "horizon": {
+          "label": "over_12_months",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 14",
+              "quote": "Canadian economic growth is forecast to average 1.8% in 2025 and 2026. Household spending strengthens and is anticipated to remain robust, supported by past cuts to interest rates. Excess supply is expected to gradually dissipate over the projection.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The projection covers growth in both 2025 and 2026."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-09T02:02:42.600614Z",
+      "direct_trade_instruction": false,
+      "notes": "Bank of Canada report review. Growth and inflation are constructive, but US tariff risk creates material uncertainty."
+    },
+    {
+      "document_id": "BOC_MPR_20250416",
+      "source": {
+        "publisher": "Bank of Canada",
+        "title": "Monetary Policy Report—April 2025",
+        "source_url": "https://www.bankofcanada.ca/publications/mpr/mpr-2025-04-16/",
+        "publication_date": "2025-04-16",
+        "publication_timezone": "America/Toronto",
+        "available_at_utc": "2025-04-17T04:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "055e64a8f2816df8c1792dffb694c00d46be0587aa489d98f8dac60db356e62c"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Overview > block 5",
+              "quote": "However, the escalating trade conflict is diminishing growth prospects.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Prior growth was strong, but tariffs and trade uncertainty are expected to weaken activity while affecting prices."
+        },
+        "inflation_focus": {
+          "label": "mixed",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Overview > block 5",
+              "quote": "While tariffs are expected to increase price pressures, removing the consumer carbon tax has lowered energy prices.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Tariffs add price pressures while removal of the carbon tax lowers energy prices."
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—April 2025 > block 23",
+              "quote": "Bank of Canada holds policy rate at 2¾%",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Bank held the policy rate at 2.75 percent."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "No portfolio or market risk-appetite choice is stated."
+        },
+        "horizon": {
+          "label": "unclear",
+          "confidence": "low",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Outlook > block 11",
+              "quote": "The trade conflict has made the outlook for the Canadian economy highly uncertain.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The report presents a wide range of scenarios without one signal-validity horizon."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-09T02:02:42.600614Z",
+      "direct_trade_instruction": false,
+      "notes": "Trade conflict creates opposing inflation and growth effects; no portfolio risk-appetite statement."
+    },
+    {
+      "document_id": "BOC_MPR_20251029",
+      "source": {
+        "publisher": "Bank of Canada",
+        "title": "Monetary Policy Report—October 2025",
+        "source_url": "https://www.bankofcanada.ca/publications/mpr/mpr-2025-10-29/",
+        "publication_date": "2025-10-29",
+        "publication_timezone": "America/Toronto",
+        "available_at_utc": "2025-10-30T04:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "f420909a37b988e8ddd6e6c8f0f3599a9f44eada4bfdb2b23d134ac72da74a0a"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Outlook > block 11",
+              "quote": "The ongoing trade conflict is fundamentally reshaping Canada’s economy and will have a lasting negative impact on economic activity.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Tariffs reduce demand and the report describes a lasting negative impact on activity."
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Projections > block 15",
+              "quote": "Inflation is expected to remain around 2% over the projection horizon.",
+              "quote_is_exact": true
+            },
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Overview > block 5",
+              "quote": "Total inflation has been around 2%, while underlying inflation has continued to be about 2½%.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Total inflation is near 2 percent and projected to remain around target, although underlying inflation is somewhat higher."
+        },
+        "rate_direction": {
+          "label": "easing",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—October 2025 > block 24",
+              "quote": "Bank of Canada lowers policy rate to 2¼%",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Bank lowered the policy rate to 2.25 percent."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "No portfolio or market risk-appetite choice is stated."
+        },
+        "horizon": {
+          "label": "over_12_months",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Projections > block 15",
+              "quote": "Economic growth in Canada is projected to strengthen from around 0.75% in the second half of 2025, with annual growth averaging 1.4% over 2026 and 2027. Inflation is expected to remain around 2% over the projection horizon.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Projections extend through 2026 and 2027."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-09T02:02:42.600614Z",
+      "direct_trade_instruction": false,
+      "notes": "Growth weakens under tariffs while total inflation remains near target."
+    },
+    {
+      "document_id": "BOC_MPR_20260429",
+      "source": {
+        "publisher": "Bank of Canada",
+        "title": "Monetary Policy Report—April 2026",
+        "source_url": "https://www.bankofcanada.ca/publications/mpr/mpr-2026-04-29/",
+        "publication_date": "2026-04-29",
+        "publication_timezone": "America/Toronto",
+        "available_at_utc": "2026-04-30T04:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "4b2de138f432dee887cbd840ba8bb997ef7ae569c6f61c8f0606c91bc51fa9c3"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Outlook > block 11",
+              "quote": "The Canadian economy continues to adjust to US tariffs and trade uncertainty, with economic activity on a lower path than before tariffs were imposed.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Activity is on a lower path and inflation is higher after the energy shock."
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Current conditions > block 7",
+              "quote": "After being close to 2% for more than a year, inflation increased in March as the war in the Middle East pushed up oil prices.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Inflation rose and is expected to rise further before easing toward target."
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—April 2026 > block 27",
+              "quote": "Bank of Canada maintains policy rate at 2¼%",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Bank maintained the policy rate at 2.25 percent."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "No portfolio or market risk-appetite choice is stated."
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Outlook > block 11",
+              "quote": "Inflation is projected to rise in the near term before easing toward 2% in early 2027, while economic growth remains modest.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Inflation is projected to rise in the near term before easing toward 2 percent in early 2027."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-09T02:02:42.600614Z",
+      "direct_trade_instruction": false,
+      "notes": "Oil shock raises near-term inflation and uncertainty; policy rate is held."
+    },
+    {
+      "document_id": "RBA_MPD_20250708",
+      "source": {
+        "publisher": "Reserve Bank of Australia",
+        "title": "Statement by the Monetary Policy Board: Monetary Policy Decision—8 July 2025",
+        "source_url": "https://www.rba.gov.au/media-releases/2025/mr-25-17.html",
+        "publication_date": "2025-07-08",
+        "publication_timezone": "Australia/Sydney",
+        "available_at_utc": "2025-07-08T14:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "9562bdf516a56df9da068e38d2258a4209fc165b4489bf23bbed9f2ad523ce2a"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "neutral",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+              "quote": "The Board continues to judge that the risks to inflation have become more balanced and the labour market remains strong.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Board judges inflation risks more balanced and is waiting for more information."
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Inflation has continued to moderate. > block 4",
+              "quote": "since the peak in 2022, as higher interest rates have been working to bring aggregate demand and supply closer towards balance. In the March quarter, headline inflation, which has partly been affected by temporary cost of living relief, was at the midpoint of the target range while trimmed mean inflation was at 2.9 per cent. The baseline forecast in May was for underlying inflation to continue to moderate to around the midpoint of the 2–3 per cen",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Headline inflation was at the target midpoint and underlying inflation was moderating."
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 2",
+              "quote": "At its meeting today, the Board decided to leave the cash rate target unchanged at 3.85 per cent.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Board left the cash rate target unchanged."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "No portfolio or market risk-appetite choice is stated."
+        },
+        "horizon": {
+          "label": "0_3_months",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+              "quote": "ious about the outlook, particularly given the heightened level of uncertainty about both aggregate demand and supply. The Board judged that it could wait for a little more information to confirm that inflation remains on track to reach 2.5 per cent on a sustainable basis. It noted that monetary policy is well placed to respond decisively to international developments if they were to have material implications for activity and inflation in Austra",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Board chose to wait for a little more information before its next assessment."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-09T02:02:42.600614Z",
+      "direct_trade_instruction": false,
+      "notes": "RBA left rates unchanged with inflation risks more balanced, while retaining an uncertain outlook."
+    },
+    {
+      "document_id": "RBA_MPD_20250930",
+      "source": {
+        "publisher": "Reserve Bank of Australia",
+        "title": "Statement by the Monetary Policy Board: Monetary Policy Decision—30 September 2025",
+        "source_url": "https://www.rba.gov.au/media-releases/2025/mr-25-27.html",
+        "publication_date": "2025-09-30",
+        "publication_timezone": "Australia/Sydney",
+        "available_at_utc": "2025-09-30T14:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "0ef75eb0fbd18dc59b70f65f5159b93ff6349e06fdd17618fa8529d2190cb584"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Domestic economic activity is recovering but the outlook remains uncertain. > block 6",
+              "quote": "In particular, private consumption is picking up as real household incomes rise and measures of financial conditions ease.",
+              "quote_is_exact": true
+            },
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+              "quote": "The Board remains alert to the heightened level of uncertainty about the outlook.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Private demand is recovering but the Board remains alert to heightened uncertainty."
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The decline in underlying inflation has slowed. > block 4",
+              "quote": "Both headline and trimmed mean inflation were within the 2–3 per cent range in the June quarter.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Headline and trimmed mean inflation were within the 2-3 percent target range, though the decline in underlying inflation slowed."
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 2",
+              "quote": "At its meeting today, the Board decided to leave the cash rate unchanged at 3.60 per cent.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Board left the cash rate unchanged."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "No portfolio or market risk-appetite choice is stated."
+        },
+        "horizon": {
+          "label": "0_3_months",
+          "confidence": "low",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+              "quote": "The Board judged that it was appropriate to remain cautious, updating its view of the outlook as the data evolve.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Board remains cautious and plans to update its view as incoming data evolve at upcoming meetings."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-09T02:02:42.600614Z",
+      "direct_trade_instruction": false,
+      "notes": "Domestic activity is recovering while uncertainty and inflation persistence remain."
+    },
+    {
+      "document_id": "RBA_MPD_20260203",
+      "source": {
+        "publisher": "Reserve Bank of Australia",
+        "title": "Statement by the Monetary Policy Board: Monetary Policy Decision—3 February 2026",
+        "source_url": "https://www.rba.gov.au/media-releases/2026/mr-26-03.html",
+        "publication_date": "2026-02-03",
+        "publication_timezone": "Australia/Sydney",
+        "available_at_utc": "2026-02-03T13:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "8529069a5760a148020eb2aa78a948e1ad17e3153f37a0a6c7ed33c8b9646311"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "risk_on",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+              "quote": "Growth in private demand has strengthened substantially more than expected, driven by both household spending and investment.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Private demand and activity strengthened more than expected, alongside stronger inflation and capacity pressures."
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 3",
+              "quote": "As a result, the Board considers that inflation is likely to remain above target for some time.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Inflation picked up materially and is expected to remain above target for some time."
+        },
+        "rate_direction": {
+          "label": "tightening",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 2",
+              "quote": "At its meeting today, the Board decided to increase the cash rate target by 25 basis points to 3.85 per cent.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Board increased the cash rate target by 25 basis points."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "No portfolio or market risk-appetite choice is stated."
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "confidence": "low",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 9",
+              "quote": "The Board judged that inflation is likely to remain above target for some time and it was appropriate to increase the cash rate target.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Board expects inflation to remain above target for some time and monitors evolving data."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-09T02:02:42.600614Z",
+      "direct_trade_instruction": false,
+      "notes": "RBA raised rates as inflation and demand pressures strengthened."
+    },
+    {
+      "document_id": "RBA_MPD_20260811",
+      "source": {
+        "publisher": "Reserve Bank of Australia",
+        "title": "Statement by the Monetary Policy Board: Monetary Policy Decision—11 August 2026",
+        "source_url": "https://www.rba.gov.au/media-releases/2026/mr-26-19.html",
+        "publication_date": "2026-08-11",
+        "publication_timezone": "Australia/Sydney",
+        "available_at_utc": "2026-08-11T14:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "6810e3ad651ef0c3b200310ec58cf5e6166cb2475285c6358e23fa1d7bb8743a"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+              "quote": "Financial conditions have tightened in response to three increases in the cash rate target this year.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Financial conditions tightened, growth is slowing and inflation remains too high."
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 3",
+              "quote": "While the impact of the Middle East conflict on inflation has so far been less than expected, headline inflation is still too high.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Headline inflation is still too high and is expected to remain high for some time."
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 2",
+              "quote": "At its meeting today, the Board decided to leave the cash rate target unchanged at 4.35 per cent.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Board left the cash rate unchanged while retaining a tightening bias if upside inflation risks materialise."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "No portfolio or market risk-appetite choice is stated."
+        },
+        "horizon": {
+          "label": "over_12_months",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 8",
+              "quote": "It is not expected to return to around the midpoint of the target range until late 2027 and there are upside risks to this projection.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Inflation is not expected to return to the midpoint until late 2027."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-09T02:02:42.600614Z",
+      "direct_trade_instruction": false,
+      "notes": "Rates held at a restrictive level after three increases; inflation remains too high and return to target is distant."
+    }
+  ]
+}

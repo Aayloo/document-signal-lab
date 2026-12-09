@@ -390,3 +390,48 @@ remaining eight documents, with exact evidence locators and the same
 non-independent review caveat. Do not call a real model, generate prices or
 start the backtest.
 
+## Day 9 — 2026-12-09
+
+**Status:** accepted after batch-02 schema and evidence-locator tests.
+
+### 已完成
+
+- Reviewed the remaining eight frozen documents: four Bank of Canada reports and
+  four RBA policy decisions.
+- Recorded 40 additional document-field annotations with labels, confidence,
+  rationale and exact evidence.
+- Preserved the same provisional agent-assisted review provenance and non-human
+  review caveat as Batch 01.
+- Covered all five controlled fields; `risk_appetite` remains `not_mentioned`
+  for every source in this batch.
+- Did not call a real model, generate prices or start the backtest.
+
+### 验证结果
+
+- Documents: **8**; document-field records: **40**.
+- Confidence: **14 high, 23 medium, 3 low**.
+- Explicit abstention: **9**.
+- All non-absence evidence matches the cited local text block exactly.
+- All absence records carry a full-document screening locator.
+- `python -m pytest -q`: **62 tests passed**.
+- Tests validated Batch 02 scope, review provenance, source/config hashes,
+  exact evidence quotations and the absence of any direct trade instruction.
+
+### 未完成风险
+
+- This batch is not independent human gold because the baseline was visible
+  during review.
+- The two batches have not yet been combined into one reference artifact.
+- Document-level horizon labels require judgment where a report contains
+  near-term and longer-horizon statements.
+- `risk_appetite` remains absent across all 16 provisional reviews.
+- The overall reference remains pilot-sized and cannot support broad accuracy
+  claims.
+
+### Day 10 唯一动作
+
+On **2026-12-10**, combine Batch 01 and Batch 02 into one 16-document provisional
+reference artifact and rerun the baseline evaluation. Preserve non-human
+provenance and keep the baseline unchanged. Do not call a real model, generate
+prices or start the backtest.
+
