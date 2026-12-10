@@ -21,7 +21,7 @@
   ],
   "properties": {
     "schema_version": {"const": "baseline-evaluation-v1"},
-    "generated_for": {"const": "2026-12-07"},
+    "generated_for": {"enum": ["2026-12-07", "2026-12-10"]},
     "status": {"const": "pilot_evaluation_complete"},
     "metric_interpretation": {
       "const": "agreement_with_provisional_agent_assisted_reference_not_human_accuracy"
@@ -42,7 +42,12 @@
         "human_reviewed": {"const": false},
         "baseline_visible": {"const": true},
         "independent_of_baseline": {"const": false},
-        "status": {"const": "provisional_review_pending_independent_human_review"}
+        "status": {
+          "enum": [
+            "provisional_review_pending_independent_human_review",
+            "provisional_reference_complete_pending_independent_human_review"
+          ]
+        }
       }
     },
     "generated_at_utc": {"type": "string", "format": "date-time"},
@@ -54,7 +59,7 @@
     "comparisons": {
       "type": "array",
       "minItems": 40,
-      "maxItems": 40
+      "maxItems": 80
     }
   }
 }

@@ -1,0 +1,1368 @@
+{
+  "schema_version": "provisional-reference-v1",
+  "generated_at_utc": "2026-12-10T06:08:36.072540Z",
+  "status": "provisional_reference_complete_pending_independent_human_review",
+  "review_mode": "agent_assisted_source_review",
+  "reviewer_id": "codex-assisted-source-review-v1",
+  "human_reviewed": false,
+  "baseline_visible": true,
+  "independent_of_baseline": false,
+  "intended_use": "provisional_reference_pending_independent_human_review",
+  "document_count": 16,
+  "field_record_count": 80,
+  "source_batches": [
+    {
+      "batch_id": "batch_01_first_8",
+      "path": "annotations/batch_01/batch.json",
+      "sha256": "7e8f359e74d64a51402f9a3702d884ab5592b2e690409999c5eabd6887e2d5af",
+      "document_count": 8
+    },
+    {
+      "batch_id": "batch_02_remaining_8",
+      "path": "annotations/batch_02/batch.json",
+      "sha256": "8384592bf3d1953b436dbb18cf201cc7790c425c4513192dac34ea6a35000310",
+      "document_count": 8
+    }
+  ],
+  "source_manifest_sha256": "1e2d8d4d4789e13cb26a1e3c75ea2eaf794fdaa793b62e4cb3ce71c3e694d871",
+  "evidence_catalog_sha256": "7709002b7823de8e825395247622c6ead05c7f4d0df3db7229e23a4894b951f6",
+  "baseline_sha256": "01a71de4ce8ef7a29f394e6cad9292f77fc5634e49c617ae8e60a1902c3f3423",
+  "documents": [
+    {
+      "document_id": "FED_FOMC_20250129",
+      "source": {
+        "publisher": "Board of Governors of the Federal Reserve System",
+        "title": "Federal Reserve issues FOMC statement",
+        "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250129a.htm",
+        "publication_date": "2025-01-29",
+        "publication_timezone": "America/New_York",
+        "available_at_utc": "2025-01-30T05:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "0dad0979d6fac12a88e481e9ead6ca616778755873a9f55a22f84179d41007d6"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "risk_on",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+              "quote": "Recent indicators suggest that economic activity has continued to expand at a solid pace.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Activity is expanding at a solid pace and labor-market conditions remain solid."
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+              "quote": "Inflation remains somewhat elevated.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The statement explicitly says inflation remains somewhat elevated."
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+              "quote": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 4-1/4 to 4-1/2 percent.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Committee maintained the federal funds target range."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "The statement describes economic and policy risks but does not state a portfolio risk-appetite preference."
+        },
+        "horizon": {
+          "label": "unclear",
+          "confidence": "low",
+          "evidence": [
+            {
+              "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+              "quote": "In considering the extent and timing of additional adjustments to the target range for the federal funds rate, the Committee will carefully assess incoming data, the evolving outlook, and the balance of risks.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Committee discusses timing and the evolving outlook without a measurable horizon."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-04T01:58:27.525302Z",
+      "direct_trade_instruction": false,
+      "notes": "Statement-level review. No portfolio appetite or explicit signal-validity horizon is stated."
+    },
+    {
+      "document_id": "FED_MPR_20250620",
+      "source": {
+        "publisher": "Board of Governors of the Federal Reserve System",
+        "title": "Monetary Policy Report, June 2025",
+        "source_url": "https://www.federalreserve.gov/monetarypolicy/files/20250620_mprfullreport.pdf",
+        "publication_date": "2025-06-20",
+        "publication_timezone": "America/New_York",
+        "available_at_utc": "2025-06-21T04:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "6f8538cb4ce2902ac35cc9ec8311feda6c5c94953b76db50de94192741bb07f4"
+      },
+      "text_route": "pdf_text_layer",
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "pdf:page 11, block 1",
+              "quote": "The labor market is in solid shape, with a moderate pace of job gains so far this year and the unemploy- ment rate at a low level.",
+              "quote_is_exact": true
+            },
+            {
+              "locator": "pdf:page 11, block 1",
+              "quote": "However, measures of household and business sentiment have declined this year amid concerns about the effects of higher tariffs on inflation and employment as well as heightened uncertainty about the economic outlook.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Labor-market conditions are solid, but growth paused and household and business sentiment declined."
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "pdf:page 11, block 1",
+              "quote": "1 Inflation has continued to moderate this year, though it remains somewhat elevated.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Inflation moderated but remained somewhat elevated."
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "pdf:page 11, block 1",
+              "quote": "With the labor market at or near maximum employment and inflation continuing to moderate, the Federal Open Market Committee (FOMC) has maintained the target range for the federal funds rate at 4¼ to 4½ percent.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The FOMC maintained the target range and described the stance as positioned to wait."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "The report discusses financial vulnerabilities but makes no stated portfolio risk-appetite choice."
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "pdf:page 8, block 1",
+              "quote": "Therefore, the Committee’s policy decisions reflect its longer-run goals, its medium-term outlook, and its assessments of the balance of risks, including risks to the financial system that could impede the attainment of the Committee’s goals.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Policy decisions are explicitly tied to the medium-term outlook."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-04T01:58:27.525302Z",
+      "direct_trade_instruction": false,
+      "notes": "Report-level review using the summary and policy-strategy statements."
+    },
+    {
+      "document_id": "FED_FOMC_20260429",
+      "source": {
+        "publisher": "Board of Governors of the Federal Reserve System",
+        "title": "Federal Reserve issues FOMC statement",
+        "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm",
+        "publication_date": "2026-04-29",
+        "publication_timezone": "America/New_York",
+        "available_at_utc": "2026-04-30T04:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "182009aaa95b743541b6d6dbc231362154d994a340a01c6ee596b6b6d31f3f6b"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+              "quote": "Recent indicators suggest that economic activity has been expanding at a solid pace.",
+              "quote_is_exact": true
+            },
+            {
+              "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+              "quote": "Developments in the Middle East are contributing to a high level of uncertainty about the economic outlook.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Activity is expanding at a solid pace, but uncertainty is described as high."
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+              "quote": "Inflation is elevated, in part reflecting the recent increase in global energy prices.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The statement explicitly says inflation is elevated."
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+              "quote": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 3‑1/2 to 3‑3/4 percent.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Committee maintained the target range, despite dissents over timing and bias."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "The statement contains no explicit portfolio risk-appetite preference."
+        },
+        "horizon": {
+          "label": "unclear",
+          "confidence": "low",
+          "evidence": [
+            {
+              "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+              "quote": "In considering the extent and timing of additional adjustments to the target range for the federal funds rate, the Committee will carefully assess incoming data, the evolving outlook, and the balance of risks.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Timing is discussed without a measurable horizon."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-04T01:58:27.525302Z",
+      "direct_trade_instruction": false,
+      "notes": "Statement-level review. Dissents concern policy timing and bias, not an asserted portfolio risk appetite."
+    },
+    {
+      "document_id": "FED_MPR_20260710",
+      "source": {
+        "publisher": "Board of Governors of the Federal Reserve System",
+        "title": "Monetary Policy Report, July 2026",
+        "source_url": "https://www.federalreserve.gov/monetarypolicy/files/20260710_mprfullreport.pdf",
+        "publication_date": "2026-07-10",
+        "publication_timezone": "America/New_York",
+        "available_at_utc": "2026-07-11T04:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "d8109da697abd4c58a5f1fb074d4b5cbcd197df1baf9e1f6e7620e5812e14a37"
+      },
+      "text_route": "pdf_text_layer",
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "pdf:page 9, block 1",
+              "quote": "O verall, economic activity is expanding at a solid pace despite elevated uncer- tainty that owes, in part, to the conflict in the Middle East .",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Activity is solid, but inflation is elevated and uncertainty remains material."
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "pdf:page 9, block 1",
+              "quote": "1 Inflation has risen this year and remains elevated relative to the Federal Open Market Commit- tee’s (FOMC) longer-run objective of 2 percent, in part reflecting supply shocks that have driven price increases in certain sectors, including energy .",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Inflation is described as elevated relative to the 2 percent objective."
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "pdf:page 9, block 1",
+              "quote": "Ag ainst this backdrop and in support of the Federal Reserve’s dual mandate, the FOMC has main- tained the target range for the federal funds rate at 3½ to 3¾ percent since the beginning of the year .",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The FOMC maintained the target range through the report period."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "Financial vulnerabilities are discussed without a stated portfolio risk-appetite choice."
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "pdf:page 6, block 1",
+              "quote": "T herefore, the Committee’s policy decisions reflect its longer-run goals, its medium-term outlook, and its assessments of the balance of risks, including risks to the financial system that could impede the attainment of the Committee’s goals .",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The policy decision is tied to the medium-term outlook."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-04T01:58:27.525302Z",
+      "direct_trade_instruction": false,
+      "notes": "Report-level review using the summary and monetary-policy strategy section."
+    },
+    {
+      "document_id": "ECB_FSR_202505",
+      "source": {
+        "publisher": "European Central Bank",
+        "title": "Financial Stability Review, May 2025",
+        "source_url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202505~0cde5244f6.en.html",
+        "publication_date": "2025-05-21",
+        "publication_timezone": "Europe/Berlin",
+        "available_at_utc": "2025-05-21T22:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "18244ea368a881ff5a71e0016a4a7697c4c7a9c1c24141e8880ab5428aa76b82"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+              "quote": "That said, the credit risk outlook for corporate and household portfolios remains tilted to the downside, given weak macro-financial conditions, the lagged impact of high interest rates on borrowers and escalating trade tensions.",
+              "quote_is_exact": true
+            },
+            {
+              "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > Chart 4 > block 43",
+              "quote": "However, weak economic conditions, coupled with rising protectionism and trade policy uncertainty, have led to a deteriorating credit risk outlook, exposing the NBFI sector to revaluation losses from unexpected downgrades and increasing default risk.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The report highlights weak conditions, deteriorating credit risk and downside risks after a major uncertainty shock."
+        },
+        "inflation_focus": {
+          "label": "unclear",
+          "confidence": "low",
+          "evidence": [
+            {
+              "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+              "quote": "Although the announcements of trade agreements between the United States and some of its trading partners point towards an easing of trade tensions, concerns remain that these tensions could escalate into a trade war with the potential for significant adverse impacts on global growth, inflation and asset prices.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The report says trade tensions could affect inflation but does not establish a directional inflation regime."
+        },
+        "rate_direction": {
+          "label": "easing",
+          "confidence": "low",
+          "evidence": [
+            {
+              "locator": "html:div.section > Overview > Stretched valuations and declining non-bank liquidity make markets prone to further outsized reactions > block 26",
+              "quote": "n in euro area commercial real estate (CRE) markets appears to be bottoming out as recent price corrections have reduced broader overvaluation, while easing monetary policy has strengthened confidence in CRE markets to some extent ( Section 1.5 ). That said, downside risks prevail, as the sector continues to be challenged by structural factors such as lower demand for office space and for non-prime and non-energy efficient properties – which is a",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The report refers to easing monetary policy supporting commercial real estate, without specifying a future policy path."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "The report discusses risk sentiment and vulnerabilities but states no portfolio risk-appetite choice."
+        },
+        "horizon": {
+          "label": "unclear",
+          "confidence": "low",
+          "evidence": [
+            {
+              "locator": "html:div.section > Overview > Stretched valuations and declining non-bank liquidity make markets prone to further outsized reactions > block 26",
+              "quote": "In fact, real estate markets are highly sensitive to fluctuations in long-term interest rates and business cycle developments, which implies notable downside risks against the current backdrop of high macroeconomic uncertainty and geopolitical risks.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The report discusses current vulnerabilities and tail events without a single signal-validity horizon."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-04T01:58:27.525302Z",
+      "direct_trade_instruction": false,
+      "notes": "Financial-stability report review. It describes risks and conditions rather than an allocation recommendation."
+    },
+    {
+      "document_id": "ECB_FSR_202511",
+      "source": {
+        "publisher": "European Central Bank",
+        "title": "Financial Stability Review, November 2025",
+        "source_url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202511~263b5810d4.en.html",
+        "publication_date": "2025-11-26",
+        "publication_timezone": "Europe/Berlin",
+        "available_at_utc": "2025-11-26T23:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "34a5a3ddf71f58bbb73c473b3cf8266a96c7268a77293e00886aad7e89902902"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > block 54",
+              "quote": "Additionally, it is possible that risk sentiment could deteriorate again as some risky asset valuations remain high, with relatively benign pricing seemingly at odds with prevailing uncertainties about macro-financial and geoeconomic conditions.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Vulnerabilities remain elevated and risk sentiment could deteriorate again."
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Some fiscal paths may raise debt sustainability concerns > Chart 1.4 > block 87",
+              "quote": "Higher interest rates, coupled with inflation stabilising around the ECB’s 2% target and subdued real economic growth, imply that the favourable impact of the interest rate-growth differential on debt levels will fade.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Inflation is described as stabilising around the ECB's 2 percent target."
+        },
+        "rate_direction": {
+          "label": "easing",
+          "confidence": "low",
+          "evidence": [
+            {
+              "locator": "html:div.section > 2 Financial markets > 2.2 Compressed risk pricing in equity and corporate bond markets > block 171",
+              "quote": "In the United States, policy rates are expected to fall sharply and the end of quantitative tightening has been announced, while the probability of recession has recently declined.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The report cites expectations that US policy rates will fall sharply; the directional signal is market-based rather than an ECB decision."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "The report identifies leverage and liquidity vulnerabilities but states no portfolio risk-appetite preference."
+        },
+        "horizon": {
+          "label": "unclear",
+          "confidence": "low",
+          "evidence": [
+            {
+              "locator": "html:div.section > 3 Euro area banking sector > 3.1 An improving near-term outlook for banking sector profitability, although some downside risks remain > Chart 3.3 > block 232",
+              "quote": "That said, these benign profitability projections remain subject to downside risks.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Near- and longer-term risks are discussed without one document-level validity horizon."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-04T01:58:27.525302Z",
+      "direct_trade_instruction": false,
+      "notes": "Financial-stability report review using the overview and macro-financial sections."
+    },
+    {
+      "document_id": "ECB_FSR_202605",
+      "source": {
+        "publisher": "European Central Bank",
+        "title": "Financial Stability Review, May 2026",
+        "source_url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202605~50566915a7.en.html",
+        "publication_date": "2026-05-27",
+        "publication_timezone": "Europe/Berlin",
+        "available_at_utc": "2026-05-27T22:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "9ad3dd3b647bd4b803f540c908702edcf32e4b618d397a03236da661a7708037"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:div.section > Overview > Vulnerabilities among non-banks, including those active in private markets, could amplify financial market stress > Chart 3 > block 37",
+              "quote": "Inadequate liquidity buffers in times of heightened volatility ( Chart 3 , panel c) and liquidity mismatch in open-ended investment funds, especially in corporate bond and private credit funds, could exacerbate market volatility in times of stress through procyclical selling.",
+              "quote_is_exact": true
+            },
+            {
+              "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Trade fragmentation and energy supply disruptions are clouding the outlook for the euro area > Chart 1.1 > block 62",
+              "quote": "This baseline projection now appears increasingly benign, however, with risks tilted to the upside for inflation and to the downside for growth.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The report is shaped by acute geopolitical stress, downside growth risks and possible abrupt market sell-offs."
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Trade fragmentation and energy supply disruptions are clouding the outlook for the euro area > Chart 1.1 > block 62",
+              "quote": "This baseline projection now appears increasingly benign, however, with risks tilted to the upside for inflation and to the downside for growth.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Risks are described as tilted to the upside for inflation after the energy shock."
+        },
+        "rate_direction": {
+          "label": "unclear",
+          "confidence": "low",
+          "evidence": [
+            {
+              "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+              "quote": "Rising energy prices and higher interest rates would exacerbate cost pressures, as would lingering tariff-related uncertainty and potential supply chain disruptions.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The report discusses consequences of higher rates but does not state one expected policy direction."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "The report warns about leverage and liquidity but states no portfolio risk-appetite preference."
+        },
+        "horizon": {
+          "label": "unclear",
+          "confidence": "low",
+          "evidence": [
+            {
+              "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+              "quote": "Negative surprises – including sharply deteriorating outlooks for energy markets, inflation and growth, a re-escalation of trade tensions, sudden shifts in monetary policy expectations or intensifying market concerns about AI disruption risk – could trigger abrupt sentiment shifts, with spillovers across asset classes and regions.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The severity and duration of the fallout are explicitly uncertain."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-04T01:58:27.525302Z",
+      "direct_trade_instruction": false,
+      "notes": "Financial-stability report review after an acute geopolitical and energy shock."
+    },
+    {
+      "document_id": "ECB_FSR_202611",
+      "source": {
+        "publisher": "European Central Bank",
+        "title": "Financial Stability Review, November 2026",
+        "source_url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202611~e03b919d36.en.html",
+        "publication_date": "2026-11-18",
+        "publication_timezone": "Europe/Berlin",
+        "available_at_utc": "2026-11-18T23:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "17ff6177458050a107fa774ce0e2467292f216cb8e07ee646fdb4ab49687ee1e"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:div.section > Overview > Financial stability vulnerabilities remain high, with risks from AI valuations, sovereigns and geopolitics looming > block 52",
+              "quote": "All in all, risks from AI valuations, sovereigns and geoeconomic tensions and are weighing on the outlook for euro area financial stability.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Financial-stability vulnerabilities remain high across AI valuations, sovereign risk and geopolitics."
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Euro area economy balances resilience and headwinds > Chart 1.1 > block 58",
+              "quote": "Geopolitical conflicts and extreme weather events are driving energy and food price surges, adding to inflationary pressures and dragging on euro area economic activity",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Energy and food price surges are adding to inflationary pressures."
+        },
+        "rate_direction": {
+          "label": "tightening",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:div.section > Overview > The financial stability outlook is clouded by risks from AI valuations, fiscal imbalances and geoeconomic tensions > block 11",
+              "quote": "In response, major central banks worldwide have been tightening their monetary policy stances, with market participants expecting further interest rate hikes ahead ( Chart 1 , panel b).",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The report states that major central banks have been tightening and market participants expect further hikes."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "The report discusses risk premia and exposures but states no portfolio risk-appetite preference."
+        },
+        "horizon": {
+          "label": "mixed",
+          "confidence": "low",
+          "evidence": [
+            {
+              "locator": "html:div.section > 3 Euro area banking sector > 3.1 The near-term outlook for bank profitability is still positive, but wide cross-country differences remain > Chart 3.2 > block 229",
+              "quote": "Analyst projections suggest a positive outlook for near-term profitability, but some downside risks remain.",
+              "quote_is_exact": true
+            },
+            {
+              "locator": "html:div.section > Overview > Financial stability vulnerabilities remain high, with risks from AI valuations, sovereigns and geopolitics looming > block 53",
+              "quote": "In addition, several cross-cutting structural challenges remain critical for financial stability, with the potential to amplify existing cyclical vulnerabilities.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The report combines a near-term profitability outlook with longer-term structural challenges."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-04T01:58:27.525302Z",
+      "direct_trade_instruction": false,
+      "notes": "Financial-stability report review combining near-term bank resilience with structural vulnerabilities."
+    },
+    {
+      "document_id": "BOC_MPR_20250129",
+      "source": {
+        "publisher": "Bank of Canada",
+        "title": "Monetary Policy Report—January 2025",
+        "source_url": "https://www.bankofcanada.ca/publications/mpr/mpr-2025-01-29/",
+        "publication_date": "2025-01-29",
+        "publication_timezone": "America/Toronto",
+        "available_at_utc": "2025-01-30T05:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "2828ae42299c7340d4c832d74743184337a9961d1bba0b7b201a3f96848dbf94"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—January 2025 > block 4",
+              "quote": "In the absence of new tariffs, growth is forecast to strengthen, and inflation remains close to 2%.",
+              "quote_is_exact": true
+            },
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 16",
+              "quote": "Both upside and downside risks surround the outlook, and the Bank is equally concerned with inflation rising above the 2% target or falling below it.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Growth is expected to strengthen without new tariffs, but tariff threats are a major source of uncertainty."
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 12",
+              "quote": "Inflation is expected to remain near the 2% target over the projection horizon .",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Inflation is expected to remain near the 2 percent target over the projection horizon."
+        },
+        "rate_direction": {
+          "label": "easing",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Bank of Canada reduces policy rate by 25 basis points to 3%, announces end of quantitative tightening > block 7",
+              "quote": "The Bank of Canada today reduced its target for the overnight rate to 3%, with the Bank Rate at 3.25% and the deposit rate at 2.95%.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Bank reduced the overnight rate target by 25 basis points."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "The report states no portfolio or market risk-appetite preference."
+        },
+        "horizon": {
+          "label": "over_12_months",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 14",
+              "quote": "Canadian economic growth is forecast to average 1.8% in 2025 and 2026. Household spending strengthens and is anticipated to remain robust, supported by past cuts to interest rates. Excess supply is expected to gradually dissipate over the projection.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The projection covers growth in both 2025 and 2026."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-09T02:02:42.600614Z",
+      "direct_trade_instruction": false,
+      "notes": "Bank of Canada report review. Growth and inflation are constructive, but US tariff risk creates material uncertainty."
+    },
+    {
+      "document_id": "BOC_MPR_20250416",
+      "source": {
+        "publisher": "Bank of Canada",
+        "title": "Monetary Policy Report—April 2025",
+        "source_url": "https://www.bankofcanada.ca/publications/mpr/mpr-2025-04-16/",
+        "publication_date": "2025-04-16",
+        "publication_timezone": "America/Toronto",
+        "available_at_utc": "2025-04-17T04:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "055e64a8f2816df8c1792dffb694c00d46be0587aa489d98f8dac60db356e62c"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Overview > block 5",
+              "quote": "However, the escalating trade conflict is diminishing growth prospects.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Prior growth was strong, but tariffs and trade uncertainty are expected to weaken activity while affecting prices."
+        },
+        "inflation_focus": {
+          "label": "mixed",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Overview > block 5",
+              "quote": "While tariffs are expected to increase price pressures, removing the consumer carbon tax has lowered energy prices.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Tariffs add price pressures while removal of the carbon tax lowers energy prices."
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—April 2025 > block 23",
+              "quote": "Bank of Canada holds policy rate at 2¾%",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Bank held the policy rate at 2.75 percent."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "No portfolio or market risk-appetite choice is stated."
+        },
+        "horizon": {
+          "label": "unclear",
+          "confidence": "low",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Outlook > block 11",
+              "quote": "The trade conflict has made the outlook for the Canadian economy highly uncertain.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The report presents a wide range of scenarios without one signal-validity horizon."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-09T02:02:42.600614Z",
+      "direct_trade_instruction": false,
+      "notes": "Trade conflict creates opposing inflation and growth effects; no portfolio risk-appetite statement."
+    },
+    {
+      "document_id": "BOC_MPR_20251029",
+      "source": {
+        "publisher": "Bank of Canada",
+        "title": "Monetary Policy Report—October 2025",
+        "source_url": "https://www.bankofcanada.ca/publications/mpr/mpr-2025-10-29/",
+        "publication_date": "2025-10-29",
+        "publication_timezone": "America/Toronto",
+        "available_at_utc": "2025-10-30T04:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "f420909a37b988e8ddd6e6c8f0f3599a9f44eada4bfdb2b23d134ac72da74a0a"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Outlook > block 11",
+              "quote": "The ongoing trade conflict is fundamentally reshaping Canada’s economy and will have a lasting negative impact on economic activity.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Tariffs reduce demand and the report describes a lasting negative impact on activity."
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Projections > block 15",
+              "quote": "Inflation is expected to remain around 2% over the projection horizon.",
+              "quote_is_exact": true
+            },
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Overview > block 5",
+              "quote": "Total inflation has been around 2%, while underlying inflation has continued to be about 2½%.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Total inflation is near 2 percent and projected to remain around target, although underlying inflation is somewhat higher."
+        },
+        "rate_direction": {
+          "label": "easing",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—October 2025 > block 24",
+              "quote": "Bank of Canada lowers policy rate to 2¼%",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Bank lowered the policy rate to 2.25 percent."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "No portfolio or market risk-appetite choice is stated."
+        },
+        "horizon": {
+          "label": "over_12_months",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Projections > block 15",
+              "quote": "Economic growth in Canada is projected to strengthen from around 0.75% in the second half of 2025, with annual growth averaging 1.4% over 2026 and 2027. Inflation is expected to remain around 2% over the projection horizon.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Projections extend through 2026 and 2027."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-09T02:02:42.600614Z",
+      "direct_trade_instruction": false,
+      "notes": "Growth weakens under tariffs while total inflation remains near target."
+    },
+    {
+      "document_id": "BOC_MPR_20260429",
+      "source": {
+        "publisher": "Bank of Canada",
+        "title": "Monetary Policy Report—April 2026",
+        "source_url": "https://www.bankofcanada.ca/publications/mpr/mpr-2026-04-29/",
+        "publication_date": "2026-04-29",
+        "publication_timezone": "America/Toronto",
+        "available_at_utc": "2026-04-30T04:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "4b2de138f432dee887cbd840ba8bb997ef7ae569c6f61c8f0606c91bc51fa9c3"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Outlook > block 11",
+              "quote": "The Canadian economy continues to adjust to US tariffs and trade uncertainty, with economic activity on a lower path than before tariffs were imposed.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Activity is on a lower path and inflation is higher after the energy shock."
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Current conditions > block 7",
+              "quote": "After being close to 2% for more than a year, inflation increased in March as the war in the Middle East pushed up oil prices.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Inflation rose and is expected to rise further before easing toward target."
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—April 2026 > block 27",
+              "quote": "Bank of Canada maintains policy rate at 2¼%",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Bank maintained the policy rate at 2.25 percent."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "No portfolio or market risk-appetite choice is stated."
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Outlook > block 11",
+              "quote": "Inflation is projected to rise in the near term before easing toward 2% in early 2027, while economic growth remains modest.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Inflation is projected to rise in the near term before easing toward 2 percent in early 2027."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-09T02:02:42.600614Z",
+      "direct_trade_instruction": false,
+      "notes": "Oil shock raises near-term inflation and uncertainty; policy rate is held."
+    },
+    {
+      "document_id": "RBA_MPD_20250708",
+      "source": {
+        "publisher": "Reserve Bank of Australia",
+        "title": "Statement by the Monetary Policy Board: Monetary Policy Decision—8 July 2025",
+        "source_url": "https://www.rba.gov.au/media-releases/2025/mr-25-17.html",
+        "publication_date": "2025-07-08",
+        "publication_timezone": "Australia/Sydney",
+        "available_at_utc": "2025-07-08T14:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "9562bdf516a56df9da068e38d2258a4209fc165b4489bf23bbed9f2ad523ce2a"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "neutral",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+              "quote": "The Board continues to judge that the risks to inflation have become more balanced and the labour market remains strong.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Board judges inflation risks more balanced and is waiting for more information."
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Inflation has continued to moderate. > block 4",
+              "quote": "since the peak in 2022, as higher interest rates have been working to bring aggregate demand and supply closer towards balance. In the March quarter, headline inflation, which has partly been affected by temporary cost of living relief, was at the midpoint of the target range while trimmed mean inflation was at 2.9 per cent. The baseline forecast in May was for underlying inflation to continue to moderate to around the midpoint of the 2–3 per cen",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Headline inflation was at the target midpoint and underlying inflation was moderating."
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 2",
+              "quote": "At its meeting today, the Board decided to leave the cash rate target unchanged at 3.85 per cent.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Board left the cash rate target unchanged."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "No portfolio or market risk-appetite choice is stated."
+        },
+        "horizon": {
+          "label": "0_3_months",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+              "quote": "ious about the outlook, particularly given the heightened level of uncertainty about both aggregate demand and supply. The Board judged that it could wait for a little more information to confirm that inflation remains on track to reach 2.5 per cent on a sustainable basis. It noted that monetary policy is well placed to respond decisively to international developments if they were to have material implications for activity and inflation in Austra",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Board chose to wait for a little more information before its next assessment."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-09T02:02:42.600614Z",
+      "direct_trade_instruction": false,
+      "notes": "RBA left rates unchanged with inflation risks more balanced, while retaining an uncertain outlook."
+    },
+    {
+      "document_id": "RBA_MPD_20250930",
+      "source": {
+        "publisher": "Reserve Bank of Australia",
+        "title": "Statement by the Monetary Policy Board: Monetary Policy Decision—30 September 2025",
+        "source_url": "https://www.rba.gov.au/media-releases/2025/mr-25-27.html",
+        "publication_date": "2025-09-30",
+        "publication_timezone": "Australia/Sydney",
+        "available_at_utc": "2025-09-30T14:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "0ef75eb0fbd18dc59b70f65f5159b93ff6349e06fdd17618fa8529d2190cb584"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Domestic economic activity is recovering but the outlook remains uncertain. > block 6",
+              "quote": "In particular, private consumption is picking up as real household incomes rise and measures of financial conditions ease.",
+              "quote_is_exact": true
+            },
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+              "quote": "The Board remains alert to the heightened level of uncertainty about the outlook.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Private demand is recovering but the Board remains alert to heightened uncertainty."
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The decline in underlying inflation has slowed. > block 4",
+              "quote": "Both headline and trimmed mean inflation were within the 2–3 per cent range in the June quarter.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Headline and trimmed mean inflation were within the 2-3 percent target range, though the decline in underlying inflation slowed."
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 2",
+              "quote": "At its meeting today, the Board decided to leave the cash rate unchanged at 3.60 per cent.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Board left the cash rate unchanged."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "No portfolio or market risk-appetite choice is stated."
+        },
+        "horizon": {
+          "label": "0_3_months",
+          "confidence": "low",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+              "quote": "The Board judged that it was appropriate to remain cautious, updating its view of the outlook as the data evolve.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Board remains cautious and plans to update its view as incoming data evolve at upcoming meetings."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-09T02:02:42.600614Z",
+      "direct_trade_instruction": false,
+      "notes": "Domestic activity is recovering while uncertainty and inflation persistence remain."
+    },
+    {
+      "document_id": "RBA_MPD_20260203",
+      "source": {
+        "publisher": "Reserve Bank of Australia",
+        "title": "Statement by the Monetary Policy Board: Monetary Policy Decision—3 February 2026",
+        "source_url": "https://www.rba.gov.au/media-releases/2026/mr-26-03.html",
+        "publication_date": "2026-02-03",
+        "publication_timezone": "Australia/Sydney",
+        "available_at_utc": "2026-02-03T13:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "8529069a5760a148020eb2aa78a948e1ad17e3153f37a0a6c7ed33c8b9646311"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "risk_on",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+              "quote": "Growth in private demand has strengthened substantially more than expected, driven by both household spending and investment.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Private demand and activity strengthened more than expected, alongside stronger inflation and capacity pressures."
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 3",
+              "quote": "As a result, the Board considers that inflation is likely to remain above target for some time.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Inflation picked up materially and is expected to remain above target for some time."
+        },
+        "rate_direction": {
+          "label": "tightening",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 2",
+              "quote": "At its meeting today, the Board decided to increase the cash rate target by 25 basis points to 3.85 per cent.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Board increased the cash rate target by 25 basis points."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "No portfolio or market risk-appetite choice is stated."
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "confidence": "low",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 9",
+              "quote": "The Board judged that inflation is likely to remain above target for some time and it was appropriate to increase the cash rate target.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Board expects inflation to remain above target for some time and monitors evolving data."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-09T02:02:42.600614Z",
+      "direct_trade_instruction": false,
+      "notes": "RBA raised rates as inflation and demand pressures strengthened."
+    },
+    {
+      "document_id": "RBA_MPD_20260811",
+      "source": {
+        "publisher": "Reserve Bank of Australia",
+        "title": "Statement by the Monetary Policy Board: Monetary Policy Decision—11 August 2026",
+        "source_url": "https://www.rba.gov.au/media-releases/2026/mr-26-19.html",
+        "publication_date": "2026-08-11",
+        "publication_timezone": "Australia/Sydney",
+        "available_at_utc": "2026-08-11T14:00:00Z",
+        "retrieved_at_utc": "2026-11-30T03:08:21.289124Z",
+        "sha256": "6810e3ad651ef0c3b200310ec58cf5e6166cb2475285c6358e23fa1d7bb8743a"
+      },
+      "text_route": "html",
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+              "quote": "Financial conditions have tightened in response to three increases in the cash rate target this year.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Financial conditions tightened, growth is slowing and inflation remains too high."
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 3",
+              "quote": "While the impact of the Middle East conflict on inflation has so far been less than expected, headline inflation is still too high.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Headline inflation is still too high and is expected to remain high for some time."
+        },
+        "rate_direction": {
+          "label": "hold",
+          "confidence": "high",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 2",
+              "quote": "At its meeting today, the Board decided to leave the cash rate target unchanged at 4.35 per cent.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "The Board left the cash rate unchanged while retaining a tightening bias if upside inflation risks materialise."
+        },
+        "risk_appetite": {
+          "label": "not_mentioned",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "full-document screening: portfolio risk appetite",
+              "quote": null,
+              "quote_is_exact": false
+            }
+          ],
+          "rationale": "No portfolio or market risk-appetite choice is stated."
+        },
+        "horizon": {
+          "label": "over_12_months",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 8",
+              "quote": "It is not expected to return to around the midpoint of the target range until late 2027 and there are upside risks to this projection.",
+              "quote_is_exact": true
+            }
+          ],
+          "rationale": "Inflation is not expected to return to the midpoint until late 2027."
+        }
+      },
+      "human_reviewed": false,
+      "reviewer_id": "codex-assisted-source-review-v1",
+      "reviewed_at_utc": "2026-12-09T02:02:42.600614Z",
+      "direct_trade_instruction": false,
+      "notes": "Rates held at a restrictive level after three increases; inflation remains too high and return to target is distant."
+    }
+  ]
+}

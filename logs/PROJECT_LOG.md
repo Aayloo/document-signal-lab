@@ -435,3 +435,47 @@ reference artifact and rerun the baseline evaluation. Preserve non-human
 provenance and keep the baseline unchanged. Do not call a real model, generate
 prices or start the backtest.
 
+## Day 10 — 2026-12-10
+
+**Status:** accepted after combined-reference and full-evaluation tests.
+
+### 已完成
+
+- Combined Batch 01 and Batch 02 into one ordered 16-document provisional
+  reference artifact.
+- Preserved source-batch hashes, source manifest, evidence catalog and frozen
+  baseline provenance.
+- Reran the evaluation across all 80 document-field comparisons.
+- Kept the baseline unchanged after observing the result.
+- Did not call a real model, generate prices or start the backtest.
+
+### 验证结果
+
+- Reference: **16 documents, 80 field records**.
+- Comparisons: **80**.
+- Exact agreements: **24 / 80 (30.0%)**.
+- Cohen's kappa: **0.2131**.
+- Provisional-reference high confidence: **25**, with **2** exact agreements.
+- Error categories: **45** missed reference labels, **6** abstention-state
+  mismatches, **5** conflicting specific labels.
+- `python -m pytest -q`: **68 tests passed**.
+- Tests validated the merged reference order and provenance, all 80
+  comparisons, confusion/field totals, error counts, deterministic reproduction
+  and the non-human reference caveat.
+
+### 未完成风险
+
+- The combined reference is still agent-assisted and non-independent.
+- The frozen baseline is highly under-covered relative to the reference.
+- `risk_appetite` matches are driven by mutual abstention, not directional skill.
+- Horizon and multi-effect inflation judgments remain ambiguous at document
+  level.
+- Monthly signal aggregation has not started.
+
+### Day 11 唯一动作
+
+On **2026-12-11**, build the availability-aware monthly signal table from the
+combined provisional reference, applying the 17:00 HKT cutoff and conservative
+document availability times. Do not call a real model, generate prices or start
+the backtest.
+

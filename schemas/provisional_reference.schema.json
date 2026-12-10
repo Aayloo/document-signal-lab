@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/document-signal-lab/provisional-reference.schema.json",
+  "title": "Combined provisional document reference",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at_utc",
+    "status",
+    "review_mode",
+    "reviewer_id",
+    "human_reviewed",
+    "baseline_visible",
+    "independent_of_baseline",
+    "intended_use",
+    "document_count",
+    "field_record_count",
+    "source_batches",
+    "source_manifest_sha256",
+    "evidence_catalog_sha256",
+    "baseline_sha256",
+    "documents"
+  ],
+  "properties": {
+    "schema_version": {"const": "provisional-reference-v1"},
+    "generated_at_utc": {"type": "string", "format": "date-time"},
+    "status": {"const": "provisional_reference_complete_pending_independent_human_review"},
+    "review_mode": {"const": "agent_assisted_source_review"},
+    "reviewer_id": {"const": "codex-assisted-source-review-v1"},
+    "human_reviewed": {"const": false},
+    "baseline_visible": {"const": true},
+    "independent_of_baseline": {"const": false},
+    "intended_use": {"const": "provisional_reference_pending_independent_human_review"},
+    "document_count": {"const": 16},
+    "field_record_count": {"const": 80},
+    "source_batches": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["batch_id", "path", "sha256", "document_count"],
+        "properties": {
+          "batch_id": {
+            "enum": ["batch_01_first_8", "batch_02_remaining_8"]
+          },
+          "path": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "document_count": {"const": 8}
+        }
+      }
+    },
+    "source_manifest_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "evidence_catalog_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "baseline_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "documents": {
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 16
+    }
+  }
+}
+

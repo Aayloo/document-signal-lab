@@ -23,8 +23,14 @@ def sha256_file(path: Path) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--baseline", default="data_sources/deterministic_baseline_v1.json")
-    parser.add_argument("--reference-batch", default="annotations/batch_01/batch.json")
-    parser.add_argument("--output", default="data_sources/baseline_evaluation_v1.json")
+    parser.add_argument(
+        "--reference-batch",
+        default="annotations/provisional_reference_v1.json",
+    )
+    parser.add_argument(
+        "--output",
+        default="data_sources/baseline_evaluation_full_v1.json",
+    )
     args = parser.parse_args()
 
     baseline_path = (PROJECT_ROOT / args.baseline).resolve()
@@ -39,9 +45,9 @@ def main() -> None:
         sha256_file(baseline_path),
         sha256_file(reference_path),
     )
-    evaluation["generated_at_utc"] = datetime.now(timezone.utc).isoformat().replace(
-        "+00:00", "Z"
-    )
+    generated_at = datetime.now(timezone.utc)
+    evaluation["generated_for"] = generated_at.date().isoformat()
+    evaluation["generated_at_utc"] = generated_at.isoformat().replace("+00:00", "Z")
     output_path.write_text(
         json.dumps(evaluation, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
