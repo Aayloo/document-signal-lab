@@ -1,0 +1,15 @@
+{
+  "version": "monthly-signal-v1",
+  "decision_frequency": "monthly",
+  "decision_cutoff_hkt": "17:00:00",
+  "max_document_age_days": 120,
+  "minimum_documents_for_overlay": 2,
+  "minimum_support_for_direction": 2,
+  "abstention_labels": ["unclear", "not_mentioned"],
+  "mixed_label": "mixed",
+  "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+  "missing_signal_default": "unclear",
+  "overlay_requires_directional_field": true,
+  "human_override_default": false
+}
+

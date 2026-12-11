@@ -18,6 +18,7 @@
   "properties": {
     "decision_date": {"type": "string", "format": "date"},
     "decision_cutoff_hkt": {"type": "string", "format": "time"},
+    "decision_cutoff_utc": {"type": "string", "format": "date-time"},
     "available_at_utc": {"type": "string", "format": "date-time"},
     "source_document_ids": {
       "type": "array",
@@ -47,18 +48,32 @@
     "overlay_eligible": {"type": "boolean"},
     "human_override": {"type": "boolean"},
     "direct_trade_instruction": {"const": false},
-    "staleness_days_max": {"type": "integer", "minimum": 0}
+    "staleness_days_max": {"type": "integer", "minimum": 0},
+    "aggregation_rule": {"type": "string"},
+    "reference_status": {"type": "string"}
   },
   "$defs": {
     "aggregatedField": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["label", "support_count", "coverage", "dispersion"],
+      "required": [
+        "label",
+        "support_count",
+        "coverage",
+        "dispersion",
+        "status",
+        "label_counts"
+      ],
       "properties": {
         "label": {"type": "string"},
         "support_count": {"type": "integer", "minimum": 0},
         "coverage": {"type": "number", "minimum": 0, "maximum": 1},
-        "dispersion": {"type": "number", "minimum": 0, "maximum": 1}
+        "dispersion": {"type": "number", "minimum": 0, "maximum": 1},
+        "status": {"enum": ["directional", "mixed", "abstain"]},
+        "label_counts": {
+          "type": "object",
+          "additionalProperties": {"type": "integer", "minimum": 1}
+        }
       }
     }
   }

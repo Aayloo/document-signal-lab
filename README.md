@@ -12,7 +12,7 @@ models can produce trading calls. A document can only produce a categorical
 view with a source locator, an availability timestamp, and a human review state.
 Portfolio weights are computed later by deterministic code.
 
-## Current status: Day 10 accepted
+## Current status: Day 11 accepted
 
 The project has completed its contracts, source-freeze and text-structure
 stages, its unlabelled evidence shortlist, and a deterministic baseline:
@@ -33,6 +33,7 @@ stages, its unlabelled evidence shortlist, and a deterministic baseline:
 - a combined 16-document, 80-field provisional reference;
 - a pilot agreement/error evaluation with explicit non-human reference status;
 - a full 80-comparison agreement/error evaluation;
+- a 23-row availability-aware monthly signal table;
 - a disabled-by-default, schema-constrained LLM extractor contract with cache;
 - contract tests and a project log.
 
@@ -40,8 +41,10 @@ The two PDFs expose a text layer in the Day 2 probe, so they will use a PDF
 parser rather than OCR. The five-field records include a deterministic machine
 baseline and a provisional agent-assisted review, not independent human ground
 truth. The full baseline/reference agreement is 24/80 and must not be called
-accuracy. No external model has been called and no backtest has been run. There
-are therefore no extraction-accuracy, PnL, or real-money claims.
+accuracy. The monthly signal table has 13 evidence-eligible months, but no
+overlay or return test exists. No external model has been called and no backtest
+has been run. There are therefore no extraction-accuracy, PnL, or real-money
+claims.
 
 ## Decision question
 
@@ -114,6 +117,7 @@ python scripts/build_rule_baseline.py
 python scripts/finalize_annotation_batch.py
 python scripts/combine_annotation_batches.py
 python scripts/evaluate_baseline.py
+python scripts/build_monthly_signals.py
 python -m pytest -q
 ```
 
@@ -124,7 +128,7 @@ ledger, subject to each publisher's terms.
 
 ## Next workday
 
-Build the availability-aware monthly signal table from the combined provisional
-reference, using the 17:00 HKT cutoff and conservative document availability
-times. Do not call a real model, generate prices or start the backtest.
+Freeze the signal-to-asset mapping and generate 3%-5% monthly overlay requests
+from eligible signal rows. Do not call a real model, generate prices or start the
+backtest.
 

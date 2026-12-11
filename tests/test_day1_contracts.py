@@ -142,10 +142,18 @@ def test_annotation_schema_rejects_trade_instruction_and_missing_evidence():
 def test_monthly_signal_schema_requires_availability_and_sources():
     schema = load_json(PROJECT_ROOT / "schemas" / "monthly_signal.schema.json")
     Draft202012Validator.check_schema(schema)
-    field = {"label": "neutral", "support_count": 2, "coverage": 1.0, "dispersion": 0.0}
+    field = {
+        "label": "neutral",
+        "support_count": 2,
+        "coverage": 1.0,
+        "dispersion": 0.0,
+        "status": "directional",
+        "label_counts": {"neutral": 2},
+    }
     row = {
         "decision_date": "2026-01-30",
         "decision_cutoff_hkt": "17:00:00",
+        "decision_cutoff_utc": "2026-01-30T09:00:00Z",
         "available_at_utc": "2026-01-30T08:00:00Z",
         "source_document_ids": ["FED_FOMC_001", "BIS_QR_001"],
         "document_count": 2,
@@ -154,6 +162,8 @@ def test_monthly_signal_schema_requires_availability_and_sources():
         "human_override": False,
         "direct_trade_instruction": False,
         "staleness_days_max": 30,
+        "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+        "reference_status": "provisional_reference_complete_pending_independent_human_review",
     }
     Draft202012Validator(schema).validate(row)
 

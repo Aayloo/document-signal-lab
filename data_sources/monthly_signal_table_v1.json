@@ -1,0 +1,1715 @@
+{
+  "schema_version": "monthly-signal-table-v1",
+  "generated_for": "2026-12-11",
+  "status": "provisional_reference_monthly_signals",
+  "reference_status": "provisional_reference_complete_pending_independent_human_review",
+  "human_reviewed": false,
+  "baseline_visible": true,
+  "independent_of_baseline": false,
+  "config": {
+    "decision_cutoff_hkt": "17:00:00",
+    "max_document_age_days": 120,
+    "minimum_documents_for_overlay": 2,
+    "minimum_support_for_direction": 2,
+    "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+    "missing_signal_default": "unclear"
+  },
+  "summary": {
+    "rows": 23,
+    "rows_with_documents": 23,
+    "overlay_eligible_months": 13,
+    "maximum_documents_in_window": 4,
+    "zero_document_months": 0
+  },
+  "rows": [
+    {
+      "decision_date": "2025-01-31",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2025-01-31T09:00:00Z",
+      "available_at_utc": "2025-01-30T05:00:00Z",
+      "source_document_ids": [
+        "BOC_MPR_20250129",
+        "FED_FOMC_20250129"
+      ],
+      "document_count": 2,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "risk_on": 1
+          }
+        },
+        "inflation_focus": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "above_target": 1,
+            "near_target": 1
+          }
+        },
+        "rate_direction": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "easing": 1,
+            "hold": 1
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 2
+          }
+        },
+        "horizon": {
+          "label": "over_12_months",
+          "support_count": 1,
+          "coverage": 0.5,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "over_12_months": 1,
+            "unclear": 1
+          }
+        }
+      },
+      "overlay_eligible": false,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 1,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2025-02-28",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2025-02-28T09:00:00Z",
+      "available_at_utc": "2025-01-30T05:00:00Z",
+      "source_document_ids": [
+        "BOC_MPR_20250129",
+        "FED_FOMC_20250129"
+      ],
+      "document_count": 2,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "risk_on": 1
+          }
+        },
+        "inflation_focus": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "above_target": 1,
+            "near_target": 1
+          }
+        },
+        "rate_direction": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "easing": 1,
+            "hold": 1
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 2
+          }
+        },
+        "horizon": {
+          "label": "over_12_months",
+          "support_count": 1,
+          "coverage": 0.5,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "over_12_months": 1,
+            "unclear": 1
+          }
+        }
+      },
+      "overlay_eligible": false,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 29,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2025-03-31",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2025-03-31T09:00:00Z",
+      "available_at_utc": "2025-01-30T05:00:00Z",
+      "source_document_ids": [
+        "BOC_MPR_20250129",
+        "FED_FOMC_20250129"
+      ],
+      "document_count": 2,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "risk_on": 1
+          }
+        },
+        "inflation_focus": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "above_target": 1,
+            "near_target": 1
+          }
+        },
+        "rate_direction": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "easing": 1,
+            "hold": 1
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 2
+          }
+        },
+        "horizon": {
+          "label": "over_12_months",
+          "support_count": 1,
+          "coverage": 0.5,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "over_12_months": 1,
+            "unclear": 1
+          }
+        }
+      },
+      "overlay_eligible": false,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 60,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2025-04-30",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2025-04-30T09:00:00Z",
+      "available_at_utc": "2025-04-17T04:00:00Z",
+      "source_document_ids": [
+        "BOC_MPR_20250129",
+        "FED_FOMC_20250129",
+        "BOC_MPR_20250416"
+      ],
+      "document_count": 3,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.3333,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 2,
+            "risk_on": 1
+          }
+        },
+        "inflation_focus": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.6667,
+          "status": "mixed",
+          "label_counts": {
+            "above_target": 1,
+            "mixed": 1,
+            "near_target": 1
+          }
+        },
+        "rate_direction": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.3333,
+          "status": "mixed",
+          "label_counts": {
+            "easing": 1,
+            "hold": 2
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 3
+          }
+        },
+        "horizon": {
+          "label": "over_12_months",
+          "support_count": 1,
+          "coverage": 0.3333,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "over_12_months": 1,
+            "unclear": 2
+          }
+        }
+      },
+      "overlay_eligible": false,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 90,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2025-05-31",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2025-05-31T09:00:00Z",
+      "available_at_utc": "2025-05-21T22:00:00Z",
+      "source_document_ids": [
+        "BOC_MPR_20250416",
+        "ECB_FSR_202505"
+      ],
+      "document_count": 2,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "risk_off": 1
+          }
+        },
+        "inflation_focus": {
+          "label": "mixed",
+          "support_count": 1,
+          "coverage": 0.5,
+          "dispersion": 0.0,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "unclear": 1
+          }
+        },
+        "rate_direction": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "easing": 1,
+            "hold": 1
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 2
+          }
+        },
+        "horizon": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "unclear": 2
+          }
+        }
+      },
+      "overlay_eligible": false,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 44,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2025-06-30",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2025-06-30T09:00:00Z",
+      "available_at_utc": "2025-06-21T04:00:00Z",
+      "source_document_ids": [
+        "BOC_MPR_20250416",
+        "ECB_FSR_202505",
+        "FED_MPR_20250620"
+      ],
+      "document_count": 3,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.3333,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 2,
+            "risk_off": 1
+          }
+        },
+        "inflation_focus": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 0.6667,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "above_target": 1,
+            "mixed": 1,
+            "unclear": 1
+          }
+        },
+        "rate_direction": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.3333,
+          "status": "mixed",
+          "label_counts": {
+            "easing": 1,
+            "hold": 2
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 3
+          }
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "support_count": 1,
+          "coverage": 0.3333,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "3_12_months": 1,
+            "unclear": 2
+          }
+        }
+      },
+      "overlay_eligible": false,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 74,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2025-07-31",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2025-07-31T09:00:00Z",
+      "available_at_utc": "2025-07-08T14:00:00Z",
+      "source_document_ids": [
+        "BOC_MPR_20250416",
+        "ECB_FSR_202505",
+        "FED_MPR_20250620",
+        "RBA_MPD_20250708"
+      ],
+      "document_count": 4,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 4,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 2,
+            "neutral": 1,
+            "risk_off": 1
+          }
+        },
+        "inflation_focus": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 0.75,
+          "dispersion": 0.6667,
+          "status": "mixed",
+          "label_counts": {
+            "above_target": 1,
+            "mixed": 1,
+            "near_target": 1,
+            "unclear": 1
+          }
+        },
+        "rate_direction": {
+          "label": "mixed",
+          "support_count": 4,
+          "coverage": 1.0,
+          "dispersion": 0.25,
+          "status": "mixed",
+          "label_counts": {
+            "easing": 1,
+            "hold": 3
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 4
+          }
+        },
+        "horizon": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 0.5,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "0_3_months": 1,
+            "3_12_months": 1,
+            "unclear": 2
+          }
+        }
+      },
+      "overlay_eligible": false,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 105,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2025-08-31",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2025-08-31T09:00:00Z",
+      "available_at_utc": "2025-07-08T14:00:00Z",
+      "source_document_ids": [
+        "ECB_FSR_202505",
+        "FED_MPR_20250620",
+        "RBA_MPD_20250708"
+      ],
+      "document_count": 3,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.6667,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "neutral": 1,
+            "risk_off": 1
+          }
+        },
+        "inflation_focus": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 0.6667,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "above_target": 1,
+            "near_target": 1,
+            "unclear": 1
+          }
+        },
+        "rate_direction": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.3333,
+          "status": "mixed",
+          "label_counts": {
+            "easing": 1,
+            "hold": 2
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 3
+          }
+        },
+        "horizon": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 0.6667,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "0_3_months": 1,
+            "3_12_months": 1,
+            "unclear": 1
+          }
+        }
+      },
+      "overlay_eligible": false,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 101,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2025-09-30",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2025-09-30T09:00:00Z",
+      "available_at_utc": "2025-07-08T14:00:00Z",
+      "source_document_ids": [
+        "FED_MPR_20250620",
+        "RBA_MPD_20250708"
+      ],
+      "document_count": 2,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "neutral": 1
+          }
+        },
+        "inflation_focus": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "above_target": 1,
+            "near_target": 1
+          }
+        },
+        "rate_direction": {
+          "label": "hold",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "hold": 2
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 2
+          }
+        },
+        "horizon": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "0_3_months": 1,
+            "3_12_months": 1
+          }
+        }
+      },
+      "overlay_eligible": true,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 101,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2025-10-31",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2025-10-31T09:00:00Z",
+      "available_at_utc": "2025-10-30T04:00:00Z",
+      "source_document_ids": [
+        "RBA_MPD_20250708",
+        "RBA_MPD_20250930",
+        "BOC_MPR_20251029"
+      ],
+      "document_count": 3,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.6667,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "neutral": 1,
+            "risk_off": 1
+          }
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "near_target": 3
+          }
+        },
+        "rate_direction": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.3333,
+          "status": "mixed",
+          "label_counts": {
+            "easing": 1,
+            "hold": 2
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 3
+          }
+        },
+        "horizon": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.3333,
+          "status": "mixed",
+          "label_counts": {
+            "0_3_months": 2,
+            "over_12_months": 1
+          }
+        }
+      },
+      "overlay_eligible": true,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 114,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2025-11-30",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2025-11-30T09:00:00Z",
+      "available_at_utc": "2025-11-26T23:00:00Z",
+      "source_document_ids": [
+        "RBA_MPD_20250930",
+        "BOC_MPR_20251029",
+        "ECB_FSR_202511"
+      ],
+      "document_count": 3,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.3333,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "risk_off": 2
+          }
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "near_target": 3
+          }
+        },
+        "rate_direction": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.3333,
+          "status": "mixed",
+          "label_counts": {
+            "easing": 2,
+            "hold": 1
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 3
+          }
+        },
+        "horizon": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 0.6667,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "0_3_months": 1,
+            "over_12_months": 1,
+            "unclear": 1
+          }
+        }
+      },
+      "overlay_eligible": true,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 60,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2025-12-31",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2025-12-31T09:00:00Z",
+      "available_at_utc": "2025-11-26T23:00:00Z",
+      "source_document_ids": [
+        "RBA_MPD_20250930",
+        "BOC_MPR_20251029",
+        "ECB_FSR_202511"
+      ],
+      "document_count": 3,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.3333,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "risk_off": 2
+          }
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "near_target": 3
+          }
+        },
+        "rate_direction": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.3333,
+          "status": "mixed",
+          "label_counts": {
+            "easing": 2,
+            "hold": 1
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 3
+          }
+        },
+        "horizon": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 0.6667,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "0_3_months": 1,
+            "over_12_months": 1,
+            "unclear": 1
+          }
+        }
+      },
+      "overlay_eligible": true,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 91,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2026-01-31",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2026-01-31T09:00:00Z",
+      "available_at_utc": "2025-11-26T23:00:00Z",
+      "source_document_ids": [
+        "BOC_MPR_20251029",
+        "ECB_FSR_202511"
+      ],
+      "document_count": 2,
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "risk_off": 2
+          }
+        },
+        "inflation_focus": {
+          "label": "near_target",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "near_target": 2
+          }
+        },
+        "rate_direction": {
+          "label": "easing",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "easing": 2
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 2
+          }
+        },
+        "horizon": {
+          "label": "over_12_months",
+          "support_count": 1,
+          "coverage": 0.5,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "over_12_months": 1,
+            "unclear": 1
+          }
+        }
+      },
+      "overlay_eligible": true,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 93,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2026-02-28",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2026-02-28T09:00:00Z",
+      "available_at_utc": "2026-02-03T13:00:00Z",
+      "source_document_ids": [
+        "ECB_FSR_202511",
+        "RBA_MPD_20260203"
+      ],
+      "document_count": 2,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "risk_off": 1,
+            "risk_on": 1
+          }
+        },
+        "inflation_focus": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "above_target": 1,
+            "near_target": 1
+          }
+        },
+        "rate_direction": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "easing": 1,
+            "tightening": 1
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 2
+          }
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "support_count": 1,
+          "coverage": 0.5,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "3_12_months": 1,
+            "unclear": 1
+          }
+        }
+      },
+      "overlay_eligible": false,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 93,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2026-03-31",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2026-03-31T09:00:00Z",
+      "available_at_utc": "2026-02-03T13:00:00Z",
+      "source_document_ids": [
+        "RBA_MPD_20260203"
+      ],
+      "document_count": 1,
+      "fields": {
+        "market_stance": {
+          "label": "risk_on",
+          "support_count": 1,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "risk_on": 1
+          }
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "support_count": 1,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "above_target": 1
+          }
+        },
+        "rate_direction": {
+          "label": "tightening",
+          "support_count": 1,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "tightening": 1
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 1
+          }
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "support_count": 1,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "3_12_months": 1
+          }
+        }
+      },
+      "overlay_eligible": false,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 55,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2026-04-30",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2026-04-30T09:00:00Z",
+      "available_at_utc": "2026-04-30T04:00:00Z",
+      "source_document_ids": [
+        "RBA_MPD_20260203",
+        "BOC_MPR_20260429",
+        "FED_FOMC_20260429"
+      ],
+      "document_count": 3,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.6667,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "risk_off": 1,
+            "risk_on": 1
+          }
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "above_target": 3
+          }
+        },
+        "rate_direction": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.3333,
+          "status": "mixed",
+          "label_counts": {
+            "hold": 2,
+            "tightening": 1
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 3
+          }
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "support_count": 2,
+          "coverage": 0.6667,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "3_12_months": 2,
+            "unclear": 1
+          }
+        }
+      },
+      "overlay_eligible": true,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 85,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2026-05-31",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2026-05-31T09:00:00Z",
+      "available_at_utc": "2026-05-27T22:00:00Z",
+      "source_document_ids": [
+        "RBA_MPD_20260203",
+        "BOC_MPR_20260429",
+        "FED_FOMC_20260429",
+        "ECB_FSR_202605"
+      ],
+      "document_count": 4,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 4,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "risk_off": 2,
+            "risk_on": 1
+          }
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "support_count": 4,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "above_target": 4
+          }
+        },
+        "rate_direction": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 0.75,
+          "dispersion": 0.3333,
+          "status": "mixed",
+          "label_counts": {
+            "hold": 2,
+            "tightening": 1,
+            "unclear": 1
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 4
+          }
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "support_count": 2,
+          "coverage": 0.5,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "3_12_months": 2,
+            "unclear": 2
+          }
+        }
+      },
+      "overlay_eligible": true,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 116,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2026-06-30",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2026-06-30T09:00:00Z",
+      "available_at_utc": "2026-05-27T22:00:00Z",
+      "source_document_ids": [
+        "BOC_MPR_20260429",
+        "FED_FOMC_20260429",
+        "ECB_FSR_202605"
+      ],
+      "document_count": 3,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.3333,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "risk_off": 2
+          }
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "above_target": 3
+          }
+        },
+        "rate_direction": {
+          "label": "hold",
+          "support_count": 2,
+          "coverage": 0.6667,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "hold": 2,
+            "unclear": 1
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 3
+          }
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "support_count": 1,
+          "coverage": 0.3333,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "3_12_months": 1,
+            "unclear": 2
+          }
+        }
+      },
+      "overlay_eligible": true,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 61,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2026-07-31",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2026-07-31T09:00:00Z",
+      "available_at_utc": "2026-07-11T04:00:00Z",
+      "source_document_ids": [
+        "BOC_MPR_20260429",
+        "FED_FOMC_20260429",
+        "ECB_FSR_202605",
+        "FED_MPR_20260710"
+      ],
+      "document_count": 4,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 4,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 2,
+            "risk_off": 2
+          }
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "support_count": 4,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "above_target": 4
+          }
+        },
+        "rate_direction": {
+          "label": "hold",
+          "support_count": 3,
+          "coverage": 0.75,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "hold": 3,
+            "unclear": 1
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 4
+          }
+        },
+        "horizon": {
+          "label": "3_12_months",
+          "support_count": 2,
+          "coverage": 0.5,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "3_12_months": 2,
+            "unclear": 2
+          }
+        }
+      },
+      "overlay_eligible": true,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 92,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2026-08-31",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2026-08-31T09:00:00Z",
+      "available_at_utc": "2026-08-11T14:00:00Z",
+      "source_document_ids": [
+        "ECB_FSR_202605",
+        "FED_MPR_20260710",
+        "RBA_MPD_20260811"
+      ],
+      "document_count": 3,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.3333,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "risk_off": 2
+          }
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "support_count": 3,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "above_target": 3
+          }
+        },
+        "rate_direction": {
+          "label": "hold",
+          "support_count": 2,
+          "coverage": 0.6667,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "hold": 2,
+            "unclear": 1
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 3
+          }
+        },
+        "horizon": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 0.6667,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "3_12_months": 1,
+            "over_12_months": 1,
+            "unclear": 1
+          }
+        }
+      },
+      "overlay_eligible": true,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 95,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2026-09-30",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2026-09-30T09:00:00Z",
+      "available_at_utc": "2026-08-11T14:00:00Z",
+      "source_document_ids": [
+        "FED_MPR_20260710",
+        "RBA_MPD_20260811"
+      ],
+      "document_count": 2,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "risk_off": 1
+          }
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "above_target": 2
+          }
+        },
+        "rate_direction": {
+          "label": "hold",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "hold": 2
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 2
+          }
+        },
+        "horizon": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "3_12_months": 1,
+            "over_12_months": 1
+          }
+        }
+      },
+      "overlay_eligible": true,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 81,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2026-10-31",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2026-10-31T09:00:00Z",
+      "available_at_utc": "2026-08-11T14:00:00Z",
+      "source_document_ids": [
+        "FED_MPR_20260710",
+        "RBA_MPD_20260811"
+      ],
+      "document_count": 2,
+      "fields": {
+        "market_stance": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "risk_off": 1
+          }
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "above_target": 2
+          }
+        },
+        "rate_direction": {
+          "label": "hold",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "hold": 2
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 2
+          }
+        },
+        "horizon": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "3_12_months": 1,
+            "over_12_months": 1
+          }
+        }
+      },
+      "overlay_eligible": true,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 112,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    {
+      "decision_date": "2026-11-30",
+      "decision_cutoff_hkt": "17:00:00",
+      "decision_cutoff_utc": "2026-11-30T09:00:00Z",
+      "available_at_utc": "2026-11-18T23:00:00Z",
+      "source_document_ids": [
+        "RBA_MPD_20260811",
+        "ECB_FSR_202611"
+      ],
+      "document_count": 2,
+      "fields": {
+        "market_stance": {
+          "label": "risk_off",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "risk_off": 2
+          }
+        },
+        "inflation_focus": {
+          "label": "above_target",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.0,
+          "status": "directional",
+          "label_counts": {
+            "above_target": 2
+          }
+        },
+        "rate_direction": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "hold": 1,
+            "tightening": 1
+          }
+        },
+        "risk_appetite": {
+          "label": "unclear",
+          "support_count": 0,
+          "coverage": 0.0,
+          "dispersion": 0.0,
+          "status": "abstain",
+          "label_counts": {
+            "not_mentioned": 2
+          }
+        },
+        "horizon": {
+          "label": "mixed",
+          "support_count": 2,
+          "coverage": 1.0,
+          "dispersion": 0.5,
+          "status": "mixed",
+          "label_counts": {
+            "mixed": 1,
+            "over_12_months": 1
+          }
+        }
+      },
+      "overlay_eligible": true,
+      "human_override": false,
+      "direct_trade_instruction": false,
+      "staleness_days_max": 110,
+      "aggregation_rule": "one_direction_if_unanimous_else_mixed",
+      "reference_status": "provisional_reference_complete_pending_independent_human_review"
+    }
+  ],
+  "reference_sha256": "747fe33ffe278d0ecda1762b10a1afd0bb15a7ce94a5b56a3e206939edf514ba",
+  "config_sha256": "598af53e5610cde995c05cf4509809e4d9846e7be270c40d7c29f1ccf52c274a",
+  "generated_at_utc": "2026-12-11T02:22:19.803662Z"
+}

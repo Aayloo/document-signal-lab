@@ -479,3 +479,47 @@ combined provisional reference, applying the 17:00 HKT cutoff and conservative
 document availability times. Do not call a real model, generate prices or start
 the backtest.
 
+## Day 11 — 2026-12-11
+
+**Status:** accepted after point-in-time, schema and deterministic-aggregation
+tests.
+
+### 已完成
+
+- Built a 23-row monthly signal table from January 2025 through November 2026.
+- Applied the 17:00 HKT month-end cutoff and a 120-day maximum document age.
+- Used only documents available before each decision cutoff.
+- Added controlled aggregation, support, coverage, dispersion, raw label counts
+  and explicit abstention.
+- Marked 13 months eligible for the later overlay stage under a minimum
+  two-document directional-support rule.
+- Did not call a real model, generate prices or start the backtest.
+
+### 验证结果
+
+- Rows: **23**; rows with documents: **23**; zero-document rows: **0**.
+- Overlay-eligible months: **13**.
+- Maximum documents in a rolling window: **4**.
+- Risk-appetite directional rows: **0**.
+- Every row uses the 09:00 UTC equivalent of 17:00 HKT.
+- `python -m pytest -q`: **74 tests passed**.
+- Tests validated monthly schema, source availability, 120-day staleness,
+  cutoff timing, aggregation counts, eligibility logic and deterministic
+  reproduction.
+
+### 未完成风险
+
+- Carry-forward coverage does not mean a new document is published each month.
+- `risk_appetite` is unavailable for overlay mapping.
+- Mixed labels remain frequent when different central banks and regions are in
+  the same rolling window.
+- Eligibility only confirms evidence support; it does not imply expected return
+  or portfolio improvement.
+- The reference remains non-human and non-independent.
+
+### Day 12 唯一动作
+
+On **2026-12-14**, freeze the signal-to-asset mapping and generate 3%-5% monthly
+overlay requests from eligible signal rows. Do not call a real model, generate
+prices or start the backtest.
+
