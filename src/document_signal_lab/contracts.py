@@ -175,7 +175,11 @@ def validate_integration_config(config: dict[str, Any]) -> None:
     _require(0.03 <= low <= high <= 0.05, "Integration overlay must stay within 3%-5%.")
     per_asset = float(config.get("per_asset_overlay_abs_max", -1))
     _require(0 < per_asset <= high, "Per-asset overlay cap is invalid.")
-    _require(config.get("overlay_mapping_status") == "not_frozen", "Day 1 must not freeze a mapping.")
+    _require(
+        config.get("overlay_mapping_status")
+        in {"not_frozen", "frozen_before_market_results"},
+        "Overlay mapping status is invalid.",
+    )
     _require(config.get("mapping_must_be_frozen_before_results") is True, "Mapping pre-registration is missing.")
 
 

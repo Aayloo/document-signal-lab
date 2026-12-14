@@ -101,7 +101,7 @@ def test_candidate_catalog_does_not_contain_model_or_backtest_code():
     assert "evidence.py" in source_files
     assert "classify.py" not in source_files
     assert "llm.py" not in source_files
-    assert "overlay.py" not in source_files
+    assert "overlay.py" in source_files
     assert "backtest.py" not in source_files
 
 

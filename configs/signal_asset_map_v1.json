@@ -1,0 +1,69 @@
+{
+  "version": "signal-asset-map-v1",
+  "frozen_on": "2026-12-14",
+  "status": "frozen_before_market_results",
+  "baseline_strategy": "L1 SAA",
+  "per_asset_overlay_abs_max": 0.02,
+  "minimum_support_for_direction": 2,
+  "gross_overlay_bps_by_directional_field_count": {
+    "1": 300,
+    "2": 400,
+    "3": 500,
+    "4": 500
+  },
+  "field_weights": {
+    "market_stance": 1.0,
+    "inflation_focus": 0.75,
+    "rate_direction": 0.75,
+    "risk_appetite": 0.5
+  },
+  "horizon_scale": {
+    "0_3_months": 0.8,
+    "3_12_months": 1.0,
+    "over_12_months": 0.9,
+    "mixed": 0.7,
+    "unclear": 0.7,
+    "not_mentioned": 0.7
+  },
+  "vectors": {
+    "market_stance": {
+      "risk_on": {"SPY": 1.0, "EEM": 1.0, "IEF": -1.0, "BIL": -1.0},
+      "neutral": {},
+      "risk_off": {"SPY": -1.0, "EEM": -1.0, "IEF": 1.0, "BIL": 1.0},
+      "mixed": {},
+      "unclear": {},
+      "not_mentioned": {}
+    },
+    "inflation_focus": {
+      "above_target": {"GLD": 0.5, "DBC": 0.5, "IEF": -0.5, "LQD": -0.5},
+      "near_target": {},
+      "below_target": {"GLD": -0.5, "DBC": -0.5, "IEF": 0.5, "LQD": 0.5},
+      "mixed": {},
+      "unclear": {},
+      "not_mentioned": {}
+    },
+    "rate_direction": {
+      "easing": {"SPY": 0.5, "EEM": 0.5, "IEF": 0.5, "BIL": -1.5},
+      "hold": {},
+      "tightening": {"SPY": -0.5, "EEM": -0.5, "IEF": -0.5, "BIL": 1.5},
+      "mixed": {},
+      "unclear": {},
+      "not_mentioned": {}
+    },
+    "risk_appetite": {
+      "increase": {"VEA": 0.5, "EEM": 0.5, "BIL": -1.0},
+      "maintain": {},
+      "reduce": {"VEA": -0.5, "EEM": -0.5, "BIL": 1.0},
+      "mixed": {},
+      "unclear": {},
+      "not_mentioned": {}
+    }
+  },
+  "prohibitions": [
+    "short_positions",
+    "leverage",
+    "direct_trade_instruction",
+    "post_result_parameter_change"
+  ]
+}
+

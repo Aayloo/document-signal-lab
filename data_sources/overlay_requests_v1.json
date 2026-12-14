@@ -1,0 +1,988 @@
+{
+  "schema_version": "overlay-request-table-v1",
+  "generated_for": "2026-12-14",
+  "status": "overlay_requests_frozen_before_market_results",
+  "baseline_strategy": "L1 SAA",
+  "mapping_version": "signal-asset-map-v1",
+  "mapping_status": "frozen_before_market_results",
+  "source_monthly_signal_status": "provisional_reference_monthly_signals",
+  "human_reviewed": false,
+  "independent_of_baseline": false,
+  "summary": {
+    "eligible_months": 13,
+    "active_requests": 9,
+    "no_change_requests": 4,
+    "minimum_active_gross_overlay": 0.03,
+    "maximum_active_gross_overlay": 0.04
+  },
+  "requests": [
+    {
+      "decision_date": "2025-09-30",
+      "decision_cutoff_utc": "2025-09-30T09:00:00Z",
+      "baseline_strategy": "L1 SAA",
+      "mapping_version": "signal-asset-map-v1",
+      "source_document_ids": [
+        "FED_MPR_20250620",
+        "RBA_MPD_20250708"
+      ],
+      "source_signal_reference_status": "provisional_reference_complete_pending_independent_human_review",
+      "directional_field_count": 1,
+      "field_contributions": [
+        {
+          "field": "rate_direction",
+          "label": "hold",
+          "support_count": 2,
+          "field_weight": 0.75,
+          "horizon_scale": 0.7
+        }
+      ],
+      "horizon_label": "mixed",
+      "horizon_scale": 0.7,
+      "raw_asset_scores": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": 0.0,
+        "LQD": 0.0,
+        "GLD": 0.0,
+        "DBC": 0.0,
+        "BIL": 0.0
+      },
+      "scheduled_gross_bps": 0,
+      "target_gross_bps": 0,
+      "asset_deltas": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": 0.0,
+        "LQD": 0.0,
+        "GLD": 0.0,
+        "DBC": 0.0,
+        "BIL": 0.0
+      },
+      "gross_overlay": 0.0,
+      "baseline_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "resulting_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "request_status": "no_change",
+      "human_override": false,
+      "direct_trade_instruction": false
+    },
+    {
+      "decision_date": "2025-10-31",
+      "decision_cutoff_utc": "2025-10-31T09:00:00Z",
+      "baseline_strategy": "L1 SAA",
+      "mapping_version": "signal-asset-map-v1",
+      "source_document_ids": [
+        "RBA_MPD_20250708",
+        "RBA_MPD_20250930",
+        "BOC_MPR_20251029"
+      ],
+      "source_signal_reference_status": "provisional_reference_complete_pending_independent_human_review",
+      "directional_field_count": 1,
+      "field_contributions": [
+        {
+          "field": "inflation_focus",
+          "label": "near_target",
+          "support_count": 3,
+          "field_weight": 0.75,
+          "horizon_scale": 0.7
+        }
+      ],
+      "horizon_label": "mixed",
+      "horizon_scale": 0.7,
+      "raw_asset_scores": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": 0.0,
+        "LQD": 0.0,
+        "GLD": 0.0,
+        "DBC": 0.0,
+        "BIL": 0.0
+      },
+      "scheduled_gross_bps": 0,
+      "target_gross_bps": 0,
+      "asset_deltas": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": 0.0,
+        "LQD": 0.0,
+        "GLD": 0.0,
+        "DBC": 0.0,
+        "BIL": 0.0
+      },
+      "gross_overlay": 0.0,
+      "baseline_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "resulting_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "request_status": "no_change",
+      "human_override": false,
+      "direct_trade_instruction": false
+    },
+    {
+      "decision_date": "2025-11-30",
+      "decision_cutoff_utc": "2025-11-30T09:00:00Z",
+      "baseline_strategy": "L1 SAA",
+      "mapping_version": "signal-asset-map-v1",
+      "source_document_ids": [
+        "RBA_MPD_20250930",
+        "BOC_MPR_20251029",
+        "ECB_FSR_202511"
+      ],
+      "source_signal_reference_status": "provisional_reference_complete_pending_independent_human_review",
+      "directional_field_count": 1,
+      "field_contributions": [
+        {
+          "field": "inflation_focus",
+          "label": "near_target",
+          "support_count": 3,
+          "field_weight": 0.75,
+          "horizon_scale": 0.7
+        }
+      ],
+      "horizon_label": "mixed",
+      "horizon_scale": 0.7,
+      "raw_asset_scores": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": 0.0,
+        "LQD": 0.0,
+        "GLD": 0.0,
+        "DBC": 0.0,
+        "BIL": 0.0
+      },
+      "scheduled_gross_bps": 0,
+      "target_gross_bps": 0,
+      "asset_deltas": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": 0.0,
+        "LQD": 0.0,
+        "GLD": 0.0,
+        "DBC": 0.0,
+        "BIL": 0.0
+      },
+      "gross_overlay": 0.0,
+      "baseline_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "resulting_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "request_status": "no_change",
+      "human_override": false,
+      "direct_trade_instruction": false
+    },
+    {
+      "decision_date": "2025-12-31",
+      "decision_cutoff_utc": "2025-12-31T09:00:00Z",
+      "baseline_strategy": "L1 SAA",
+      "mapping_version": "signal-asset-map-v1",
+      "source_document_ids": [
+        "RBA_MPD_20250930",
+        "BOC_MPR_20251029",
+        "ECB_FSR_202511"
+      ],
+      "source_signal_reference_status": "provisional_reference_complete_pending_independent_human_review",
+      "directional_field_count": 1,
+      "field_contributions": [
+        {
+          "field": "inflation_focus",
+          "label": "near_target",
+          "support_count": 3,
+          "field_weight": 0.75,
+          "horizon_scale": 0.7
+        }
+      ],
+      "horizon_label": "mixed",
+      "horizon_scale": 0.7,
+      "raw_asset_scores": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": 0.0,
+        "LQD": 0.0,
+        "GLD": 0.0,
+        "DBC": 0.0,
+        "BIL": 0.0
+      },
+      "scheduled_gross_bps": 0,
+      "target_gross_bps": 0,
+      "asset_deltas": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": 0.0,
+        "LQD": 0.0,
+        "GLD": 0.0,
+        "DBC": 0.0,
+        "BIL": 0.0
+      },
+      "gross_overlay": 0.0,
+      "baseline_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "resulting_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "request_status": "no_change",
+      "human_override": false,
+      "direct_trade_instruction": false
+    },
+    {
+      "decision_date": "2026-01-31",
+      "decision_cutoff_utc": "2026-01-31T09:00:00Z",
+      "baseline_strategy": "L1 SAA",
+      "mapping_version": "signal-asset-map-v1",
+      "source_document_ids": [
+        "BOC_MPR_20251029",
+        "ECB_FSR_202511"
+      ],
+      "source_signal_reference_status": "provisional_reference_complete_pending_independent_human_review",
+      "directional_field_count": 3,
+      "field_contributions": [
+        {
+          "field": "market_stance",
+          "label": "risk_off",
+          "support_count": 2,
+          "field_weight": 1.0,
+          "horizon_scale": 0.9
+        },
+        {
+          "field": "inflation_focus",
+          "label": "near_target",
+          "support_count": 2,
+          "field_weight": 0.75,
+          "horizon_scale": 0.9
+        },
+        {
+          "field": "rate_direction",
+          "label": "easing",
+          "support_count": 2,
+          "field_weight": 0.75,
+          "horizon_scale": 0.9
+        }
+      ],
+      "horizon_label": "over_12_months",
+      "horizon_scale": 0.9,
+      "raw_asset_scores": {
+        "SPY": -0.5625,
+        "VEA": 0.0,
+        "EEM": -0.5625,
+        "IEF": 1.2375,
+        "LQD": 0.0,
+        "GLD": 0.0,
+        "DBC": 0.0,
+        "BIL": -0.1125
+      },
+      "scheduled_gross_bps": 500,
+      "target_gross_bps": 400,
+      "asset_deltas": {
+        "SPY": -0.0090909091,
+        "VEA": 0.0,
+        "EEM": -0.0090909091,
+        "IEF": 0.02,
+        "LQD": 0.0,
+        "GLD": 0.0,
+        "DBC": 0.0,
+        "BIL": -0.0018181818
+      },
+      "gross_overlay": 0.04,
+      "baseline_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "resulting_weights": {
+        "SPY": 0.1909090909,
+        "VEA": 0.1,
+        "EEM": 0.0909090909,
+        "IEF": 0.22,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.0981818182
+      },
+      "request_status": "active",
+      "human_override": false,
+      "direct_trade_instruction": false
+    },
+    {
+      "decision_date": "2026-04-30",
+      "decision_cutoff_utc": "2026-04-30T09:00:00Z",
+      "baseline_strategy": "L1 SAA",
+      "mapping_version": "signal-asset-map-v1",
+      "source_document_ids": [
+        "RBA_MPD_20260203",
+        "BOC_MPR_20260429",
+        "FED_FOMC_20260429"
+      ],
+      "source_signal_reference_status": "provisional_reference_complete_pending_independent_human_review",
+      "directional_field_count": 1,
+      "field_contributions": [
+        {
+          "field": "inflation_focus",
+          "label": "above_target",
+          "support_count": 3,
+          "field_weight": 0.75,
+          "horizon_scale": 1.0
+        }
+      ],
+      "horizon_label": "3_12_months",
+      "horizon_scale": 1.0,
+      "raw_asset_scores": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": -0.375,
+        "LQD": -0.375,
+        "GLD": 0.375,
+        "DBC": 0.375,
+        "BIL": 0.0
+      },
+      "scheduled_gross_bps": 300,
+      "target_gross_bps": 300,
+      "asset_deltas": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": -0.0075,
+        "LQD": -0.0075,
+        "GLD": 0.0075,
+        "DBC": 0.0075,
+        "BIL": 0.0
+      },
+      "gross_overlay": 0.03,
+      "baseline_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "resulting_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.1925,
+        "LQD": 0.1425,
+        "GLD": 0.1075,
+        "DBC": 0.0575,
+        "BIL": 0.1
+      },
+      "request_status": "active",
+      "human_override": false,
+      "direct_trade_instruction": false
+    },
+    {
+      "decision_date": "2026-05-31",
+      "decision_cutoff_utc": "2026-05-31T09:00:00Z",
+      "baseline_strategy": "L1 SAA",
+      "mapping_version": "signal-asset-map-v1",
+      "source_document_ids": [
+        "RBA_MPD_20260203",
+        "BOC_MPR_20260429",
+        "FED_FOMC_20260429",
+        "ECB_FSR_202605"
+      ],
+      "source_signal_reference_status": "provisional_reference_complete_pending_independent_human_review",
+      "directional_field_count": 1,
+      "field_contributions": [
+        {
+          "field": "inflation_focus",
+          "label": "above_target",
+          "support_count": 4,
+          "field_weight": 0.75,
+          "horizon_scale": 1.0
+        }
+      ],
+      "horizon_label": "3_12_months",
+      "horizon_scale": 1.0,
+      "raw_asset_scores": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": -0.375,
+        "LQD": -0.375,
+        "GLD": 0.375,
+        "DBC": 0.375,
+        "BIL": 0.0
+      },
+      "scheduled_gross_bps": 300,
+      "target_gross_bps": 300,
+      "asset_deltas": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": -0.0075,
+        "LQD": -0.0075,
+        "GLD": 0.0075,
+        "DBC": 0.0075,
+        "BIL": 0.0
+      },
+      "gross_overlay": 0.03,
+      "baseline_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "resulting_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.1925,
+        "LQD": 0.1425,
+        "GLD": 0.1075,
+        "DBC": 0.0575,
+        "BIL": 0.1
+      },
+      "request_status": "active",
+      "human_override": false,
+      "direct_trade_instruction": false
+    },
+    {
+      "decision_date": "2026-06-30",
+      "decision_cutoff_utc": "2026-06-30T09:00:00Z",
+      "baseline_strategy": "L1 SAA",
+      "mapping_version": "signal-asset-map-v1",
+      "source_document_ids": [
+        "BOC_MPR_20260429",
+        "FED_FOMC_20260429",
+        "ECB_FSR_202605"
+      ],
+      "source_signal_reference_status": "provisional_reference_complete_pending_independent_human_review",
+      "directional_field_count": 2,
+      "field_contributions": [
+        {
+          "field": "inflation_focus",
+          "label": "above_target",
+          "support_count": 3,
+          "field_weight": 0.75,
+          "horizon_scale": 1.0
+        },
+        {
+          "field": "rate_direction",
+          "label": "hold",
+          "support_count": 2,
+          "field_weight": 0.75,
+          "horizon_scale": 1.0
+        }
+      ],
+      "horizon_label": "3_12_months",
+      "horizon_scale": 1.0,
+      "raw_asset_scores": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": -0.375,
+        "LQD": -0.375,
+        "GLD": 0.375,
+        "DBC": 0.375,
+        "BIL": 0.0
+      },
+      "scheduled_gross_bps": 400,
+      "target_gross_bps": 400,
+      "asset_deltas": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": -0.01,
+        "LQD": -0.01,
+        "GLD": 0.01,
+        "DBC": 0.01,
+        "BIL": 0.0
+      },
+      "gross_overlay": 0.04,
+      "baseline_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "resulting_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.19,
+        "LQD": 0.14,
+        "GLD": 0.11,
+        "DBC": 0.06,
+        "BIL": 0.1
+      },
+      "request_status": "active",
+      "human_override": false,
+      "direct_trade_instruction": false
+    },
+    {
+      "decision_date": "2026-07-31",
+      "decision_cutoff_utc": "2026-07-31T09:00:00Z",
+      "baseline_strategy": "L1 SAA",
+      "mapping_version": "signal-asset-map-v1",
+      "source_document_ids": [
+        "BOC_MPR_20260429",
+        "FED_FOMC_20260429",
+        "ECB_FSR_202605",
+        "FED_MPR_20260710"
+      ],
+      "source_signal_reference_status": "provisional_reference_complete_pending_independent_human_review",
+      "directional_field_count": 2,
+      "field_contributions": [
+        {
+          "field": "inflation_focus",
+          "label": "above_target",
+          "support_count": 4,
+          "field_weight": 0.75,
+          "horizon_scale": 1.0
+        },
+        {
+          "field": "rate_direction",
+          "label": "hold",
+          "support_count": 3,
+          "field_weight": 0.75,
+          "horizon_scale": 1.0
+        }
+      ],
+      "horizon_label": "3_12_months",
+      "horizon_scale": 1.0,
+      "raw_asset_scores": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": -0.375,
+        "LQD": -0.375,
+        "GLD": 0.375,
+        "DBC": 0.375,
+        "BIL": 0.0
+      },
+      "scheduled_gross_bps": 400,
+      "target_gross_bps": 400,
+      "asset_deltas": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": -0.01,
+        "LQD": -0.01,
+        "GLD": 0.01,
+        "DBC": 0.01,
+        "BIL": 0.0
+      },
+      "gross_overlay": 0.04,
+      "baseline_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "resulting_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.19,
+        "LQD": 0.14,
+        "GLD": 0.11,
+        "DBC": 0.06,
+        "BIL": 0.1
+      },
+      "request_status": "active",
+      "human_override": false,
+      "direct_trade_instruction": false
+    },
+    {
+      "decision_date": "2026-08-31",
+      "decision_cutoff_utc": "2026-08-31T09:00:00Z",
+      "baseline_strategy": "L1 SAA",
+      "mapping_version": "signal-asset-map-v1",
+      "source_document_ids": [
+        "ECB_FSR_202605",
+        "FED_MPR_20260710",
+        "RBA_MPD_20260811"
+      ],
+      "source_signal_reference_status": "provisional_reference_complete_pending_independent_human_review",
+      "directional_field_count": 2,
+      "field_contributions": [
+        {
+          "field": "inflation_focus",
+          "label": "above_target",
+          "support_count": 3,
+          "field_weight": 0.75,
+          "horizon_scale": 0.7
+        },
+        {
+          "field": "rate_direction",
+          "label": "hold",
+          "support_count": 2,
+          "field_weight": 0.75,
+          "horizon_scale": 0.7
+        }
+      ],
+      "horizon_label": "mixed",
+      "horizon_scale": 0.7,
+      "raw_asset_scores": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": -0.2625,
+        "LQD": -0.2625,
+        "GLD": 0.2625,
+        "DBC": 0.2625,
+        "BIL": 0.0
+      },
+      "scheduled_gross_bps": 400,
+      "target_gross_bps": 400,
+      "asset_deltas": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": -0.01,
+        "LQD": -0.01,
+        "GLD": 0.01,
+        "DBC": 0.01,
+        "BIL": 0.0
+      },
+      "gross_overlay": 0.04,
+      "baseline_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "resulting_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.19,
+        "LQD": 0.14,
+        "GLD": 0.11,
+        "DBC": 0.06,
+        "BIL": 0.1
+      },
+      "request_status": "active",
+      "human_override": false,
+      "direct_trade_instruction": false
+    },
+    {
+      "decision_date": "2026-09-30",
+      "decision_cutoff_utc": "2026-09-30T09:00:00Z",
+      "baseline_strategy": "L1 SAA",
+      "mapping_version": "signal-asset-map-v1",
+      "source_document_ids": [
+        "FED_MPR_20260710",
+        "RBA_MPD_20260811"
+      ],
+      "source_signal_reference_status": "provisional_reference_complete_pending_independent_human_review",
+      "directional_field_count": 2,
+      "field_contributions": [
+        {
+          "field": "inflation_focus",
+          "label": "above_target",
+          "support_count": 2,
+          "field_weight": 0.75,
+          "horizon_scale": 0.7
+        },
+        {
+          "field": "rate_direction",
+          "label": "hold",
+          "support_count": 2,
+          "field_weight": 0.75,
+          "horizon_scale": 0.7
+        }
+      ],
+      "horizon_label": "mixed",
+      "horizon_scale": 0.7,
+      "raw_asset_scores": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": -0.2625,
+        "LQD": -0.2625,
+        "GLD": 0.2625,
+        "DBC": 0.2625,
+        "BIL": 0.0
+      },
+      "scheduled_gross_bps": 400,
+      "target_gross_bps": 400,
+      "asset_deltas": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": -0.01,
+        "LQD": -0.01,
+        "GLD": 0.01,
+        "DBC": 0.01,
+        "BIL": 0.0
+      },
+      "gross_overlay": 0.04,
+      "baseline_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "resulting_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.19,
+        "LQD": 0.14,
+        "GLD": 0.11,
+        "DBC": 0.06,
+        "BIL": 0.1
+      },
+      "request_status": "active",
+      "human_override": false,
+      "direct_trade_instruction": false
+    },
+    {
+      "decision_date": "2026-10-31",
+      "decision_cutoff_utc": "2026-10-31T09:00:00Z",
+      "baseline_strategy": "L1 SAA",
+      "mapping_version": "signal-asset-map-v1",
+      "source_document_ids": [
+        "FED_MPR_20260710",
+        "RBA_MPD_20260811"
+      ],
+      "source_signal_reference_status": "provisional_reference_complete_pending_independent_human_review",
+      "directional_field_count": 2,
+      "field_contributions": [
+        {
+          "field": "inflation_focus",
+          "label": "above_target",
+          "support_count": 2,
+          "field_weight": 0.75,
+          "horizon_scale": 0.7
+        },
+        {
+          "field": "rate_direction",
+          "label": "hold",
+          "support_count": 2,
+          "field_weight": 0.75,
+          "horizon_scale": 0.7
+        }
+      ],
+      "horizon_label": "mixed",
+      "horizon_scale": 0.7,
+      "raw_asset_scores": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": -0.2625,
+        "LQD": -0.2625,
+        "GLD": 0.2625,
+        "DBC": 0.2625,
+        "BIL": 0.0
+      },
+      "scheduled_gross_bps": 400,
+      "target_gross_bps": 400,
+      "asset_deltas": {
+        "SPY": 0.0,
+        "VEA": 0.0,
+        "EEM": 0.0,
+        "IEF": -0.01,
+        "LQD": -0.01,
+        "GLD": 0.01,
+        "DBC": 0.01,
+        "BIL": 0.0
+      },
+      "gross_overlay": 0.04,
+      "baseline_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "resulting_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.19,
+        "LQD": 0.14,
+        "GLD": 0.11,
+        "DBC": 0.06,
+        "BIL": 0.1
+      },
+      "request_status": "active",
+      "human_override": false,
+      "direct_trade_instruction": false
+    },
+    {
+      "decision_date": "2026-11-30",
+      "decision_cutoff_utc": "2026-11-30T09:00:00Z",
+      "baseline_strategy": "L1 SAA",
+      "mapping_version": "signal-asset-map-v1",
+      "source_document_ids": [
+        "RBA_MPD_20260811",
+        "ECB_FSR_202611"
+      ],
+      "source_signal_reference_status": "provisional_reference_complete_pending_independent_human_review",
+      "directional_field_count": 2,
+      "field_contributions": [
+        {
+          "field": "market_stance",
+          "label": "risk_off",
+          "support_count": 2,
+          "field_weight": 1.0,
+          "horizon_scale": 0.7
+        },
+        {
+          "field": "inflation_focus",
+          "label": "above_target",
+          "support_count": 2,
+          "field_weight": 0.75,
+          "horizon_scale": 0.7
+        }
+      ],
+      "horizon_label": "mixed",
+      "horizon_scale": 0.7,
+      "raw_asset_scores": {
+        "SPY": -0.7,
+        "VEA": 0.0,
+        "EEM": -0.7,
+        "IEF": 0.4375,
+        "LQD": -0.2625,
+        "GLD": 0.2625,
+        "DBC": 0.2625,
+        "BIL": 0.7
+      },
+      "scheduled_gross_bps": 400,
+      "target_gross_bps": 400,
+      "asset_deltas": {
+        "SPY": -0.0084210526,
+        "VEA": 0.0,
+        "EEM": -0.0084210526,
+        "IEF": 0.0052631579,
+        "LQD": -0.0031578947,
+        "GLD": 0.0031578947,
+        "DBC": 0.0031578947,
+        "BIL": 0.0084210526
+      },
+      "gross_overlay": 0.0399999998,
+      "baseline_weights": {
+        "SPY": 0.2,
+        "VEA": 0.1,
+        "EEM": 0.1,
+        "IEF": 0.2,
+        "LQD": 0.15,
+        "GLD": 0.1,
+        "DBC": 0.05,
+        "BIL": 0.1
+      },
+      "resulting_weights": {
+        "SPY": 0.1915789474,
+        "VEA": 0.1,
+        "EEM": 0.0915789474,
+        "IEF": 0.2052631579,
+        "LQD": 0.1468421053,
+        "GLD": 0.1031578947,
+        "DBC": 0.0531578947,
+        "BIL": 0.1084210526
+      },
+      "request_status": "active",
+      "human_override": false,
+      "direct_trade_instruction": false
+    }
+  ],
+  "monthly_signal_sha256": "16a4505b52129072fd82d2d7c1ed14e695f3bed58e77a8eacf9a66e0a3efbe57",
+  "mapping_sha256": "a12c37384d3d0404837d6aa85206367e82315d74e5b80b14c829f79f9a6712bb",
+  "l1_policy_path": "configs/policy_v1.json",
+  "l1_policy_sha256": "39625811152b35fefb42730363307dc2af6c47d8ed3903926cb546d20e8181f6",
+  "generated_at_utc": "2026-12-14T07:24:27.345674Z"
+}

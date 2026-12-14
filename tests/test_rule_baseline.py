@@ -121,7 +121,7 @@ def test_rule_baseline_does_not_contain_llm_or_backtest_code():
     }
     assert "rules.py" in source_files
     assert "llm.py" not in source_files
-    assert "overlay.py" not in source_files
+    assert "overlay.py" in source_files
     assert "backtest.py" not in source_files
 
 

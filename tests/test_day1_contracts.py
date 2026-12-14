@@ -104,7 +104,7 @@ def test_project_and_l1_contracts_keep_overlay_small():
     validate_integration_config(integration)
     assert integration["overlay_total_abs_min"] == 0.03
     assert integration["overlay_total_abs_max"] == 0.05
-    assert integration["overlay_mapping_status"] == "not_frozen"
+    assert integration["overlay_mapping_status"] == "frozen_before_market_results"
     assert integration["decision_cutoff_hkt"] == "17:00"
 
 
@@ -173,7 +173,7 @@ def test_text_extraction_exists_but_signal_model_and_backtest_do_not():
     assert "extract.py" in source_files
     assert "classify.py" not in source_files
     assert "llm.py" not in source_files
-    assert "overlay.py" not in source_files
+    assert "overlay.py" in source_files
     assert "backtest.py" not in source_files
     readme = " ".join((PROJECT_ROOT / "README.md").read_text(encoding="utf-8").lower().split())
     assert "no external model has been called" in readme

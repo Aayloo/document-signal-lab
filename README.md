@@ -12,7 +12,7 @@ models can produce trading calls. A document can only produce a categorical
 view with a source locator, an availability timestamp, and a human review state.
 Portfolio weights are computed later by deterministic code.
 
-## Current status: Day 11 accepted
+## Current status: Day 12 accepted
 
 The project has completed its contracts, source-freeze and text-structure
 stages, its unlabelled evidence shortlist, and a deterministic baseline:
@@ -34,6 +34,7 @@ stages, its unlabelled evidence shortlist, and a deterministic baseline:
 - a pilot agreement/error evaluation with explicit non-human reference status;
 - a full 80-comparison agreement/error evaluation;
 - a 23-row availability-aware monthly signal table;
+- a frozen signal-to-asset map and 13 eligible-month overlay requests;
 - a disabled-by-default, schema-constrained LLM extractor contract with cache;
 - contract tests and a project log.
 
@@ -41,10 +42,10 @@ The two PDFs expose a text layer in the Day 2 probe, so they will use a PDF
 parser rather than OCR. The five-field records include a deterministic machine
 baseline and a provisional agent-assisted review, not independent human ground
 truth. The full baseline/reference agreement is 24/80 and must not be called
-accuracy. The monthly signal table has 13 evidence-eligible months, but no
-overlay or return test exists. No external model has been called and no backtest
-has been run. There are therefore no extraction-accuracy, PnL, or real-money
-claims.
+accuracy. The frozen map creates nine active 3%-4% paper overlays and four
+no-change eligible months, but no return test exists. No external model has been
+called and no backtest has been run. There are therefore no
+extraction-accuracy, PnL, or real-money claims.
 
 ## Decision question
 
@@ -118,6 +119,7 @@ python scripts/finalize_annotation_batch.py
 python scripts/combine_annotation_batches.py
 python scripts/evaluate_baseline.py
 python scripts/build_monthly_signals.py
+python scripts/build_overlay_requests.py
 python -m pytest -q
 ```
 
@@ -128,7 +130,7 @@ ledger, subject to each publisher's terms.
 
 ## Next workday
 
-Freeze the signal-to-asset mapping and generate 3%-5% monthly overlay requests
-from eligible signal rows. Do not call a real model, generate prices or start the
-backtest.
+Integrate the frozen overlay requests with the L1 SAA simulation, using the same
+dates, transaction costs and monthly execution timing. Do not call a real model
+or change the mapping.
 

@@ -109,7 +109,7 @@ def test_evaluation_contains_no_llm_or_backtest_code():
     }
     assert "evaluation.py" in source_files
     assert "llm.py" not in source_files
-    assert "overlay.py" not in source_files
+    assert "overlay.py" in source_files
     assert "backtest.py" not in source_files
 
 

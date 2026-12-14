@@ -523,3 +523,45 @@ On **2026-12-14**, freeze the signal-to-asset mapping and generate 3%-5% monthly
 overlay requests from eligible signal rows. Do not call a real model, generate
 prices or start the backtest.
 
+## Day 12 — 2026-12-14
+
+**Status:** accepted after frozen-mapping and overlay-bound tests.
+
+### 已完成
+
+- Froze the signal-to-asset vector table before any market-result work.
+- Generated requests for all 13 evidence-eligible months.
+- Produced nine active and four `no_change` requests.
+- Enforced long-only implementation, zero net delta and a 2% per-asset cap.
+- Enforced 3%-5% gross exposure for all active requests.
+- Recorded that January 2026 was reduced from a scheduled 5% to a feasible 4%
+  because the single strongly positive asset reached its 2% cap.
+- Did not call a real model, generate prices or start the backtest.
+
+### 验证结果
+
+- Eligible months: **13**; active: **9**; no-change: **4**.
+- Active gross overlay range: **3%-4%**.
+- Every active delta sums to zero.
+- No short position or per-asset cap breach.
+- Mapping status: `frozen_before_market_results`.
+- `python -m pytest -q`: **81 tests passed**.
+- Tests validated mapping provenance, eligible-month alignment, 3%-5% gross
+  bounds, zero-sum deltas, long-only weights, the per-asset cap, cap-driven
+  January reduction and deterministic request generation.
+
+### 未完成风险
+
+- The mapping is a research assumption, not learned or validated.
+- Inflation hedging uses gold and commodities as proxies rather than direct
+  inflation-linked bonds.
+- The provisional reference is non-human and non-independent.
+- Overlay eligibility and feasible weights do not imply expected return.
+- No market return, transaction cost or attribution result exists yet.
+
+### Day 13 唯一动作
+
+On **2026-12-15**, integrate the frozen requests with the L1 SAA simulation using
+matching dates, next-period execution timing and the existing transaction-cost
+model. Do not call a real model and do not change the mapping.
+
