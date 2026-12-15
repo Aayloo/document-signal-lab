@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/document-signal-lab/backtest-integration.schema.json",
+  "title": "L1 overlay paper backtest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_for",
+    "status",
+    "classification",
+    "base_currency",
+    "evaluation",
+    "engine",
+    "mapping",
+    "summary",
+    "metrics",
+    "increments_overlay_minus_baseline",
+    "attribution_summary",
+    "contribution_groups",
+    "applied_requests",
+    "monthly",
+    "limitations",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {"const": "l1-overlay-backtest-v1"},
+    "generated_for": {"const": "2026-12-15"},
+    "status": {"const": "paper_backtest_complete"},
+    "classification": {
+      "const": "public_price_derived_paper_portfolio_not_live_pnl"
+    },
+    "base_currency": {"const": "HKD"},
+    "evaluation": {"type": "object"},
+    "engine": {
+      "type": "object",
+      "required": [
+        "l1_project",
+        "result_contract",
+        "cost_bps",
+        "full_sample_saa_metrics",
+        "full_sample_metric_differences_vs_l1_results",
+        "l1_saa_reproduced"
+      ],
+      "properties": {
+        "result_contract": {"const": "cairn-results-v4"},
+        "cost_bps": {"const": 10},
+        "l1_saa_reproduced": {"const": true}
+      }
+    },
+    "mapping": {"type": "object"},
+    "summary": {"type": "object"},
+    "metrics": {"type": "object"},
+    "increments_overlay_minus_baseline": {"type": "object"},
+    "attribution_summary": {"type": "object"},
+    "contribution_groups": {"type": "object"},
+    "applied_requests": {"type": "array"},
+    "monthly": {
+      "type": "array",
+      "minItems": 13,
+      "maxItems": 13
+    },
+    "limitations": {"type": "array", "minItems": 4},
+    "provenance": {"type": "object"}
+  }
+}
+

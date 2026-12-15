@@ -12,7 +12,7 @@ models can produce trading calls. A document can only produce a categorical
 view with a source locator, an availability timestamp, and a human review state.
 Portfolio weights are computed later by deterministic code.
 
-## Current status: Day 12 accepted
+## Current status: Day 13 accepted
 
 The project has completed its contracts, source-freeze and text-structure
 stages, its unlabelled evidence shortlist, and a deterministic baseline:
@@ -35,6 +35,7 @@ stages, its unlabelled evidence shortlist, and a deterministic baseline:
 - a full 80-comparison agreement/error evaluation;
 - a 23-row availability-aware monthly signal table;
 - a frozen signal-to-asset map and 13 eligible-month overlay requests;
+- an L1-integrated 13-month, costed paper comparison;
 - a disabled-by-default, schema-constrained LLM extractor contract with cache;
 - contract tests and a project log.
 
@@ -42,10 +43,10 @@ The two PDFs expose a text layer in the Day 2 probe, so they will use a PDF
 parser rather than OCR. The five-field records include a deterministic machine
 baseline and a provisional agent-assisted review, not independent human ground
 truth. The full baseline/reference agreement is 24/80 and must not be called
-accuracy. The frozen map creates nine active 3%-4% paper overlays and four
-no-change eligible months, but no return test exists. No external model has been
-called and no backtest has been run. There are therefore no
-extraction-accuracy, PnL, or real-money claims.
+accuracy. The overlay produced a negligible 0.08 percentage-point CAGR
+difference over 13 months and seven active decisions while increasing volatility
+and turnover. No external model has been called. The comparison is simulated
+paper research, not extraction-accuracy, live PnL or real-money evidence.
 
 ## Decision question
 
@@ -120,6 +121,7 @@ python scripts/combine_annotation_batches.py
 python scripts/evaluate_baseline.py
 python scripts/build_monthly_signals.py
 python scripts/build_overlay_requests.py
+python scripts/run_l1_overlay_backtest.py
 python -m pytest -q
 ```
 
@@ -130,7 +132,8 @@ ledger, subject to each publisher's terms.
 
 ## Next workday
 
-Integrate the frozen overlay requests with the L1 SAA simulation, using the same
-dates, transaction costs and monthly execution timing. Do not call a real model
-or change the mapping.
+Build one static, presentation-ready research page that visualizes the evidence
+chain, negative baseline result, overlay constraints, 13-month portfolio result,
+cost/turnover, attribution and limitations. Verify desktop and mobile layouts.
+Do not change the frozen results or call a real model.
 

@@ -168,16 +168,17 @@ def test_monthly_signal_schema_requires_availability_and_sources():
     Draft202012Validator(schema).validate(row)
 
 
-def test_text_extraction_exists_but_signal_model_and_backtest_do_not():
+def test_current_pipeline_keeps_llm_disabled_and_uses_l1_adapter():
     source_files = {path.name for path in (PROJECT_ROOT / "src" / "document_signal_lab").glob("*.py")}
     assert "extract.py" in source_files
     assert "classify.py" not in source_files
     assert "llm.py" not in source_files
     assert "overlay.py" in source_files
     assert "backtest.py" not in source_files
+    assert "l1_adapter.py" in source_files
     readme = " ".join((PROJECT_ROOT / "README.md").read_text(encoding="utf-8").lower().split())
     assert "no external model has been called" in readme
-    assert "no backtest has been run" in readme
+    assert "comparison is simulated paper research" in readme
     assert "not investment advice" in readme
     assert "employer data" in readme
 

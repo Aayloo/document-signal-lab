@@ -1,0 +1,340 @@
+{
+  "schema_version": "l1-overlay-backtest-v1",
+  "generated_for": "2026-12-15",
+  "status": "paper_backtest_complete",
+  "classification": "public_price_derived_paper_portfolio_not_live_pnl",
+  "base_currency": "HKD",
+  "evaluation": {
+    "start": "2025-10-31",
+    "end": "2026-10-31",
+    "months": 13,
+    "application_timing": "Decision at month-end; resulting weights apply to the following monthly return.",
+    "entry_cost_treatment": "Both strategies start at policy weights with zero initial entry cost; subsequent monthly turnover is charged."
+  },
+  "engine": {
+    "l1_project": "C:\\Users\\Xie Yulong\\Documents\\ChatGPT\\面试\\l1-multi-asset-shadow",
+    "result_contract": "cairn-results-v4",
+    "cost_bps": 10.0,
+    "full_sample_saa_metrics": {
+      "cagr": 0.0586,
+      "annual_volatility": 0.0868,
+      "sharpe": 0.7019,
+      "max_drawdown": -0.2332,
+      "average_turnover": 0.0114,
+      "total_cost": 0.0025
+    },
+    "full_sample_metric_differences_vs_l1_results": {
+      "cagr": 0.0,
+      "annual_volatility": 0.0,
+      "sharpe": 0.0,
+      "max_drawdown": 0.0,
+      "average_turnover": 0.0,
+      "total_cost": 0.0
+    },
+    "l1_saa_reproduced": true
+  },
+  "mapping": {
+    "version": "signal-asset-map-v1",
+    "status": "frozen_before_market_results"
+  },
+  "summary": {
+    "eligible_requests": 13,
+    "active_requests_in_evaluation": 7,
+    "no_change_requests_in_evaluation": 4,
+    "active_requests_after_market_data": 2,
+    "active_requests_unapplied": [
+      "2026-10-31",
+      "2026-11-30"
+    ]
+  },
+  "metrics": {
+    "L1 SAA": {
+      "label": "L1 SAA",
+      "start": "2025-10-31",
+      "end": "2026-10-31",
+      "months": 13,
+      "ending_nav": 1.1131,
+      "cagr": 0.104,
+      "annual_volatility": 0.0793,
+      "sharpe": 1.2928,
+      "sortino": 2.6902,
+      "max_drawdown": -0.0371,
+      "average_turnover": 0.0115,
+      "total_cost": 0.0001
+    },
+    "Document Overlay": {
+      "label": "Document Overlay",
+      "start": "2025-10-31",
+      "end": "2026-10-31",
+      "months": 13,
+      "ending_nav": 1.114,
+      "cagr": 0.1048,
+      "annual_volatility": 0.0797,
+      "sharpe": 1.2947,
+      "sortino": 2.6168,
+      "max_drawdown": -0.0371,
+      "average_turnover": 0.0145,
+      "total_cost": 0.0002
+    }
+  },
+  "increments_overlay_minus_baseline": {
+    "cagr": 0.0008,
+    "annual_volatility": 0.0004,
+    "sharpe": 0.0019,
+    "max_drawdown": 0.0,
+    "total_cost": 0.0001
+  },
+  "attribution_summary": {
+    "L1 SAA": {
+      "gross_contribution": 0.102614,
+      "annual_cost": 0.000138,
+      "net_arithmetic_return": 0.102476,
+      "compounding_residual": 0.001524,
+      "reconciled_cagr": 0.104,
+      "identity_error": -0.0
+    },
+    "Document Overlay": {
+      "gross_contribution": 0.103394,
+      "annual_cost": 0.000174,
+      "net_arithmetic_return": 0.10322,
+      "compounding_residual": 0.00158,
+      "reconciled_cagr": 0.1048,
+      "identity_error": 0.0
+    }
+  },
+  "contribution_groups": {
+    "L1 SAA": {
+      "Equity": 0.070633,
+      "Duration & credit": -0.001715,
+      "Real assets": 0.029336,
+      "Cash": 0.00436
+    },
+    "Document Overlay": {
+      "Equity": 0.070172,
+      "Duration & credit": -0.000864,
+      "Real assets": 0.029734,
+      "Cash": 0.004351
+    }
+  },
+  "applied_requests": [
+    {
+      "decision_date": "2026-01-31",
+      "application_date": "2026-02-28",
+      "gross_overlay": 0.04
+    },
+    {
+      "decision_date": "2026-04-30",
+      "application_date": "2026-05-31",
+      "gross_overlay": 0.03
+    },
+    {
+      "decision_date": "2026-05-31",
+      "application_date": "2026-06-30",
+      "gross_overlay": 0.03
+    },
+    {
+      "decision_date": "2026-06-30",
+      "application_date": "2026-07-31",
+      "gross_overlay": 0.04
+    },
+    {
+      "decision_date": "2026-07-31",
+      "application_date": "2026-08-31",
+      "gross_overlay": 0.04
+    },
+    {
+      "decision_date": "2026-08-31",
+      "application_date": "2026-09-30",
+      "gross_overlay": 0.04
+    },
+    {
+      "decision_date": "2026-09-30",
+      "application_date": "2026-10-31",
+      "gross_overlay": 0.04
+    }
+  ],
+  "monthly": [
+    {
+      "date": "2025-10-31",
+      "baseline_net_return": 0.0146176969,
+      "overlay_net_return": 0.0146176969,
+      "incremental_return": 0.0,
+      "baseline_cost": 0.0,
+      "overlay_cost": 0.0,
+      "baseline_turnover": 0.0,
+      "overlay_turnover": 0.0,
+      "active_overlay_applied": false,
+      "source_decision_date": null,
+      "gross_overlay": 0.0
+    },
+    {
+      "date": "2025-11-30",
+      "baseline_net_return": 0.0102433849,
+      "overlay_net_return": 0.0102433849,
+      "incremental_return": 0.0,
+      "baseline_cost": 5.3514e-06,
+      "overlay_cost": 5.3514e-06,
+      "baseline_turnover": 0.0053514416,
+      "overlay_turnover": 0.0053514416,
+      "active_overlay_applied": false,
+      "source_decision_date": null,
+      "gross_overlay": 0.0
+    },
+    {
+      "date": "2025-12-31",
+      "baseline_net_return": 0.0057397827,
+      "overlay_net_return": 0.0057397827,
+      "incremental_return": 0.0,
+      "baseline_cost": 4.712e-06,
+      "overlay_cost": 4.712e-06,
+      "baseline_turnover": 0.004711992,
+      "overlay_turnover": 0.004711992,
+      "active_overlay_applied": false,
+      "source_decision_date": null,
+      "gross_overlay": 0.0
+    },
+    {
+      "date": "2026-01-31",
+      "baseline_net_return": 0.0374995381,
+      "overlay_net_return": 0.0374995381,
+      "incremental_return": 0.0,
+      "baseline_cost": 5.8317e-06,
+      "overlay_cost": 5.8317e-06,
+      "baseline_turnover": 0.0058316736,
+      "overlay_turnover": 0.0058316736,
+      "active_overlay_applied": false,
+      "source_decision_date": null,
+      "gross_overlay": 0.0
+    },
+    {
+      "date": "2026-02-28",
+      "baseline_net_return": 0.0299465186,
+      "overlay_net_return": 0.029964578,
+      "incremental_return": 1.80593e-05,
+      "baseline_cost": 1.83012e-05,
+      "overlay_cost": 3.27194e-05,
+      "baseline_turnover": 0.018301224,
+      "overlay_turnover": 0.0327193812,
+      "active_overlay_applied": true,
+      "source_decision_date": "2026-01-31",
+      "gross_overlay": 0.04
+    },
+    {
+      "date": "2026-03-31",
+      "baseline_net_return": -0.0370722017,
+      "overlay_net_return": -0.0370885198,
+      "incremental_return": -1.63181e-05,
+      "baseline_cost": 1.20888e-05,
+      "overlay_cost": 2.84069e-05,
+      "baseline_turnover": 0.0120887557,
+      "overlay_turnover": 0.0284068804,
+      "active_overlay_applied": false,
+      "source_decision_date": null,
+      "gross_overlay": 0.0
+    },
+    {
+      "date": "2026-04-30",
+      "baseline_net_return": 0.0437778224,
+      "overlay_net_return": 0.0437778224,
+      "incremental_return": 0.0,
+      "baseline_cost": 2.02834e-05,
+      "overlay_cost": 2.02834e-05,
+      "baseline_turnover": 0.0202833512,
+      "overlay_turnover": 0.0202833512,
+      "active_overlay_applied": false,
+      "source_decision_date": null,
+      "gross_overlay": 0.0
+    },
+    {
+      "date": "2026-05-31",
+      "baseline_net_return": 0.0189785444,
+      "overlay_net_return": 0.0184089366,
+      "incremental_return": -0.0005696078,
+      "baseline_cost": 2.40799e-05,
+      "overlay_cost": 2.42457e-05,
+      "baseline_turnover": 0.0240799197,
+      "overlay_turnover": 0.0242457063,
+      "active_overlay_applied": true,
+      "source_decision_date": "2026-04-30",
+      "gross_overlay": 0.03
+    },
+    {
+      "date": "2026-06-30",
+      "baseline_net_return": -0.0166787038,
+      "overlay_net_return": -0.0183014945,
+      "incremental_return": -0.0016227907,
+      "baseline_cost": 1.39856e-05,
+      "overlay_cost": 1.4217e-05,
+      "baseline_turnover": 0.0139855501,
+      "overlay_turnover": 0.0142170241,
+      "active_overlay_applied": true,
+      "source_decision_date": "2026-05-31",
+      "gross_overlay": 0.03
+    },
+    {
+      "date": "2026-07-31",
+      "baseline_net_return": -0.0065414989,
+      "overlay_net_return": -0.0050516519,
+      "incremental_return": 0.001489847,
+      "baseline_cost": 1.40835e-05,
+      "overlay_cost": 2.01907e-05,
+      "baseline_turnover": 0.0140834502,
+      "overlay_turnover": 0.0201906784,
+      "active_overlay_applied": true,
+      "source_decision_date": "2026-06-30",
+      "gross_overlay": 0.04
+    },
+    {
+      "date": "2026-08-31",
+      "baseline_net_return": 0.0269490087,
+      "overlay_net_return": 0.0285174813,
+      "incremental_return": 0.0015684726,
+      "baseline_cost": 9.6429e-06,
+      "overlay_cost": 1.01978e-05,
+      "baseline_turnover": 0.0096429453,
+      "overlay_turnover": 0.010197793,
+      "active_overlay_applied": true,
+      "source_decision_date": "2026-07-31",
+      "gross_overlay": 0.04
+    },
+    {
+      "date": "2026-09-30",
+      "baseline_net_return": -0.0197776619,
+      "overlay_net_return": -0.0194529651,
+      "incremental_return": 0.0003246967,
+      "baseline_cost": 1.10189e-05,
+      "overlay_cost": 1.14811e-05,
+      "baseline_turnover": 0.011018887,
+      "overlay_turnover": 0.0114810982,
+      "active_overlay_applied": true,
+      "source_decision_date": "2026-08-31",
+      "gross_overlay": 0.04
+    },
+    {
+      "date": "2026-10-31",
+      "baseline_net_return": 0.0033329552,
+      "overlay_net_return": 0.0029474711,
+      "incremental_return": -0.0003854841,
+      "baseline_cost": 1.03774e-05,
+      "overlay_cost": 1.07639e-05,
+      "baseline_turnover": 0.0103773993,
+      "overlay_turnover": 0.0107638745,
+      "active_overlay_applied": true,
+      "source_decision_date": "2026-09-30",
+      "gross_overlay": 0.04
+    }
+  ],
+  "limitations": [
+    "Short 13-month window with only seven active overlay applications.",
+    "No statistical significance or live-capital claim.",
+    "No market impact, taxes, financing, security lending or intraday execution.",
+    "Reference labels are provisional and non-independent."
+  ],
+  "provenance": {
+    "integration_config_sha256": "1e9bda527c5f37f009dc935c362957590dde1145242cd3ee42bba64961ce1610",
+    "overlay_requests_sha256": "208e99737b9336458d02fbf1a5ae2c18e3a9e750d03b5174f378dc85fda52b53",
+    "mapping_sha256": "a12c37384d3d0404837d6aa85206367e82315d74e5b80b14c829f79f9a6712bb",
+    "l1_public_prices_sha256": "babf5a0cd50c22e53af46dd8038c1b6ab53d5092d63fd6c7fd8ded7b582eb15c",
+    "generated_at_utc": "2026-12-15T01:56:33.013217Z"
+  }
+}

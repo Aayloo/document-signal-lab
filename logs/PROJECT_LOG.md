@@ -565,3 +565,52 @@ On **2026-12-15**, integrate the frozen requests with the L1 SAA simulation usin
 matching dates, next-period execution timing and the existing transaction-cost
 model. Do not call a real model and do not change the mapping.
 
+## Day 13 — 2026-12-15
+
+**Status:** accepted after L1-reproduction, timing, cost and attribution tests.
+
+### 已完成
+
+- Reused the current L1 data, simulation, cost, performance and attribution
+  functions through an adapter.
+- Updated the integration contract to the current `cairn-results-v4` and
+  reproduced full-sample L1 SAA metrics with zero differences.
+- Applied seven active overlay requests to the following monthly returns.
+- Ran baseline and overlay over the same 13 monthly returns in HKD.
+- Charged both strategies 10 bps per unit of one-way turnover.
+- Reconciled both strategies to compounded return attribution.
+- Did not call a real model or change the frozen mapping.
+
+### 验证结果
+
+- Evaluation: **2025-10-31 to 2026-10-31**, 13 months.
+- Active requests applied: **7**; no-change eligible months: **4**.
+- Two later active requests were outside available market data.
+- CAGR: **10.40% SAA vs 10.48% overlay (+0.08 pp)**.
+- Volatility: **7.93% vs 7.97% (+0.04 pp)**.
+- Sharpe: **1.2928 vs 1.2947 (+0.0019)**.
+- Maximum drawdown: identical at **−3.71%**.
+- Average turnover: **1.15% vs 1.45%**.
+- Both attribution identities reconcile exactly.
+- `python -m pytest -q`: **87 tests passed**.
+- Tests verified L1 engine reproduction, exact date alignment, next-month
+  execution, monthly return/cost reconciliation, attribution identities,
+  provenance hashes and the paper-only boundary.
+
+### 未完成风险
+
+- The result covers only 13 months and seven active overlay decisions.
+- The incremental return is economically negligible and not statistically
+  tested.
+- Overlay volatility, turnover and cost are higher.
+- The document reference is provisional and non-human.
+- The mapping is judgment-based and not learned.
+- No visual presentation, final narrative or training-platform entry exists.
+
+### Day 14 唯一动作
+
+On **2026-12-16**, build one responsive, presentation-ready static research page
+showing the evidence chain, weak baseline agreement, overlay constraints,
+13-month costed result, attribution and limitations. Verify desktop and mobile
+layouts. Do not change the frozen results or call a real model.
+

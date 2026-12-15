@@ -1,6 +1,6 @@
 {
   "l1_project_root": "C:/Users/Xie Yulong/Documents/ChatGPT/面试/l1-multi-asset-shadow",
-  "l1_result_contract": "cairn-results-v3",
+  "l1_result_contract": "cairn-results-v4",
   "l1_policy_file": "configs/policy_v1.json",
   "l1_results_file": "assets/data/results.json",
   "l1_performance_file": "assets/data/performance_history.csv",

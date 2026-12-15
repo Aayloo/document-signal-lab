@@ -161,7 +161,7 @@ def validate_integration_config(config: dict[str, Any]) -> None:
     _require((root / config.get("l1_policy_file", "")).is_file(), "L1 policy file is missing.")
     _require((root / config.get("l1_results_file", "")).is_file(), "L1 results file is missing.")
     _require((root / config.get("l1_performance_file", "")).is_file(), "L1 performance history is missing.")
-    _require(config.get("l1_result_contract") == "cairn-results-v3", "Unexpected L1 result contract.")
+    _require(config.get("l1_result_contract") == "cairn-results-v4", "Unexpected L1 result contract.")
     _require(config.get("baseline_strategy") == "L1 SAA", "The primary comparator must be L1 SAA.")
     _require(config.get("decision_cutoff_hkt") == "17:00", "The point-in-time cutoff must stay explicit.")
     _require(config.get("signal_available_by_utc") is True, "Signals must use UTC availability.")
