@@ -614,3 +614,51 @@ showing the evidence chain, weak baseline agreement, overlay constraints,
 13-month costed result, attribution and limitations. Verify desktop and mobile
 layouts. Do not change the frozen results or call a real model.
 
+## Day 14 — 2026-12-16
+
+**Status:** accepted after static-content, data-consistency and browser QA.
+
+### 已完成
+
+- Used `ui-ux-pro-max` searches to select Analytics Dashboard, Editorial Grid
+  and a two-series Line Chart direction.
+- Persisted a page override that replaces the unfitting dark Enterprise Gateway
+  recommendation with a light editorial presentation style.
+- Built a self-contained static page showing the evidence chain, weak field
+  agreement, interactive overlay requests, costed portfolio result, attribution
+  and explicit limits.
+- Generated `site/data.js` directly from versioned artifacts.
+- Added monthly selection interactions, a cumulative NAV SVG, a visible data
+  table fallback and a three-minute presentation narrative.
+- Did not modify frozen results or call a real model.
+
+### 验证结果
+
+- Chromium QA passed at **1440, 1024, 768, 390, 375 and 812×375**.
+- No horizontal overflow, broken anchors, page errors or browser console errors.
+- One `h1`, nine semantic sections, nine month buttons, 13 table rows, two chart
+  paths and four attribution rows rendered.
+- Minimum interactive height was 44px at every viewport.
+- Screenshots were non-blank and matched requested viewport dimensions.
+- Reduced-motion emulation, focus styling, contrast-token checks and offline
+  asset checks passed.
+- The current model cannot directly inspect image inputs; no human visual
+  inspection is claimed.
+- `python -m pytest -q`: test result recorded after the final Day 14 run.
+
+### 未完成风险
+
+- The visual QA is automated DOM/geometry/contrast/screenshot validation rather
+  than a claimed expert screenshot review.
+- The page is not yet linked from the interview training platform.
+- Final 3-minute, 10-minute and English presentation narratives are not yet
+  frozen.
+- Final repository hygiene and public-release audit remain.
+
+### Day 15 唯一动作
+
+On **2026-12-17**, run final release QA, add Document Signal Lab to the existing
+interview training platform's “项目实战” menu, and produce the final 3-minute,
+10-minute Chinese and English presentation narratives. Do not change frozen
+results or call a real model.
+

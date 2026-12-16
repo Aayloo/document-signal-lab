@@ -1,0 +1,107 @@
+{
+  "status": "pass",
+  "reports": [
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "monthButtons": 9,
+      "monthlyRows": 13,
+      "chartPaths": 2,
+      "attributionRows": 4,
+      "minTouchHeight": 44,
+      "screenshot": [
+        1440,
+        1000
+      ],
+      "nonBlank": true
+    },
+    {
+      "viewport": "laptop",
+      "width": 1024,
+      "height": 900,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "monthButtons": 9,
+      "monthlyRows": 13,
+      "chartPaths": 2,
+      "attributionRows": 4,
+      "minTouchHeight": 44,
+      "screenshot": [
+        1024,
+        900
+      ],
+      "nonBlank": true
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "height": 900,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "monthButtons": 9,
+      "monthlyRows": 13,
+      "chartPaths": 2,
+      "attributionRows": 4,
+      "minTouchHeight": 44,
+      "screenshot": [
+        768,
+        900
+      ],
+      "nonBlank": true
+    },
+    {
+      "viewport": "mobile-large",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "monthButtons": 9,
+      "monthlyRows": 13,
+      "chartPaths": 2,
+      "attributionRows": 4,
+      "minTouchHeight": 44,
+      "screenshot": [
+        390,
+        844
+      ],
+      "nonBlank": true
+    },
+    {
+      "viewport": "mobile-small",
+      "width": 375,
+      "height": 812,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "monthButtons": 9,
+      "monthlyRows": 13,
+      "chartPaths": 2,
+      "attributionRows": 4,
+      "minTouchHeight": 44,
+      "screenshot": [
+        375,
+        812
+      ],
+      "nonBlank": true
+    },
+    {
+      "viewport": "mobile-landscape",
+      "width": 812,
+      "height": 375,
+      "scrollWidth": 812,
+      "clientWidth": 812,
+      "monthButtons": 9,
+      "monthlyRows": 13,
+      "chartPaths": 2,
+      "attributionRows": 4,
+      "minTouchHeight": 44,
+      "screenshot": [
+        812,
+        375
+      ],
+      "nonBlank": true
+    }
+  ]
+}

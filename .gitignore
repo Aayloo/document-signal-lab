@@ -9,4 +9,5 @@ data/raw/
 data/processed/
 data/market/
 outputs/
+tmp/
 

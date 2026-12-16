@@ -12,7 +12,7 @@ models can produce trading calls. A document can only produce a categorical
 view with a source locator, an availability timestamp, and a human review state.
 Portfolio weights are computed later by deterministic code.
 
-## Current status: Day 13 accepted
+## Current status: Day 14 accepted
 
 The project has completed its contracts, source-freeze and text-structure
 stages, its unlabelled evidence shortlist, and a deterministic baseline:
@@ -36,6 +36,8 @@ stages, its unlabelled evidence shortlist, and a deterministic baseline:
 - a 23-row availability-aware monthly signal table;
 - a frozen signal-to-asset map and 13 eligible-month overlay requests;
 - an L1-integrated 13-month, costed paper comparison;
+- a presentation-ready, responsive static research page with automated browser
+  QA;
 - a disabled-by-default, schema-constrained LLM extractor contract with cache;
 - contract tests and a project log.
 
@@ -45,8 +47,9 @@ baseline and a provisional agent-assisted review, not independent human ground
 truth. The full baseline/reference agreement is 24/80 and must not be called
 accuracy. The overlay produced a negligible 0.08 percentage-point CAGR
 difference over 13 months and seven active decisions while increasing volatility
-and turnover. No external model has been called. The comparison is simulated
-paper research, not extraction-accuracy, live PnL or real-money evidence.
+and turnover. The public page makes those failures and limits visible. No
+external model has been called. The comparison is simulated paper research, not
+extraction-accuracy, live PnL or real-money evidence.
 
 ## Decision question
 
@@ -122,6 +125,8 @@ python scripts/evaluate_baseline.py
 python scripts/build_monthly_signals.py
 python scripts/build_overlay_requests.py
 python scripts/run_l1_overlay_backtest.py
+python scripts/build_research_page_data.py
+python scripts/qa_research_page.py
 python -m pytest -q
 ```
 
@@ -132,8 +137,8 @@ ledger, subject to each publisher's terms.
 
 ## Next workday
 
-Build one static, presentation-ready research page that visualizes the evidence
-chain, negative baseline result, overlay constraints, 13-month portfolio result,
-cost/turnover, attribution and limitations. Verify desktop and mobile layouts.
-Do not change the frozen results or call a real model.
+Run final release QA, add Document Signal Lab to the existing interview
+training platform's “项目实战” menu, and produce the final 3-minute, 10-minute
+Chinese and English presentation narratives. Do not change frozen results or
+call a real model.
 
