@@ -662,3 +662,50 @@ interview training platform's “项目实战” menu, and produce the final 3-m
 10-minute Chinese and English presentation narratives. Do not change frozen
 results or call a real model.
 
+## Day 15 — 2026-12-17
+
+**Status:** released as a **15 / 15 accepted milestones** public-data
+paper-research prototype.
+
+### 已完成
+
+- Added Document Signal Lab to the existing interview training platform's
+  “项目实战” menu as item 03.
+- Added 3-minute Chinese, 10-minute Chinese and five-minute English presentation
+  narratives plus interview Q&A.
+- Added MIT LICENSE and final release audit documentation.
+- Ran final public-release test, browser, secret-scan, private-identifier,
+  artifact and training-link checks.
+- Did not change frozen research results, call a real model or claim live PnL.
+
+### 验证结果
+
+- Automated tests: **100 passed** after final release tests were added.
+- Browser QA: **six viewports passed**.
+- Output/console errors: **0**; horizontal overflow: **0**.
+- Secret scan: **0 hits**.
+- Private employer identifiers outside intentional test denylist: **0 hits**.
+- Missing required artifacts: **0**.
+- Training-platform link resolved to the presentation page.
+- Training-platform “项目实战” menu opened and the new item was visible in
+  desktop and mobile browser checks.
+- Presentation lengths: 1,082 Chinese characters, 3,012 Chinese characters and
+  819 English words.
+- Final machine-readable QA: `reports/day15_release_qa.json`.
+
+### 未完成风险
+
+- The reference is still provisional and not independent human gold.
+- Real-model extraction quality is untested; real model calls remain **0**.
+- Portfolio evidence remains 13 months and seven active overlay decisions.
+- The project does not establish Alpha, statistical significance, live PnL or
+  employer investment experience.
+- GitHub Pages was not enabled; the training-platform entry uses the local
+  presentation page.
+
+### 下一工作日唯一动作
+
+No v1.0 build step remains scheduled. Any v1.1 needs a new scope, beginning with
+independent human annotation and a longer rolling sample; do not add LLM or UI
+scope before that evidence exists.
+

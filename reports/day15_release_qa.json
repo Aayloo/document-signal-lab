@@ -1,0 +1,37 @@
+{
+  "schema_version": "final-release-qa-v1",
+  "generated_at_utc": "2026-12-17T02:11:51.017165Z",
+  "status": "pass",
+  "errors": [],
+  "details": {
+    "tests": {
+      "returncode": 0,
+      "passed": 100,
+      "output": "........................................................................ [ 72%]\n............................                                             [100%]\n100 passed in 0.86s"
+    },
+    "browser_qa": {
+      "returncode": 0,
+      "status": "pass",
+      "viewports": 6
+    },
+    "tracked_files": 95,
+    "forbidden_paths": [],
+    "secret_hits": [],
+    "private_term_hits": [],
+    "missing_required_artifacts": [],
+    "training_entry": {
+      "linked": true,
+      "target_exists": true,
+      "target": "C:\\Users\\Xie Yulong\\Documents\\ChatGPT\\面试\\document-signal-lab\\site\\index.html",
+      "browser_status": "pass",
+      "browser_viewports": 2
+    },
+    "narratives": {
+      "english_words": 819,
+      "zh_3_min_chars": 1082,
+      "zh_10_min_chars": 3012
+    }
+  },
+  "completion": "15/15 accepted milestones",
+  "classification": "public_data_paper_research_not_live_pnl"
+}

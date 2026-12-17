@@ -1,13 +1,13 @@
 {
   "project": "Document Signal Lab",
   "version": "0.1.0",
-  "status": "day_1_contracts",
+  "status": "complete_15_of_15",
   "research_classification": "paper_research_public_data_only",
   "base_currency": "HKD",
   "decision_frequency": "monthly",
   "decision_question": "Does a document-derived signal make one allocation decision earlier or more consistent with evidence after source latency, errors, costs and implementation limits are counted?",
   "candidate_document_count": 16,
-  "frozen_document_count": 0,
+  "frozen_document_count": 16,
   "fields": [
     "market_stance",
     "inflation_focus",

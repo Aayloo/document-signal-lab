@@ -12,10 +12,10 @@ models can produce trading calls. A document can only produce a categorical
 view with a source locator, an availability timestamp, and a human review state.
 Portfolio weights are computed later by deterministic code.
 
-## Current status: Day 14 accepted
+## Project status: complete — 15 / 15 accepted milestones
 
-The project has completed its contracts, source-freeze and text-structure
-stages, its unlabelled evidence shortlist, and a deterministic baseline:
+Document Signal Lab is complete as a public-data paper-research prototype and
+interview presentation. It is not a production trading system:
 
 - a frozen set of 16 public documents from four official publishers;
 - URLs, byte counts, SHA-256 values and local-only retention rules;
@@ -39,7 +39,7 @@ stages, its unlabelled evidence shortlist, and a deterministic baseline:
 - a presentation-ready, responsive static research page with automated browser
   QA;
 - a disabled-by-default, schema-constrained LLM extractor contract with cache;
-- contract tests and a project log.
+- contract tests, a project log and final release QA.
 
 The two PDFs expose a text layer in the Day 2 probe, so they will use a PDF
 parser rather than OCR. The five-field records include a deterministic machine
@@ -50,6 +50,15 @@ difference over 13 months and seven active decisions while increasing volatility
 and turnover. The public page makes those failures and limits visible. No
 external model has been called. The comparison is simulated paper research, not
 extraction-accuracy, live PnL or real-money evidence.
+
+## Presentation assets
+
+- [Research page](site/index.html)
+- [3-minute Chinese narrative](docs/PRESENTATION_3_MIN_ZH.md)
+- [10-minute Chinese narrative](docs/PRESENTATION_10_MIN_ZH.md)
+- [5-minute English narrative](docs/PRESENTATION_5_MIN_EN.md)
+- [Presentation Q&A](docs/PRESENTATION_QA.md)
+- [Final release audit](reports/day15_final_release_audit.md)
 
 ## Decision question
 
@@ -101,15 +110,15 @@ See [PROJECT_PLAN.md](docs/PROJECT_PLAN.md) and
 ## Repository map
 
 ```text
-annotations/                 Human-label template; no completed labels yet
+annotations/                 Provisional review batches and combined reference
 configs/                     Project and L1 integration contracts
 data_sources/                Frozen-source, extraction and evidence contracts
 docs/                        Plan, integration design and source policy
 logs/                        One accepted workday per log entry
 schemas/                     Annotation and monthly-signal JSON Schemas
-src/document_signal_lab/     Contracts, text extraction and evidence selection
-site/                        Future static research page
-tests/                       Contract, extraction and evidence-catalog tests
+src/document_signal_lab/     Contracts, extraction, signals, overlay and L1 adapter
+site/                        Responsive presentation-ready research page
+tests/                       Contracts, evidence, backtest, UI and release tests
 ```
 
 ## Reproduce the source freeze
@@ -127,6 +136,7 @@ python scripts/build_overlay_requests.py
 python scripts/run_l1_overlay_backtest.py
 python scripts/build_research_page_data.py
 python scripts/qa_research_page.py
+python scripts/final_release_qa.py
 python -m pytest -q
 ```
 
@@ -135,10 +145,15 @@ Extracted text and block-level locators stay under gitignored `data/processed/`.
 The committed manifest contains metadata, hashes and a conservative availability
 ledger, subject to each publisher's terms.
 
-## Next workday
+## Entry point
 
-Run final release QA, add Document Signal Lab to the existing interview
-training platform's “项目实战” menu, and produce the final 3-minute, 10-minute
-Chinese and English presentation narratives. Do not change frozen results or
-call a real model.
+The existing interview training platform now includes:
+
+```text
+项目实战 → 03 · Document Signal Lab
+```
+
+The menu opens this project's local presentation page. No further workday build
+is scheduled for v1.0; future work requires a new research scope, ideally
+starting with independent human annotation and a longer rolling sample.
 

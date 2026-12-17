@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "entry": "项目实战 → 03 · Document Signal Lab",
+  "reports": [
+    {
+      "viewport": "desktop",
+      "menu_open": true,
+      "item_visible": true,
+      "href": "../../../../Documents/ChatGPT/面试/document-signal-lab/site/index.html",
+      "target_exists": true
+    },
+    {
+      "viewport": "mobile",
+      "menu_open": true,
+      "item_visible": true,
+      "href": "../../../../Documents/ChatGPT/面试/document-signal-lab/site/index.html",
+      "target_exists": true
+    }
+  ]
+}
