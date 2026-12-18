@@ -709,3 +709,35 @@ No v1.0 build step remains scheduled. Any v1.1 needs a new scope, beginning with
 independent human annotation and a longer rolling sample; do not add LLM or UI
 scope before that evidence exists.
 
+## v1.1 post-release product review — 2026-12-18
+
+**Status:** pre-implementation review complete; no product UI change started.
+
+### 已完成
+
+- Searched GitHub public repositories across four product-intelligence queries.
+- Inspected README structure, screenshots/demo links, metadata, licenses and
+  linked live sites for the shortlist.
+- Audited the current Document Signal Lab page as a report rather than a
+  product workspace.
+- Proposed an original product information architecture and a 15-working-day
+  redesign plan.
+
+### 审查结论
+
+- Current page is a readable research narrative, but not usable as a daily
+  research product.
+- Main gaps: no persistent workspace routes, no inspectable document/evidence
+  tables, minimal interaction, no review workflow, no saved state or command
+  search, and campaign-style visual density.
+- Product direction should adopt observed workspace/governance, audit,
+  analytics-module and freshness patterns without copying code or branding.
+- No paid service is needed for the proposed v1.1.
+
+### 当前边界
+
+- No UI file was changed.
+- No daily automation was re-created.
+- The approved v1.0 results remain frozen.
+- Implementation requires approval of `docs/PRODUCT_V2_15D_PLAN.md`.
+

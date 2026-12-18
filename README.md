@@ -157,3 +157,15 @@ The menu opens this project's local presentation page. No further workday build
 is scheduled for v1.0; future work requires a new research scope, ideally
 starting with independent human annotation and a longer rolling sample.
 
+## Proposed v1.1: productization review
+
+The v1.0 page is a presentation artifact, not yet a product workspace. A
+pre-implementation review and proposed 15-working-day redesign plan are
+available here:
+
+- [GitHub product benchmark and current-UI audit](reports/github_product_benchmark_20261218.md)
+- [v1.1 15-working-day productization plan](docs/PRODUCT_V2_15D_PLAN.md)
+
+The v1.1 plan is not approved or scheduled; no presentation UI was changed in
+the review.
+
