@@ -1,6 +1,7 @@
 # Document Signal Lab v1.1 productization plan
 
-**Status:** proposed; not approved for execution  
+**Status:** approved 2026-12-21; Day 1 complete
+**Progress:** 1 / 15
 **Starting point:** completed v1.0 research prototype  
 **Constraint:** every implementation day begins with a GitHub reference review
 before touching product UI code.
@@ -20,11 +21,12 @@ SaaS, live trading product or financial advice.
 ## Day-zero gate
 
 The 2026-12-18 audit found that v1.0 is a presentation page rather than an
-operational product. No redesign work should start until:
+operational product. The plan was approved on 2026-12-21. Before work, it had
+required:
 
 1. this plan is approved;
 2. the product shell below is accepted;
-3. the prior daily automation is re-created only for the approved 15-day scope.
+3. daily work continues only inside the approved 15-day scope.
 
 ## Mandatory GitHub check at the start of every workday
 

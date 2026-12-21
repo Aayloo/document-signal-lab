@@ -21,7 +21,7 @@ def _page_data() -> dict:
 
 
 def test_page_structure_semantics_and_offline_assets():
-    html = (PROJECT_ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    html = (PROJECT_ROOT / "site" / "legacy-v1.html").read_text(encoding="utf-8")
     soup = BeautifulSoup(html, "html.parser")
     assert soup.html.get("lang") == "zh-Hans"
     assert soup.select_one('meta[name="viewport"]')
@@ -35,7 +35,7 @@ def test_page_structure_semantics_and_offline_assets():
 
 
 def test_page_states_scope_negative_result_and_nonclaims():
-    html = (PROJECT_ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    html = (PROJECT_ROOT / "site" / "legacy-v1.html").read_text(encoding="utf-8")
     for phrase in (
         "24 / 80",
         "30.0%",
@@ -53,7 +53,7 @@ def test_page_states_scope_negative_result_and_nonclaims():
 
 
 def test_page_has_no_emoji_icons_and_accessibility_hooks():
-    html = (PROJECT_ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    html = (PROJECT_ROOT / "site" / "legacy-v1.html").read_text(encoding="utf-8")
     assert not re.search(r"[\U0001F300-\U0001FAFF]", html)
     assert "prefers-reduced-motion" in html
     assert ":focus-visible" in html

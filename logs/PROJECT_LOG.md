@@ -741,3 +741,49 @@ scope before that evidence exists.
 - The approved v1.0 results remain frozen.
 - Implementation requires approval of `docs/PRODUCT_V2_15D_PLAN.md`.
 
+## v1.1 Day 1 — 2026-12-21
+
+**Status:** accepted. v1.1 progress: **1 / 15**.
+
+### GitHub-first review
+
+- Searched GitHub for finance app navigation and workspace patterns.
+- Inspected Actual Budget (MIT/active), Ghostfolio (AGPL/active), Maybe
+  (AGPL/unmaintained) and OpenBB (license unclear in API).
+- Adopted product-shell, workspace navigation, persistent context and
+  guardrail patterns only.
+- No third-party code or assets were copied; paid APIs used: **0**.
+
+### 已完成
+
+- Replaced the default presentation page with a seven-workspace product shell.
+- Added Overview, Documents, Evidence & Review, Signals, Overlay,
+  Backtest & Attribution and Audit / Research Log routes.
+- Added active route state, direct hash deep links, mobile off-canvas navigation
+  with Escape/route close, status guardrails and a contextual inspector.
+- Preserved the v1.0 report at `site/legacy-v1.html`.
+- Kept unfinished workspaces explicitly labeled as future build days.
+
+### 验证结果
+
+- Desktop/laptop/tablet/mobile-large/mobile-small/mobile-landscape browser QA
+  passed.
+- All seven routes and direct `#/documents` deep link passed.
+- Mobile menu open/navigate/close passed.
+- No overflow, browser errors or blank screenshots.
+- Minimum touch height: **44px**.
+- `python -m pytest -q`: **106 tests passed**.
+
+### 风险与边界
+
+- Only the shell and Overview/read-only previews are complete.
+- Documents/Evidence/Signals/Overlay/Backtest/Audit full tables remain Days
+  2–11 work.
+- Existing v1.0 research results were not changed.
+
+### 下一工作日唯一动作
+
+On the next approved working day, execute v1.1 Day 2: build the searchable,
+sortable and filterable 16-document library with a source inspector, after
+recording the required GitHub reference review.
+

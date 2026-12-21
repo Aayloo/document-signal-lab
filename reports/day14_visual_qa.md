@@ -1,7 +1,7 @@
 # Day 14 static research page and visual QA
 
 **Date:** 2026-12-16  
-**Page:** `site/index.html`  
+**Page:** `site/legacy-v1.html` (the original `site/index.html` at Day 14)
 **Data bundle:** `site/data.js`
 
 ## Design direction

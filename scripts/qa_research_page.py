@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "tmp" / "qa"
 OUTPUT.mkdir(parents=True, exist_ok=True)
 PORT = 8768
-URL = f"http://127.0.0.1:{PORT}/site/"
+URL = f"http://127.0.0.1:{PORT}/site/legacy-v1.html"
 
 
 def wait_for(url: str, timeout: float = 10.0) -> None:

@@ -3,580 +3,464 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Document Signal Lab：公开文档证据到 3%–5% 多资产 TAA overlay 的可审计研究演示。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2317251f'/%3E%3Cpath d='M14 18h15c13 0 21 5 21 14s-8 14-21 14H14zm9 8v12h6c7 0 12-2 12-6s-5-6-12-6z' fill='%23fffcf5'/%3E%3C/svg%3E">
-  <title>Document Signal Lab · 公开文档与多资产 TAA 增量测试</title>
+  <meta name="description" content="Document Signal Lab 投资研究工作台：公开证据、信号复核、TAA overlay 与回测审计。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23142b30'/%3E%3Cpath d='M14 18h15c13 0 21 5 21 14s-8 14-21 14H14zm9 8v12h6c7 0 12-2 12-6s-5-6-12-6z' fill='%23f8faf7'/%3E%3C/svg%3E">
+  <title>Document Signal Lab · 研究工作台</title>
   <style>
     :root{
-      --paper:#f5f1e8;--surface:#fffcf5;--surface-2:#eee8dc;--ink:#17251f;
-      --copy:#40534b;--muted:#64736d;--line:#cbd6cf;--line-strong:#9fafaa;
-      --blue:#245d78;--blue-soft:#dfeaf0;--green:#1f735c;--green-soft:#dfede6;
-      --amber:#925313;--amber-soft:#f4e5d2;--red:#9f3d38;--red-soft:#f2dfdc;
-      --navy:#18394b;--shadow:0 18px 55px rgba(31,52,44,.10);
-      --serif:Georgia,"Times New Roman","Noto Serif SC",serif;
+      --canvas:#edf1ef;--surface:#fff;--surface-2:#f6f8f6;--surface-3:#e8eeeb;
+      --ink:#13251f;--copy:#3f514a;--muted:#65766f;--line:#d4ddd8;--line-strong:#b4c2bc;
+      --nav:#142b30;--nav-2:#1d3b41;--brand:#1e7461;--brand-soft:#dcece5;
+      --blue:#276784;--blue-soft:#e0ecf2;--amber:#9a5a17;--amber-soft:#f5e6d2;
+      --red:#a03f39;--red-soft:#f3e0dd;--white:#fff;
       --sans:Aptos,"Segoe UI Variable Text","Segoe UI","Noto Sans SC",sans-serif;
       --mono:"Cascadia Mono",Consolas,"SFMono-Regular",monospace;
+      --serif:Georgia,"Times New Roman",serif;
+      --header:56px;--rail:232px;--inspector:286px;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{
-      margin:0;background:
-        linear-gradient(rgba(36,93,120,.045) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(36,93,120,.045) 1px,transparent 1px),
-        var(--paper);
-      background-size:42px 42px;color:var(--ink);font:16px/1.65 var(--sans);
-    }
-    button,a{font:inherit}
+    body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.5 var(--sans)}
+    button,input,a{font:inherit}
+    button,a{cursor:pointer}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(39,103,132,.34);outline-offset:2px}
     a{color:var(--blue)}
-    button{cursor:pointer}
-    button,a,summary{outline-offset:3px}
-    button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgba(36,93,120,.36)}
-    .skip{position:fixed;left:12px;top:-80px;z-index:50;padding:10px 14px;background:var(--ink);color:#fff}
-    .skip:focus{top:12px}
+    .skip{position:fixed;left:10px;top:-70px;z-index:80;padding:9px 12px;background:var(--ink);color:#fff}
+    .skip:focus{top:10px}
+    .app{min-height:100vh}
     .topbar{
-      position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-      gap:20px;min-height:68px;padding:10px max(20px,calc((100vw - 1260px)/2));
-      border-bottom:1px solid rgba(159,175,170,.65);background:rgba(255,252,245,.92);
-      backdrop-filter:blur(16px)
+      position:sticky;top:0;z-index:50;height:var(--header);display:flex;align-items:center;gap:18px;
+      padding:0 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);
+      backdrop-filter:blur(14px)
     }
-    .brand{display:flex;align-items:center;gap:12px;min-width:0}
-    .brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:4px;
-      background:var(--ink);color:#fff;font:700 12px var(--mono);letter-spacing:.08em}
-    .brand strong{display:block;font:700 15px var(--serif)}
-    .brand span{display:block;color:var(--muted);font:600 10px var(--mono);letter-spacing:.09em;text-transform:uppercase}
-    .nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-    .nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;border-radius:5px;
-      color:var(--copy);font-size:12px;font-weight:700;text-decoration:none}
-    .nav a:hover{background:var(--surface-2);color:var(--ink)}
-    main{width:min(1260px,calc(100% - 40px));margin:auto}
-    section{padding:74px 0;scroll-margin-top:70px}
-    .hero{padding-top:54px}
-    .hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(310px,.65fr);gap:28px;align-items:stretch}
-    .hero-copy,.verdict{padding:clamp(25px,4vw,48px);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
-    .hero-copy{border-radius:4px 4px 4px 22px}
-    .verdict{border-radius:4px 22px 4px 4px;background:linear-gradient(145deg,var(--navy),#23586b);color:#f8fbf8;border-color:transparent}
-    .eyebrow{color:var(--blue);font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-    h1{max-width:900px;margin:14px 0 16px;font:700 clamp(2.4rem,5.7vw,5.4rem)/.98 var(--serif);letter-spacing:-.045em}
-    .lede{max-width:820px;margin:0;color:var(--copy);font-size:clamp(17px,2vw,21px)}
-    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-    .chip{display:inline-flex;align-items:center;min-height:30px;padding:5px 9px;border:1px solid var(--line);border-radius:999px;
-      background:#fff;color:var(--copy);font-size:11px;font-weight:700}
-    .chip.green{background:var(--green-soft);color:#145842;border-color:#b8d6c7}
-    .chip.blue{background:var(--blue-soft);color:#16495f;border-color:#b9d0dc}
-    .chip.amber{background:var(--amber-soft);color:#77410b;border-color:#dec5a3}
-    .verdict h2{margin:0 0 10px;font:700 24px/1.2 var(--serif)}
-    .verdict p{margin:0;color:#d8e7e5}
-    .verdict strong{display:block;margin:18px 0 4px;font:700 clamp(2.8rem,4vw,4.3rem)/1 var(--serif)}
-    .verdict small{display:block;color:#bcd4d1}
-    .verdict-rule{height:1px;margin:24px 0;background:rgba(255,255,255,.25)}
-    .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
-    .kpi{padding:19px;border:1px solid var(--line);background:rgba(255,252,245,.94)}
-    .kpi span{display:block;color:var(--muted);font:700 10px var(--mono);letter-spacing:.06em;text-transform:uppercase}
-    .kpi strong{display:block;margin:7px 0 2px;font:700 30px/1 var(--serif);letter-spacing:-.03em}
-    .kpi small{color:var(--muted);font-size:11px}
-    .section-head{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:start;margin-bottom:28px}
-    .section-no{color:var(--blue);font:700 12px var(--mono);letter-spacing:.11em}
-    .section-head h2{margin:0;font:700 clamp(2rem,3.7vw,3.65rem)/1.03 var(--serif);letter-spacing:-.035em}
-    .section-intro{max-width:760px;margin:12px 0 0;color:var(--copy);font-size:17px}
-    .panel{border:1px solid var(--line);background:var(--surface);padding:clamp(20px,3vw,32px);box-shadow:0 10px 34px rgba(31,52,44,.07)}
-    .chain{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-    .chain-step{position:relative;min-height:220px;padding:22px 18px 20px;background:var(--surface)}
-    .chain-step .num{display:block;color:var(--blue);font:700 11px var(--mono);letter-spacing:.1em}
-    .chain-step strong{display:block;margin-top:42px;font:700 19px/1.2 var(--serif)}
-    .chain-step b{display:block;margin-top:10px;font:700 25px/1 var(--mono);color:var(--green)}
-    .chain-step p{margin:10px 0 0;color:var(--muted);font-size:12px}
-    .chain-step:not(:last-child)::after{content:"";position:absolute;right:-7px;top:24px;width:13px;height:13px;border-top:1px solid var(--line-strong);border-right:1px solid var(--line-strong);background:var(--surface);transform:rotate(45deg);z-index:2}
-    .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(330px,.95fr);gap:18px;align-items:start}
-    .score-big{display:flex;align-items:flex-end;gap:14px;margin:6px 0 20px}
-    .score-big strong{font:700 clamp(4rem,9vw,7.5rem)/.8 var(--serif);letter-spacing:-.06em}
-    .score-big span{padding-bottom:8px;color:var(--copy)}
-    .bar-stack{display:grid;gap:15px}
-    .bar-row{display:grid;grid-template-columns:118px minmax(100px,1fr) 70px;gap:12px;align-items:center}
-    .bar-row label{font-size:12px;font-weight:700}
-    .bar-track{height:12px;background:var(--surface-2);border:1px solid #d6dcd6}
-    .bar-fill{height:100%;background:var(--green)}
-    .bar-row b{text-align:right;font:700 11px var(--mono);color:var(--copy)}
-    .metric-note{margin:18px 0 0;padding:13px 15px;border-left:3px solid var(--amber);background:var(--amber-soft);color:#623a10;font-size:12px}
-    table{width:100%;border-collapse:collapse;font-size:12px}
-    th,td{padding:10px 8px;border-bottom:1px solid #dde4df;text-align:right}
-    th:first-child,td:first-child{text-align:left}
-    th{color:var(--muted);font:700 10px var(--mono);letter-spacing:.05em;text-transform:uppercase}
-    .mono{font-family:var(--mono)}
-    .overlay-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px}
-    .month-list{display:grid;gap:7px;align-content:start}
-    .month-btn{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;min-height:48px;padding:9px 11px;
-      border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink);text-align:left;transition:background 180ms ease,border-color 180ms ease}
-    .month-btn:hover{background:var(--surface-2)}
-    .month-btn[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft);box-shadow:inset 4px 0 var(--blue)}
-    .month-btn b{font:700 11px var(--mono)}
-    .month-btn span{display:block;color:var(--muted);font-size:10px}
-    .overlay-detail{min-height:390px}
-    .detail-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:20px}
-    .detail-head h3{margin:0;font:700 30px/1.1 var(--serif)}
-    .detail-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
-    .gross-pill{display:inline-flex;align-items:center;min-height:42px;padding:8px 12px;border:1px solid #afcfc1;background:var(--green-soft);color:#145842;font:700 15px var(--mono)}
-    .contrib{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
-    .contrib span{padding:5px 8px;border:1px solid #b9d0dc;background:var(--blue-soft);color:#16495f;border-radius:999px;font-size:10px;font-weight:700}
-    .delta-list{display:grid;gap:10px}
-    .delta-row{display:grid;grid-template-columns:58px minmax(100px,1fr) 70px;gap:10px;align-items:center}
-    .delta-track{position:relative;height:12px;background:#ece9e0}
-    .delta-track::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--line-strong)}
-    .delta-fill{position:absolute;top:0;height:100%}
-    .delta-fill.pos{left:50%;background:var(--green)}
-    .delta-fill.neg{right:50%;background:var(--red)}
-    .delta-row b{text-align:right;font:700 11px var(--mono)}
-    .delta-row b.pos{color:#145842}.delta-row b.neg{color:#7c2925}
-    .nochange{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-    .nochange span{padding:5px 8px;border:1px dashed var(--line-strong);color:var(--muted);font:700 10px var(--mono)}
-    .result-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:18px;align-items:start}
-    .chart-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:14px}
-    .chart-head h3,.panel h3{margin:0;font:700 20px/1.2 var(--serif)}
-    .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px}
-    .legend span{display:inline-flex;align-items:center;gap:6px}
-    .line{display:inline-block;width:24px;height:0;border-top:2px solid var(--blue)}
-    .line.dash{border-top-style:dashed;border-color:var(--green)}
-    .chart{display:block;width:100%;height:auto;margin-top:10px}
-    details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
-    summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:12px;font-weight:700;color:var(--blue)}
-    .metric-pairs{display:grid;gap:8px}
-    .metric-pair{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #dde4df}
-    .metric-pair:last-child{border-bottom:0}
-    .metric-pair span{color:var(--copy);font-size:12px}
-    .metric-pair strong{font:700 15px var(--mono)}
-    .metric-pair small{display:block;color:var(--muted);font-size:10px;text-align:right}
-    .attribution-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-    .attrib-row{display:grid;grid-template-columns:150px minmax(120px,1fr) 88px;gap:12px;align-items:center;margin:14px 0}
-    .attrib-track{position:relative;height:20px;background:#e9e7df}
-    .attrib-track::after{content:"";position:absolute;left:45%;top:-2px;bottom:-2px;width:1px;background:var(--line-strong)}
-    .attrib-fill{position:absolute;top:3px;height:6px}
-    .attrib-fill.base{background:var(--blue);top:2px}
-    .attrib-fill.overlay{background:var(--green);top:10px;border-top:1px dashed rgba(255,255,255,.7)}
-    .attrib-row b{text-align:right;font:700 10px var(--mono);white-space:pre}
-    .attrib-legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-bottom:18px}
-    .attrib-legend span{display:inline-flex;align-items:center;gap:6px}
-    .swatch{width:13px;height:8px;display:inline-block;background:var(--blue)}
-    .swatch.overlay{background:var(--green);border-top:1px dashed rgba(255,255,255,.7)}
-    .limits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-    .limit{padding:22px;border:1px solid var(--line);background:var(--surface)}
-    .limit .tag{display:block;color:var(--red);font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
-    .limit h3{margin:8px 0;font:700 20px/1.2 var(--serif)}
-    .limit p{margin:0;color:var(--copy);font-size:13px}
-    .answer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-    .answer-item{padding:28px;background:var(--surface)}
-    .answer-item span{color:var(--blue);font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
-    .answer-item h3{margin:10px 0 7px;font:700 23px/1.2 var(--serif)}
-    .answer-item p{margin:0;color:var(--copy);font-size:13px}
-    .narrative{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-    .beat{padding:18px;border-top:3px solid var(--blue);background:var(--surface)}
-    .beat b{display:block;color:var(--blue);font:700 10px var(--mono)}
-    .beat strong{display:block;margin:7px 0 5px;font:700 17px var(--serif)}
-    .beat p{margin:0;color:var(--copy);font-size:12px}
-    footer{margin-top:20px;padding:36px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
-    footer strong{color:var(--ink)}
-    .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-    .sources{display:flex;gap:14px;flex-wrap:wrap}
-    .js-note{display:none;margin:12px 0;padding:10px;background:var(--red-soft);color:#702721}
-    .js-note.show{display:block}
-    @media(max-width:1050px){
-      .hero-grid,.split,.result-grid{grid-template-columns:1fr}
-      .chain{grid-template-columns:repeat(3,1fr)}
-      .kpis{grid-template-columns:repeat(3,1fr)}
-      .overlay-layout{grid-template-columns:250px minmax(0,1fr)}
-      .narrative{grid-template-columns:repeat(2,1fr)}
+    .brand{display:flex;align-items:center;gap:10px;width:calc(var(--rail) - 18px);min-width:180px;min-height:44px}
+    .brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;background:var(--nav);color:#fff;
+      font:700 10px var(--mono);letter-spacing:.07em}
+    .brand strong{display:block;font-size:14px;line-height:1.1}
+    .brand small{display:block;color:var(--muted);font:600 9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .mobile-menu{display:none}
+    .status-strip{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+    .status-pill{display:inline-flex;align-items:center;gap:6px;height:29px;padding:0 9px;border:1px solid var(--line);border-radius:999px;
+      background:var(--surface-2);color:var(--copy);font-size:11px;font-weight:700;white-space:nowrap}
+    .status-dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+    .status-pill.ok .status-dot{background:var(--brand)}
+    .top-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 11px;border:1px solid var(--line);
+      border-radius:6px;background:#fff;color:var(--ink);text-decoration:none;font-size:12px;font-weight:700;transition:background 160ms ease,border-color 160ms ease}
+    .btn:hover{background:var(--surface-2);border-color:var(--line-strong)}
+    .btn.dark{background:var(--nav);border-color:var(--nav);color:#fff}
+    .btn.dark:hover{background:var(--nav-2)}
+    .shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--inspector);min-height:calc(100vh - var(--header))}
+    .rail{position:sticky;top:var(--header);height:calc(100vh - var(--header));display:flex;flex-direction:column;padding:14px 10px;background:var(--nav);color:#e8f0ed}
+    .rail-label{padding:7px 10px 8px;color:#8ca7a6;font:700 9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+    .nav{display:grid;gap:3px}
+    .nav-link{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:9px;min-height:44px;padding:0 10px;
+      border-radius:6px;color:#c8d7d3;text-decoration:none;font-size:13px;font-weight:650;transition:background 160ms ease,color 160ms ease}
+    .nav-link:hover{background:rgba(255,255,255,.07);color:#fff}
+    .nav-link[aria-current="page"]{background:#f3f7f5;color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.12)}
+    .nav-link svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .nav-count{font:700 9px var(--mono);color:inherit;opacity:.72}
+    .rail-footer{margin-top:auto;padding:12px 8px 5px;border-top:1px solid rgba(255,255,255,.12)}
+    .rail-footer span{display:block;color:#9bb2af;font:650 9px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+    .rail-footer strong{display:block;margin-top:4px;font-size:11px;color:#dce8e5}
+    .workspace{min-width:0;padding:18px 20px 34px}
+    .workspace-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:15px}
+    .breadcrumb{color:var(--muted);font:650 10px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+    .workspace h1{margin:4px 0 3px;font:700 27px/1.1 var(--sans);letter-spacing:-.035em}
+    .workspace-sub{max-width:760px;margin:0;color:var(--muted);font-size:12px}
+    .workspace-meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .view{display:block}
+    .view[hidden]{display:none}
+    .grid{display:grid;gap:12px}
+    .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .metric{padding:14px 15px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 1px 2px rgba(16,37,31,.04)}
+    .metric span{display:block;color:var(--muted);font:700 9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .metric strong{display:block;margin-top:5px;font:750 22px/1.1 var(--sans);letter-spacing:-.035em}
+    .metric small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+    .metric.positive strong{color:var(--brand)}
+    .metric.warning strong{color:var(--amber)}
+    .panel{border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 1px 2px rgba(16,37,31,.04)}
+    .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:13px 15px 11px;border-bottom:1px solid var(--line)}
+    .panel-head h2,.panel-head h3{margin:0;font:720 15px var(--sans);letter-spacing:-.015em}
+    .panel-head p{margin:2px 0 0;color:var(--muted);font-size:11px}
+    .panel-body{padding:15px}
+    .two-col{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:12px;margin-top:12px}
+    .decision-band{padding:18px;border:1px solid #b9d1c7;border-radius:8px;background:linear-gradient(110deg,#eff7f3,#fff)}
+    .decision-band .eyebrow{color:var(--brand);font:700 9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .decision-band h2{margin:6px 0 5px;font:720 20px/1.2 var(--sans);letter-spacing:-.025em}
+    .decision-band p{margin:0;max-width:780px;color:var(--copy);font-size:12px}
+    .workspace-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .workspace-card{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:9px;align-items:center;min-height:66px;padding:10px;border:1px solid var(--line);border-radius:7px;
+      background:var(--surface-2);color:var(--ink);text-decoration:none}
+    .workspace-card:hover{background:#fff;border-color:var(--line-strong)}
+    .workspace-card .icon-box{display:grid;place-items:center;width:32px;height:32px;border-radius:6px;background:var(--blue-soft);color:var(--blue)}
+    .workspace-card .icon-box svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .workspace-card strong{display:block;font-size:12px}
+    .workspace-card small{display:block;margin-top:2px;color:var(--muted);font-size:10px}
+    .build-tag{padding:3px 6px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font:700 8px var(--mono);text-transform:uppercase}
+    .build-tag.done{background:var(--brand-soft);color:var(--brand)}
+    .status-list{display:grid;gap:0}
+    .status-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--surface-3);font-size:11px}
+    .status-row:last-child{border-bottom:0}
+    .status-row b{font:700 10px var(--mono);color:var(--copy)}
+    .field-bars{display:grid;gap:11px}
+    .field-row{display:grid;grid-template-columns:120px minmax(100px,1fr) 62px;gap:10px;align-items:center;font-size:11px}
+    .track{height:8px;border-radius:2px;background:var(--surface-3);overflow:hidden}
+    .fill{height:100%;background:var(--brand)}
+    .field-row b{text-align:right;font:700 10px var(--mono)}
+    .empty-workspace{min-height:480px;display:grid;place-items:center;padding:30px}
+    .empty-card{max-width:660px;text-align:center}
+    .empty-icon{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--blue)}
+    .empty-icon svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .empty-card h2{margin:0 0 6px;font:720 20px var(--sans);letter-spacing:-.025em}
+    .empty-card p{margin:0 auto;color:var(--muted);font-size:12px;max-width:580px}
+    .acceptance{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;text-align:left}
+    .acceptance div{padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);color:var(--copy);font-size:10px}
+    .acceptance b{display:block;margin-bottom:3px;color:var(--ink);font-size:11px}
+    .inspector{position:sticky;top:var(--header);height:calc(100vh - var(--header));overflow:auto;padding:15px 14px 28px;border-left:1px solid var(--line);background:#f8faf8}
+    .inspector h2{margin:2px 0 12px;font:700 12px var(--sans);letter-spacing:.01em;text-transform:uppercase}
+    .inspector-section{padding:12px 0;border-top:1px solid var(--line)}
+    .inspector-section:first-of-type{border-top:0;padding-top:0}
+    .inspector-section h3{margin:0 0 8px;color:var(--muted);font:700 9px var(--mono);letter-spacing:.09em;text-transform:uppercase}
+    .inspector-value{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:5px 0;font-size:11px}
+    .inspector-value span{color:var(--copy)}
+    .inspector-value b{font:700 10px var(--mono)}
+    .note{padding:9px 10px;border-left:3px solid var(--amber);background:var(--amber-soft);color:#6f4617;font-size:10px;line-height:1.5}
+    .artifact-link{display:flex;align-items:center;min-height:44px;padding:8px 0;border-bottom:1px solid var(--surface-3);color:var(--copy);text-decoration:none;font-size:11px}
+    .artifact-link:last-child{border-bottom:0}
+    .artifact-link:hover{color:var(--blue)}
+    .scrim{display:none}
+    .no-js{padding:20px;background:var(--red-soft);color:#6f2c27}
+    @media(max-width:1180px){
+      .shell{grid-template-columns:var(--rail) minmax(0,1fr)}
+      .inspector{position:static;grid-column:2;width:auto;height:auto;border-left:0;border-top:1px solid var(--line);margin-top:-34px;padding-top:22px}
     }
-    @media(max-width:760px){
-      .topbar{position:relative;align-items:flex-start;flex-direction:column}
-      .nav{justify-content:flex-start}
-      .nav a{font-size:11px}
-      main{width:min(100% - 24px,1260px)}
-      section{padding:52px 0}
-      .section-head{grid-template-columns:1fr;gap:8px}
-      .chain,.limits,.answer,.narrative,.attribution-grid{grid-template-columns:1fr}
-      .chain-step{min-height:176px}
-      .chain-step strong{margin-top:24px}
-      .chain-step:not(:last-child)::after{display:none}
-      .kpis{grid-template-columns:repeat(2,1fr)}
-      .overlay-layout{grid-template-columns:1fr}
-      .month-list{grid-template-columns:repeat(3,minmax(0,1fr))}
-      .month-btn{grid-template-columns:1fr}
-      .month-btn b{justify-self:start}
-      .delta-row{grid-template-columns:50px minmax(90px,1fr) 64px}
-      .attrib-row{grid-template-columns:110px minmax(100px,1fr) 84px}
+    @media(max-width:880px){
+      .topbar{position:sticky;padding:0 10px;gap:8px}
+      .brand{width:auto;min-width:0;flex:1}
+      .brand small{display:none}
+      .mobile-menu{display:inline-flex}
+      .status-strip{display:none}
+      .top-actions .btn:not(.legacy){display:none}
+      .shell{display:block}
+      .rail{position:fixed;z-index:70;left:0;top:0;width:min(280px,86vw);height:100vh;transform:translateX(-105%);transition:transform 180ms ease;box-shadow:18px 0 40px rgba(9,22,19,.22)}
+      body.nav-open .rail{transform:translateX(0)}
+      .scrim{position:fixed;inset:0;z-index:60;background:rgba(10,22,19,.35)}
+      body.nav-open .scrim{display:block}
+      .workspace{padding:15px 12px 28px}
+      .inspector{margin-top:0;padding:16px 12px 28px}
+      .workspace h1{font-size:24px}
+      .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
-    @media(max-width:480px){
-      h1{font-size:2.55rem}
-      .hero-copy,.verdict,.panel{padding:20px}
-      .kpis{grid-template-columns:1fr 1fr}
-      .kpi strong{font-size:25px}
-      .month-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .bar-row{grid-template-columns:96px minmax(75px,1fr) 60px}
-      .gross-pill{white-space:nowrap}
+    @media(max-width:680px){
+      .workspace-top{flex-direction:column;gap:8px}
+      .workspace-meta{justify-content:flex-start}
+      .two-col{grid-template-columns:1fr}
+      .workspace-map,.acceptance{grid-template-columns:1fr}
+      .field-row{grid-template-columns:105px minmax(75px,1fr) 58px}
     }
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
       *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
     }
-    @media print{
-      .topbar,.month-list,.narrative{display:none}
-      body{background:#fff}
-      section{padding:28px 0;break-inside:avoid}
-      .panel,.hero-copy,.verdict{box-shadow:none}
-    }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">跳到主要内容</a>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">DSL</div>
-      <div><strong>Document Signal Lab</strong><span>Public evidence · bounded allocation</span></div>
+  <div class="app">
+    <header class="topbar">
+      <button class="btn mobile-menu" id="mobileMenu" type="button" aria-expanded="false" aria-controls="workspaceRail">目录</button>
+      <a class="brand" href="#/overview" aria-label="Document Signal Lab 首页" style="text-decoration:none;color:inherit">
+        <span class="brand-mark" aria-hidden="true">DSL</span>
+        <span><strong>Document Signal Lab</strong><small>Evidence research workspace</small></span>
+      </a>
+      <div class="status-strip" aria-label="研究状态">
+        <span class="status-pill"><i class="status-dot"></i>Provisional reference</span>
+        <span class="status-pill ok"><i class="status-dot"></i>Public data only</span>
+        <span class="status-pill ok"><i class="status-dot"></i>Real LLM calls 0</span>
+      </div>
+      <div class="top-actions">
+        <span class="status-pill">Snapshot 2026-12-17</span>
+        <a class="btn legacy" href="legacy-v1.html" target="_blank" rel="noopener">v1.0 报告</a>
+      </div>
+    </header>
+
+    <div class="scrim" id="scrim"></div>
+    <div class="shell">
+      <aside class="rail" id="workspaceRail" aria-label="研究工作区">
+        <div class="rail-label">Research workspace</div>
+        <nav class="nav" aria-label="主要工作区">
+          <a class="nav-link" href="#/overview" data-route="overview" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zm10 7h6v-9h-6zM4 20h6v-3H4zm10-13h6V4h-6z"/></svg><span>Overview</span><span class="nav-count">01</span>
+          </a>
+          <a class="nav-link" href="#/documents" data-route="documents">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6M9 17h6"/></svg><span>Documents</span><span class="nav-count">16</span>
+          </a>
+          <a class="nav-link" href="#/evidence" data-route="evidence">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h5M8 16h7"/></svg><span>Evidence & Review</span><span class="nav-count">77</span>
+          </a>
+          <a class="nav-link" href="#/signals" data-route="signals">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6M4 18h16M8 14l3-4 3 2 4-6"/></svg><span>Signals</span><span class="nav-count">23</span>
+          </a>
+          <a class="nav-link" href="#/overlay" data-route="overlay">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 17h14M8 4v6M16 14v6"/></svg><span>Overlay</span><span class="nav-count">13</span>
+          </a>
+          <a class="nav-link" href="#/backtest" data-route="backtest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-5 3 2 3-6"/></svg><span>Backtest & Attribution</span><span class="nav-count">13M</span>
+          </a>
+          <a class="nav-link" href="#/audit" data-route="audit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6zM9 12l2 2 4-5"/></svg><span>Audit / Research Log</span><span class="nav-count">v1</span>
+          </a>
+        </nav>
+        <div class="rail-footer">
+          <span>Current decision</span>
+          <strong>Research observation only · no risk expansion</strong>
+        </div>
+      </aside>
+
+      <main class="workspace" id="main">
+        <div class="workspace-top">
+          <div>
+            <div class="breadcrumb" id="breadcrumb">Workspace / Overview</div>
+            <h1 id="workspaceTitle">Overview</h1>
+            <p class="workspace-sub" id="workspaceDescription">Current evidence state, decision conclusion and workspace health.</p>
+          </div>
+          <div class="workspace-meta">
+            <span class="status-pill" id="routeState">Live workspace</span>
+            <span class="status-pill ok">Frozen results</span>
+          </div>
+        </div>
+
+        <section class="view" id="view-overview">
+          <div class="decision-band">
+            <div class="eyebrow">Current investment answer</div>
+            <h2>证据链可审计，但组合增量很弱。</h2>
+            <p>冻结 baseline 仅与临时代理审阅精确一致 24/80；13 个月成本后 overlay 只高 0.08 个百分点，波动和换手更高。维持研究观察，不扩大风险。</p>
+          </div>
+          <div class="grid metrics" style="margin-top:12px">
+            <article class="metric"><span>Documents</span><strong>16</strong><small>4 official publishers</small></article>
+            <article class="metric warning"><span>Agreement</span><strong>24 / 80</strong><small>30% · not accuracy</small></article>
+            <article class="metric positive"><span>CAGR delta</span><strong>+0.08 pp</strong><small>13 months · 7 active</small></article>
+            <article class="metric"><span>LLM calls</span><strong>0</strong><small>Interface disabled by default</small></article>
+          </div>
+          <div class="two-col">
+            <article class="panel">
+              <div class="panel-head"><div><h2>Workspace map</h2><p>从当前 Shell 进入各研究工作区</p></div><span class="status-pill">v1.1 Day 1</span></div>
+              <div class="panel-body workspace-map">
+                <a class="workspace-card" href="#/documents"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4"/></svg></span><span><strong>Documents</strong><small>Sort, filter and inspect 16 frozen sources</small></span><span class="build-tag">Day 2</span></a>
+                <a class="workspace-card" href="#/evidence"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5"/></svg></span><span><strong>Evidence & Review</strong><small>77 excerpts · 80 field comparisons</small></span><span class="build-tag">Day 3</span></a>
+                <a class="workspace-card" href="#/signals"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 18V6M4 18h16M8 14l3-4 3 2 4-6"/></svg></span><span><strong>Signals</strong><small>23-month availability-aware timeline</small></span><span class="build-tag">Day 6</span></a>
+                <a class="workspace-card" href="#/overlay"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 17h14M8 4v6M16 14v6"/></svg></span><span><strong>Overlay</strong><small>9 active and 4 no-change requests</small></span><span class="build-tag">Day 7</span></a>
+                <a class="workspace-card" href="#/backtest"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-5 3 2 3-6"/></svg></span><span><strong>Backtest & Attribution</strong><small>Costed SAA comparison and contribution bridges</small></span><span class="build-tag">Day 8</span></a>
+                <a class="workspace-card" href="#/audit"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6zM9 12l2 2 4-5"/></svg></span><span><strong>Audit / Research Log</strong><small>Lineage, hashes, rules and failures</small></span><span class="build-tag">Day 10</span></a>
+              </div>
+            </article>
+            <aside class="panel">
+              <div class="panel-head"><div><h2>System state</h2><p>Always-visible guardrails</p></div></div>
+              <div class="panel-body status-list">
+                <div class="status-row"><span>Reference provenance</span><b>Agent-assisted</b></div>
+                <div class="status-row"><span>Independent human gold</span><b>No</b></div>
+                <div class="status-row"><span>Live PnL</span><b>No</b></div>
+                <div class="status-row"><span>Frozen mapping</span><b>v1 · before results</b></div>
+                <div class="status-row"><span>Result contract</span><b>cairn-results-v4</b></div>
+                <div class="status-row"><span>Worktree state</span><b>Versioned</b></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-documents" hidden>
+          <article class="panel empty-workspace">
+            <div class="empty-card">
+              <div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6M9 17h6"/></svg></div>
+              <span class="build-tag">Next build · Day 2</span>
+              <h2>Document library</h2>
+              <p>这里会替换为可搜索、可排序、可筛选的 16 份来源库。点击任意一行会在右侧 Inspector 打开原文链接、可用时间、文本路线和哈希。</p>
+              <div class="acceptance"><div><b>Library</b>16 rows, 4 publishers</div><div><b>Filters</b>publisher, date, format, status</div><div><b>Deep links</b>filters and selected source</div></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="view" id="view-evidence" hidden>
+          <div class="grid metrics">
+            <article class="metric"><span>Excerpts</span><strong>77</strong><small>All locator-backed</small></article>
+            <article class="metric"><span>Field records</span><strong>80</strong><small>16 documents × 5 fields</small></article>
+            <article class="metric warning"><span>Exact agreement</span><strong>24 / 80</strong><small>Not human accuracy</small></article>
+            <article class="metric"><span>High-confidence match</span><strong>2 / 25</strong><small>Reference high confidence</small></article>
+          </div>
+          <div class="two-col">
+            <article class="panel">
+              <div class="panel-head"><div><h2>Field agreement preview</h2><p>Available evidence summary from the frozen v1.0 artifact</p></div><span class="status-pill">Read-only</span></div>
+              <div class="panel-body field-bars">
+                <div class="field-row"><span>Market stance</span><div class="track"><div class="fill" style="width:12.5%;background:var(--red)"></div></div><b>2 / 16</b></div>
+                <div class="field-row"><span>Inflation focus</span><div class="track"><div class="fill" style="width:25%"></div></div><b>4 / 16</b></div>
+                <div class="field-row"><span>Rate direction</span><div class="track"><div class="fill" style="width:12.5%;background:var(--red)"></div></div><b>2 / 16</b></div>
+                <div class="field-row"><span>Risk appetite</span><div class="track"><div class="fill" style="width:62.5%;background:var(--amber)"></div></div><b>10 / 16</b></div>
+                <div class="field-row"><span>Horizon</span><div class="track"><div class="fill" style="width:37.5%;background:var(--blue)"></div></div><b>6 / 16</b></div>
+              </div>
+            </article>
+            <aside class="panel"><div class="panel-head"><div><h2>Day 3–5 scope</h2><p>Evidence browser → review queue</p></div></div><div class="panel-body status-list"><div class="status-row"><span>Search/filter excerpts</span><b>Day 3</b></div><div class="status-row"><span>Compare baseline/reference</span><b>Day 4</b></div><div class="status-row"><span>Draft manual labels</span><b>Day 5</b></div><div class="status-row"><span>Export reviewed JSON</span><b>Day 5</b></div></div></aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-signals" hidden>
+          <article class="panel empty-workspace"><div class="empty-card"><div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M4 18V6M4 18h16M8 14l3-4 3 2 4-6"/></svg></div><span class="build-tag">Next build · Day 6</span><h2>Point-in-time signal timeline</h2><p>23 个月的数据将在这里按 cutoff、stale window、support、dispersion 和候选文档展开，而不是只显示聚合结论。</p><div class="acceptance"><div><b>23 rows</b>2025-01 through 2026-11</div><div><b>13 eligible</b>minimum directional support</div><div><b>120 days</b>maximum document age</div></div></div></article>
+        </section>
+
+        <section class="view" id="view-overlay" hidden>
+          <div class="grid metrics">
+            <article class="metric"><span>Eligible</span><strong>13</strong><small>Evidence-supported months</small></article>
+            <article class="metric positive"><span>Active</span><strong>9</strong><small>Overlay requests</small></article>
+            <article class="metric"><span>No change</span><strong>4</strong><small>Zero directional vectors</small></article>
+            <article class="metric"><span>Gross range</span><strong>3–4%</strong><small>Per-asset cap 2%</small></article>
+          </div>
+          <article class="panel empty-workspace"><div class="empty-card"><div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 17h14M8 4v6M16 14v6"/></svg></div><span class="build-tag">Next build · Day 7</span><h2>Overlay studio</h2><p>资产偏离、预算贡献、总 gross、单资产 cap 和约束检查会在同一工作区展开。</p></div></article>
+        </section>
+
+        <section class="view" id="view-backtest" hidden>
+          <div class="grid metrics">
+            <article class="metric"><span>SAA CAGR</span><strong>10.40%</strong><small>Static policy baseline</small></article>
+            <article class="metric positive"><span>Overlay CAGR</span><strong>10.48%</strong><small>+0.08 pp</small></article>
+            <article class="metric warning"><span>Sharpe</span><strong>1.2947</strong><small>from 1.2928</small></article>
+            <article class="metric"><span>Drawdown</span><strong>−3.71%</strong><small>identical</small></article>
+          </div>
+          <article class="panel empty-workspace"><div class="empty-card"><div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-5 3 2 3-6"/></svg></div><span class="build-tag">Next build · Day 8–9</span><h2>Backtest & attribution lab</h2><p>累计净值、月度增量、成本换手、收益贡献和 identity reconciliation 将在这里提供交互式分析。</p></div></article>
+        </section>
+
+        <section class="view" id="view-audit" hidden>
+          <article class="panel">
+            <div class="panel-head"><div><h2>Frozen research chain</h2><p>Every claim keeps its artifact and limitation.</p></div><span class="status-pill ok">Auditable</span></div>
+            <div class="panel-body" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+              <div><b>16</b><br><small>public sources</small></div><div><b>1,922</b><br><small>located blocks</small></div><div><b>77</b><br><small>short excerpts</small></div><div><b>24/80</b><br><small>baseline agreement</small></div>
+            </div>
+          </article>
+          <article class="panel empty-workspace" style="margin-top:12px"><div class="empty-card"><div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6zM9 12l2 2 4-5"/></svg></div><span class="build-tag">Next build · Day 10–11</span><h2>Lineage & research log</h2><p>Source → excerpt → label → signal → overlay → result 的完整链路，以及假设、失效条件和版本变更记录。</p></div></article>
+        </section>
+      </main>
+
+      <aside class="inspector" aria-label="上下文检查器">
+        <h2>Context</h2>
+        <div class="inspector-section">
+          <h3>Workspace</h3>
+          <div class="inspector-value"><span>Route</span><b id="inspectorRoute">#/overview</b></div>
+          <div class="inspector-value"><span>Mode</span><b id="inspectorMode">Overview</b></div>
+          <div class="inspector-value"><span>Data</span><b>Frozen v1.0</b></div>
+        </div>
+        <div class="inspector-section">
+          <h3>Evidence status</h3>
+          <div class="inspector-value"><span>Sources</span><b>16</b></div>
+          <div class="inspector-value"><span>Excerpts</span><b>77</b></div>
+          <div class="inspector-value"><span>Records</span><b>80</b></div>
+          <div class="inspector-value"><span>Evidence eligible months</span><b>13</b></div>
+        </div>
+        <div class="inspector-section">
+          <h3>Decision boundary</h3>
+          <div class="note">临时代理审阅不是独立人工 gold。组合结果是公开数据上的纸面研究，不是实盘 PnL、建议或 Alpha 证据。</div>
+        </div>
+        <div class="inspector-section">
+          <h3>Artifacts</h3>
+          <a class="artifact-link" href="legacy-v1.html" target="_blank" rel="noopener">v1.0 Research report →</a>
+          <a class="artifact-link" href="https://github.com/Aayloo/document-signal-lab/blob/main/reports/day13_l1_overlay_backtest.md" target="_blank" rel="noopener">Backtest report →</a>
+          <a class="artifact-link" href="https://github.com/Aayloo/document-signal-lab/blob/main/reports/day15_final_release_audit.md" target="_blank" rel="noopener">Release audit →</a>
+        </div>
+      </aside>
     </div>
-    <nav class="nav" aria-label="页面导航">
-      <a href="#chain">证据链</a>
-      <a href="#signal-quality">信号质量</a>
-      <a href="#overlay">Overlay</a>
-      <a href="#result">组合结果</a>
-      <a href="#limits">边界</a>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">Public evidence → controlled signal → 3%–5% TAA overlay</div>
-          <h1 id="hero-title">文档信号，是否让一次配置决策更可核验？</h1>
-          <p class="lede">一个窄范围研究 Demo：16 份公开文档，五个受控字段，一张 point-in-time 信号表，一个成本后多资产 paper overlay。结果不漂亮，但证据链可以逐步追问。</p>
-          <div class="chips" aria-label="研究范围">
-            <span class="chip blue">16 public documents</span>
-            <span class="chip">14 HTML · 2 PDF text-layer</span>
-            <span class="chip green">100% locator coverage</span>
-            <span class="chip amber">Paper research · Not live PnL</span>
-          </div>
-        </div>
-        <aside class="verdict" aria-label="核心结论">
-          <h2>当前投资结论</h2>
-          <p>流程可运行，增量很弱。保持研究观察，不据此刻意放大风险。</p>
-          <strong>+0.08 pp</strong>
-          <small>13 个月 CAGR 增量 · 7 次 active overlay</small>
-          <div class="verdict-rule"></div>
-          <p>超额微弱，但波动、换手和成本均更高；回撤没有改善。</p>
-        </aside>
-      </div>
-
-      <div class="kpis" aria-label="组合结果关键指标">
-        <div class="kpi"><span>CAGR</span><strong>10.40% → 10.48%</strong><small>SAA → document overlay</small></div>
-        <div class="kpi"><span>Sharpe*</span><strong>1.2928 → 1.2947</strong><small>增量 +0.0019</small></div>
-        <div class="kpi"><span>Volatility</span><strong>7.93% → 7.97%</strong><small>略高风险</small></div>
-        <div class="kpi"><span>Max drawdown</span><strong>−3.71%</strong><small>两边相同</small></div>
-        <div class="kpi"><span>Turnover</span><strong>1.15% → 1.45%</strong><small>月均，含 10 bps 成本</small></div>
-      </div>
-      <p class="metric-note">* Sharpe 沿用 L1 的零无风险利率口径。当前只有 13 个月、7 次 active 决策；这是模拟研究，不是实盘 PnL，也不具备统计显著性。</p>
-    </section>
-
-    <section id="chain" aria-labelledby="chain-title">
-      <div class="section-head">
-        <div class="section-no">01 / EVIDENCE CHAIN</div>
-        <div><h2 id="chain-title">每一步都有产物，也都有可失败之处。</h2><p class="section-intro">目标不是展示“会调用 LLM”，而是让文档、字段、信号与权重的每一跳都有来源、时间和测试。</p></div>
-      </div>
-      <div class="chain" aria-label="证据到组合六步链">
-        <article class="chain-step"><span class="num">01 / FREEZE</span><strong>公开来源冻结</strong><b>16</b><p>4 家官方机构；URL、发布时间和 SHA-256 留档。</p></article>
-        <article class="chain-step"><span class="num">02 / PARSE</span><strong>文本与定位</strong><b>1,922</b><p>HTML/PDF 文本块；PDF 148/158 页有文本，未 OCR。</p></article>
-        <article class="chain-step"><span class="num">03 / EXCERPT</span><strong>候选证据</strong><b>77</b><p>短摘录均可精确回到章节、页码与字符偏移。</p></article>
-        <article class="chain-step"><span class="num">04 / REVIEW</span><strong>临时字段审阅</strong><b>80</b><p>16 × 5 字段；代理辅助、非独立人工 gold。</p></article>
-        <article class="chain-step"><span class="num">05 / TIME</span><strong>月度信号</strong><b>23</b><p>只纳入 17:00 HKT cutoff 前可用文档；13 月满足 overlay 门槛。</p></article>
-        <article class="chain-step"><span class="num">06 / ALLOCATE</span><strong>小幅 Overlay</strong><b>9</b><p>active 月；总偏离固定 3%–4%，单资产不超过 2%。</p></article>
-      </div>
-    </section>
-
-    <section id="signal-quality" aria-labelledby="quality-title">
-      <div class="section-head">
-        <div class="section-no">02 / SIGNAL QUALITY</div>
-        <div><h2 id="quality-title">“文本能读”不等于“字段能抽对”。</h2><p class="section-intro">完整评测只有 24/80 精确一致。主要失败不是过度自信，而是冻结规则 baseline 过度弃权；临时代理审阅又并非独立人工 gold。</p></div>
-      </div>
-      <div class="split">
-        <article class="panel">
-          <div class="score-big"><strong>24 / 80</strong><span>精确一致 · 30.0%<br>Cohen’s κ 0.2131</span></div>
-          <div class="bar-stack" id="fieldBars" aria-label="分字段一致率">
-            <div class="bar-row"><label>Market stance</label><div class="bar-track"><div class="bar-fill" style="width:12.5%"></div></div><b>2 / 16</b></div>
-            <div class="bar-row"><label>Inflation focus</label><div class="bar-track"><div class="bar-fill" style="width:25%"></div></div><b>4 / 16</b></div>
-            <div class="bar-row"><label>Rate direction</label><div class="bar-track"><div class="bar-fill" style="width:12.5%;background:var(--red)"></div></div><b>2 / 16</b></div>
-            <div class="bar-row"><label>Risk appetite</label><div class="bar-track"><div class="bar-fill" style="width:62.5%;background:var(--amber)"></div></div><b>10 / 16</b></div>
-            <div class="bar-row"><label>Horizon</label><div class="bar-track"><div class="bar-fill" style="width:37.5%;background:var(--blue)"></div></div><b>6 / 16</b></div>
-          </div>
-          <p class="metric-note"><b>Risk appetite 的 62.5% 是假象：</b>双方都几乎不表达方向，10 个一致主要来自共同弃权，不代表识别能力强。</p>
-        </article>
-        <article class="panel">
-          <h3>临时代理审阅的置信度分层</h3>
-          <p class="section-intro" style="font-size:12px;margin-top:4px">置信度越高，反而越不一致：这是最有价值的失败信号。</p>
-          <table aria-label="置信度分层一致率">
-            <thead><tr><th>Reference confidence</th><th>N</th><th>Agreement</th><th>Rate</th></tr></thead>
-            <tbody>
-              <tr><td>High</td><td>25</td><td>2</td><td>8.0%</td></tr>
-              <tr><td>Medium</td><td>42</td><td>14</td><td>33.3%</td></tr>
-              <tr><td>Low</td><td>13</td><td>8</td><td>61.5%</td></tr>
-            </tbody>
-          </table>
-          <div class="metric-note"><b>不能称为 accuracy：</b>参考由代理辅助形成，且审阅时能看到 baseline。它用于诊断，而不是充当人工真值。</div>
-        </article>
-      </div>
-    </section>
-
-    <section id="overlay" aria-labelledby="overlay-title">
-      <div class="section-head">
-        <div class="section-no">03 / FROZEN OVERLAY</div>
-        <div><h2 id="overlay-title">先冻结规则，再让结果说话。</h2><p class="section-intro">映射在任何行情计算前冻结；active 请求总偏离 3%–4%，delta 净额为零、无杠杆、无做空。点击月份查看实际资产偏离。</p></div>
-      </div>
-      <div class="panel overlay-layout">
-        <div>
-          <div class="eyebrow" style="margin-bottom:10px">9 active months</div>
-          <div class="month-list" id="monthList"></div>
-        </div>
-        <div class="overlay-detail" id="overlayDetail" aria-live="polite">
-          <div class="detail-head"><div><h3>选择月份</h3><p>从冻结请求中查看字段贡献与资产偏离。</p></div></div>
-        </div>
-      </div>
-      <div class="nochange" aria-label="四个 no-change 月份">
-        <span>No-change eligible</span><span>2025-09-30</span><span>2025-10-31</span><span>2025-11-30</span><span>2025-12-31</span>
-        <span>原因：hold / near_target 无方向向量</span>
-      </div>
-    </section>
-
-    <section id="result" aria-labelledby="result-title">
-      <div class="section-head">
-        <div class="section-no">04 / COSTED RESULT</div>
-        <div><h2 id="result-title">收益差很小，成本和复杂度是真的。</h2><p class="section-intro">同一 HKD 行情、同一 13 个月、同一月末下月执行时点、同一 10 bps 单边换手成本。L1 SAA 全样本指标已与现有引擎逐项复现。</p></div>
-      </div>
-      <div class="result-grid">
-        <article class="panel">
-          <div class="chart-head">
-            <div><h3>累计净值 · HKD 1 起</h3><p class="section-intro" style="font-size:12px;margin-top:3px">2025-10-31 至 2026-10-31</p></div>
-            <div class="legend" aria-label="图例"><span><i class="line"></i>L1 SAA</span><span><i class="line dash"></i>Document Overlay</span></div>
-          </div>
-          <svg class="chart" id="navChart" viewBox="0 0 760 340" role="img" aria-label="L1 SAA 与 Document Overlay 的累计净值折线图；两条线非常接近。"></svg>
-          <details>
-            <summary>查看月度数据表</summary>
-            <table aria-label="月度净值与增量表">
-              <thead><tr><th>Month-end</th><th>Overlay − SAA</th><th>Active</th></tr></thead>
-              <tbody id="monthlyTable"></tbody>
-            </table>
-          </details>
-        </article>
-        <aside class="panel">
-          <h3>增量拆解</h3>
-          <div class="metric-pairs">
-            <div class="metric-pair"><span>CAGR</span><div><strong>+0.08 pp</strong><small>10.40% → 10.48%</small></div></div>
-            <div class="metric-pair"><span>Volatility</span><div><strong>+0.04 pp</strong><small>7.93% → 7.97%</small></div></div>
-            <div class="metric-pair"><span>Sharpe</span><div><strong>+0.0019</strong><small>1.2928 → 1.2947</small></div></div>
-            <div class="metric-pair"><span>Max drawdown</span><div><strong>0.00 pp</strong><small>−3.71% both</small></div></div>
-            <div class="metric-pair"><span>Attribution cost</span><div><strong>+0.0036 pp</strong><small>0.0138% → 0.0174% annual</small></div></div>
-          </div>
-          <div class="metric-note"><b>判断：</b>可运行、可对账；但经济意义很弱。当前样本不足以支持“文档信号改善 TAA”的结论。</div>
-        </aside>
-      </div>
-    </section>
-
-    <section id="attribution" aria-labelledby="attribution-title">
-      <div class="section-head">
-        <div class="section-no">05 / ATTRIBUTION</div>
-        <div><h2 id="attribution-title">钱从哪里来，比总收益更重要。</h2><p class="section-intro">两条收益桥均闭合到复利 CAGR，identity error 为 0。下图是年度化算术贡献，不等于复合收益。</p></div>
-      </div>
-      <article class="panel">
-        <div class="attrib-legend"><span><i class="swatch"></i>L1 SAA</span><span><i class="swatch overlay"></i>Document Overlay</span></div>
-        <div id="attributionBars" aria-label="资产组年度化收益贡献"></div>
-        <p class="metric-note">Overlay 的年度化成本从 0.0138% 升至 0.0174%。权益贡献略降，期限/信用与实物资产贡献略升；净增量不足以覆盖额外复杂度和不确定性。</p>
-      </article>
-    </section>
-
-    <section id="limits" aria-labelledby="limits-title">
-      <div class="section-head">
-        <div class="section-no">06 / BOUNDARIES</div>
-        <div><h2 id="limits-title">把“不知道”写在结果旁边。</h2><p class="section-intro">研究价值来自可证伪性，而不是把有限样本包装成 Alpha。</p></div>
-      </div>
-      <div class="limits">
-        <article class="limit"><span class="tag">Reference risk</span><h3>不是独立人工 gold</h3><p>临时审阅由代理辅助，且 baseline 可见；24/80 只能叫 agreement，不能叫 accuracy。</p></article>
-        <article class="limit"><span class="tag">Sample risk</span><h3>13 个月 · 7 次 active</h3><p>没有统计显著性，也没有跨完整周期验证。小幅正差可能来自少数月份。</p></article>
-        <article class="limit"><span class="tag">Mapping risk</span><h3>主观冻结映射</h3><p>通胀使用黄金和商品代理；风险偏好没有方向性证据。任何映射选择都可能被合理质疑。</p></article>
-        <article class="limit"><span class="tag">Implementation</span><h3>纸面、月末、10 bps</h3><p>没有市场冲击、税费、融资、借贷、日内执行或真钱资金归属。</p></article>
-        <article class="limit"><span class="tag">Model boundary</span><h3>真实模型调用为 0</h3><p>LLM 只有默认关闭的受控接口与 mock 测试；没有虚构模型准确率。</p></article>
-        <article class="limit"><span class="tag">Data boundary</span><h3>只用公开资料</h3><p>不含雇主内部数据、实盘持仓、实盘 PnL 或受限研报；原始第三方文本不上传。</p></article>
-      </div>
-    </section>
-
-    <section id="answer" aria-labelledby="answer-title">
-      <div class="section-head">
-        <div class="section-no">07 / ANSWER</div>
-        <div><h2 id="answer-title">它让哪个决策更快、更准或更可控？</h2></div>
-      </div>
-      <div class="answer">
-        <article class="answer-item"><span>FASTER</span><h3>可审计性：成立</h3><p>任一字段能回到原文、发布时点与月度 cutoff；“何时可用”不再是事后口头解释。</p></article>
-        <article class="answer-item"><span>MORE ACCURATE</span><h3>抽取质量：未证明</h3><p>冻结规则 baseline 过度弃权；临时代理审阅也非独立真值。下一步必须先补独立人工复核。</p></article>
-        <article class="answer-item"><span>BETTER ALLOCATION</span><h3>组合增量：很弱</h3><p>13 个月 CAGR 仅高 0.08 个百分点，波动、换手、成本更高。维持研究观察，不扩大风险。</p></article>
-      </div>
-    </section>
-
-    <section id="narrative" aria-labelledby="narrative-title">
-      <div class="section-head">
-        <div class="section-no">08 / PRESENTATION</div>
-        <div><h2 id="narrative-title">三分钟讲述主线。</h2><p class="section-intro">先讲失败，再讲纪律，最后讲它在投资流程中的位置。</p></div>
-      </div>
-      <div class="narrative">
-        <article class="beat"><b>0:00–0:40</b><strong>问题</strong><p>公开文档能否让月度 TAA 的一个小决策更快、更可核验，而不是做一个大 RAG？</p></article>
-        <article class="beat"><b>0:40–1:30</b><strong>证据链</strong><p>16 份来源冻结、文本定位、77 条短证据、五字段与可用时间表；没有来源就不输出。</p></article>
-        <article class="beat"><b>1:30–2:20</b><strong>失败与结果</strong><p>Baseline 仅 24/80 一致；成本后 CAGR 仅 +0.08 pp，波动与换手更高。</p></article>
-        <article class="beat"><b>2:20–3:00</b><strong>决定</strong><p>不追逐 Alpha。保留公开研究原型，先补独立人工复核与更长样本，再决定是否继续。</p></article>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div style="width:min(1260px,calc(100% - 40px));margin:auto">
-      <div class="footer-row">
-        <div><strong>Document Signal Lab：公开文档信号提取与多资产 TAA 增量测试</strong><br>Public-data research prototype · 2026-12-16</div>
-        <div class="sources">
-          <a href="https://github.com/Aayloo/document-signal-lab/blob/main/reports/day13_l1_overlay_backtest.md" target="_blank" rel="noopener">回测报告</a>
-          <a href="https://github.com/Aayloo/document-signal-lab/blob/main/reports/day10_full_reference_evaluation.md" target="_blank" rel="noopener">字段评测</a>
-          <a href="https://github.com/Aayloo/document-signal-lab/blob/main/data_sources/backtest_integration_v1.json" target="_blank" rel="noopener">结果数据</a>
-          <a href="https://github.com/Aayloo/document-signal-lab" target="_blank" rel="noopener">GitHub 仓库</a>
-        </div>
-      </div>
-      <p>本页是公开数据上的纸面研究与面试展示，不构成投资建议，不代表实盘、真实资金、雇主项目或个人实盘 PnL。</p>
-    </div>
-  </footer>
-  <div class="js-note" id="jsNote">数据脚本未加载；静态文字仍可阅读，交互图和月度明细不可用。</div>
-
+  </div>
+  <noscript><div class="no-js">工作区路由需要 JavaScript；历史报告可通过 <a href="legacy-v1.html">legacy-v1.html</a> 查看。</div></noscript>
   <script src="data.js"></script>
   <script>
     (() => {
       "use strict";
-      const data = window.DSL_DATA;
-      const note = document.getElementById("jsNote");
-      if (!data) { note.classList.add("show"); return; }
-      const $ = (id) => document.getElementById(id);
-      const pct = (value, digits = 2) => `${(Number(value) * 100).toFixed(digits)}%`;
-      const signedBps = (value) => `${value >= 0 ? "+" : ""}${(value * 10000).toFixed(2)} bps`;
-      const dateLabel = (value) => new Intl.DateTimeFormat("zh-Hant", {year:"numeric", month:"short"}).format(new Date(value + "T00:00:00"));
-
-      const active = data.overlay.requests.filter((item) => item.request_status === "active");
-      const fieldsZh = {
-        market_stance: "市场立场", inflation_focus: "通胀关注", rate_direction: "利率方向",
-        risk_appetite: "风险偏好", horizon: "期限"
-      };
-      const labelsZh = {
-        risk_on:"risk_on", risk_off:"risk_off", mixed:"mixed", neutral:"neutral",
-        above_target:"above_target", near_target:"near_target", below_target:"below_target",
-        easing:"easing", hold:"hold", tightening:"tightening", increase:"increase",
-        reduce:"reduce", maintain:"maintain", unclear:"unclear"
-      };
-
-      function renderMonths() {
-        const wrap = $("monthList");
-        active.forEach((item, index) => {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = "month-btn";
-          button.dataset.month = item.decision_date;
-          button.setAttribute("aria-pressed", index === active.length - 1 ? "true" : "false");
-          button.innerHTML = `<div><span>${dateLabel(item.decision_date)}</span><b>${item.decision_date.slice(0,7)}</b></div><b>${(item.gross_overlay*100).toFixed(0)}% gross</b>`;
-          button.addEventListener("click", () => selectMonth(item.decision_date));
-          wrap.appendChild(button);
-        });
-        selectMonth(active[active.length - 1].decision_date);
-      }
-
-      function selectMonth(date) {
-        document.querySelectorAll(".month-btn").forEach((button) => {
-          button.setAttribute("aria-pressed", String(button.dataset.month === date));
-        });
-        const item = active.find((request) => request.decision_date === date);
-        const contributions = item.field_contributions.map((entry) =>
-          `<span>${fieldsZh[entry.field]} · ${labelsZh[entry.label]} · support ${entry.support_count}</span>`
-        ).join("");
-        const rows = Object.entries(item.asset_deltas).filter(([,value]) => Math.abs(value) > 1e-10);
-        const max = Math.max(...rows.map(([,value]) => Math.abs(value)), .001);
-        const bars = rows.map(([asset, value]) => {
-          const width = Math.max(3, Math.abs(value) / max * 50);
-          const cls = value >= 0 ? "pos" : "neg";
-          return `<div class="delta-row"><b>${asset}</b><div class="delta-track"><div class="delta-fill ${cls}" style="${cls === "pos" ? "left" : "right"}:50%;width:${width}%"></div></div><b class="${cls}">${value >= 0 ? "+" : ""}${(value*100).toFixed(2)}%</b></div>`;
-        }).join("");
-        $("overlayDetail").innerHTML = `
-          <div class="detail-head">
-            <div><h3>${dateLabel(item.decision_date)}</h3><p>决策后次月生效 · ${item.source_document_ids.length} 份来源 · ${item.source_document_ids.join(" / ")}</p></div>
-            <span class="gross-pill">${(item.gross_overlay*100).toFixed(0)}% gross</span>
-          </div>
-          <div class="contrib">${contributions}</div>
-          <div class="delta-list" aria-label="${date}资产偏离">${bars}</div>
-          <p class="metric-note">Positive / negative 用符号文字和条形方向同时表示。所有 delta 净额为零；单资产 |delta| ≤ 2%。</p>
-        `;
-      }
-
-      function renderChart() {
-        const rows = data.backtest.monthly;
-        const svg = $("navChart");
-        const W = 760, H = 340, L = 58, R = 34, T = 30, B = 48;
-        const iw = W - L - R, ih = H - T - B;
-        let baseNav = 1, overlayNav = 1;
-        const points = rows.map((row) => {
-          baseNav *= 1 + row.baseline_net_return;
-          overlayNav *= 1 + row.overlay_net_return;
-          return {...row, baseNav, overlayNav};
-        });
-        const values = points.flatMap((row) => [row.baseNav, row.overlayNav]);
-        const min = Math.floor((Math.min(...values) - .01) * 100) / 100;
-        const max = Math.ceil((Math.max(...values) + .01) * 100) / 100;
-        const x = (i) => L + iw * i / (points.length - 1);
-        const y = (v) => T + (max - v) / (max - min) * ih;
-        let html = `<rect width="${W}" height="${H}" fill="#fffdf8"/>`;
-        for (let i = 0; i < 5; i++) {
-          const value = min + (max - min) * i / 4;
-          const yy = y(value);
-          html += `<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#dce3dd" stroke-width="1"/>`;
-          html += `<text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#64736d" font-size="11" font-family="Consolas,monospace">${value.toFixed(2)}</text>`;
+      const routes = {
+        overview: {
+          title: "Overview",
+          description: "Current evidence state, decision conclusion and workspace health.",
+          kicker: "Workspace / Overview"
+        },
+        documents: {
+          title: "Documents",
+          description: "The frozen public-source library and source-level provenance.",
+          kicker: "Workspace / Documents"
+        },
+        evidence: {
+          title: "Evidence & Review",
+          description: "Candidate excerpts, controlled fields and the non-human review status.",
+          kicker: "Workspace / Evidence & Review"
+        },
+        signals: {
+          title: "Signals",
+          description: "Availability-aware monthly aggregation with support and staleness controls.",
+          kicker: "Workspace / Signals"
+        },
+        overlay: {
+          title: "Overlay",
+          description: "Frozen signal-to-asset mapping and bounded request constraints.",
+          kicker: "Workspace / Overlay"
+        },
+        backtest: {
+          title: "Backtest & Attribution",
+          description: "Costed SAA comparison, return bridges and sample limitations.",
+          kicker: "Workspace / Backtest & Attribution"
+        },
+        audit: {
+          title: "Audit / Research Log",
+          description: "Lineage, artifact hashes, frozen assumptions and failed hypotheses.",
+          kicker: "Workspace / Audit"
         }
-        points.forEach((row, i) => {
-          if (i % 3 === 0 || i === points.length - 1) {
-            html += `<text x="${x(i)}" y="${H-18}" text-anchor="middle" fill="#64736d" font-size="10">${row.date.slice(0,7)}</text>`;
-          }
+      };
+      const $ = id => document.getElementById(id);
+      const navLinks = [...document.querySelectorAll(".nav-link")];
+      const views = [...document.querySelectorAll(".view")];
+      const mobileQuery = matchMedia("(max-width: 880px)");
+      const routeFromHash = () => {
+        const value = location.hash.replace(/^#\/?/, "");
+        return routes[value] ? value : "overview";
+      };
+      function setMenu(open) {
+        document.body.classList.toggle("nav-open", open);
+        $("mobileMenu").setAttribute("aria-expanded", String(open));
+        const mobile = mobileQuery.matches;
+        $("workspaceRail").inert = mobile && !open;
+        $("mobileMenu").textContent = open ? "关闭" : "目录";
+        syncRailMode();
+      }
+      function syncRailMode() {
+        if (!mobileQuery.matches) {
+          $("workspaceRail").inert = false;
+          document.body.classList.remove("nav-open");
+          $("mobileMenu").setAttribute("aria-expanded", "false");
+        } else if (!document.body.classList.contains("nav-open")) {
+          $("workspaceRail").inert = true;
+        }
+      }
+      function renderRoute() {
+        const route = routeFromHash();
+        views.forEach(view => { view.hidden = view.id !== `view-${route}`; });
+        navLinks.forEach(link => {
+          if (link.dataset.route === route) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
         });
-        const path = (key) => points.map((row, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(row[key]).toFixed(1)}`).join(" ");
-        html += `<path d="${path("baseNav")}" fill="none" stroke="#245d78" stroke-width="3" stroke-linejoin="round"/>`;
-        html += `<path d="${path("overlayNav")}" fill="none" stroke="#1f735c" stroke-width="3" stroke-dasharray="9 6" stroke-linejoin="round"/>`;
-        const activeIndexes = points.map((row,i) => row.active_overlay_applied ? i : -1).filter((i) => i >= 0);
-        activeIndexes.forEach((i) => {
-          html += `<circle cx="${x(i)}" cy="${y(points[i].overlayNav)}" r="4" fill="#fffdf8" stroke="#1f735c" stroke-width="2"/>`;
-        });
-        const last = points[points.length - 1];
-        html += `<text x="${x(points.length-1)-4}" y="${y(last.baseNav)-11}" text-anchor="end" fill="#245d78" font-size="11" font-weight="700">SAA ${last.baseNav.toFixed(4)}</text>`;
-        html += `<text x="${x(points.length-1)-4}" y="${y(last.overlayNav)+18}" text-anchor="end" fill="#1f735c" font-size="11" font-weight="700">Overlay ${last.overlayNav.toFixed(4)}</text>`;
-        svg.innerHTML = html;
+        $("workspaceTitle").textContent = routes[route].title;
+        $("workspaceDescription").textContent = routes[route].description;
+        $("breadcrumb").textContent = routes[route].kicker;
+        $("inspectorRoute").textContent = `#/${route}`;
+        $("inspectorMode").textContent = routes[route].title;
+        $("routeState").textContent = route === "overview" ? "Day 1 workspace shell" : "Scaffolded workspace";
+        document.title = `${routes[route].title} · Document Signal Lab`;
+        setMenu(false);
       }
-
-      function renderMonthlyTable() {
-        $("monthlyTable").innerHTML = data.backtest.monthly.map((row) => `
-          <tr><td class="mono">${row.date}</td><td>${signedBps(row.incremental_return)}</td><td>${row.active_overlay_applied ? "Yes" : "No"}</td></tr>
-        `).join("");
+      $("mobileMenu").addEventListener("click", () => setMenu(!document.body.classList.contains("nav-open")));
+      $("scrim").addEventListener("click", () => setMenu(false));
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") setMenu(false);
+      });
+      window.addEventListener("hashchange", renderRoute);
+      mobileQuery.addEventListener("change", syncRailMode);
+      if (!routes[location.hash.replace(/^#\/?/, "")]) {
+        history.replaceState(null, "", "#/overview");
       }
-
-      function renderAttribution() {
-        const groups = data.backtest.contributionGroups;
-        const names = Object.keys(groups["L1 SAA"]);
-        const max = Math.max(...names.flatMap((name) => [Math.abs(groups["L1 SAA"][name]), Math.abs(groups["Document Overlay"][name])]), .01);
-        const pivot = 45;
-        $("attributionBars").innerHTML = names.map((name) => {
-          const base = groups["L1 SAA"][name], overlay = groups["Document Overlay"][name];
-          const draw = (value, cls, top) => {
-            const width = Math.max(1, Math.abs(value) / max * 46);
-            const style = value >= 0 ? `left:${pivot}%;width:${width}%` : `left:${pivot-width}%;width:${width}%;top:${top}px`;
-            return `<div class="attrib-fill ${cls}" style="${style}"></div>`;
-          };
-          return `<div class="attrib-row"><label>${name}</label><div class="attrib-track">${draw(base,"base",2)}${draw(overlay,"overlay",10)}</div><b>${(base*100).toFixed(2)}%\n${(overlay*100).toFixed(2)}%</b></div>`;
-        }).join("");
-      }
-
-      renderMonths();
-      renderChart();
-      renderMonthlyTable();
-      renderAttribution();
+      renderRoute();
+      syncRailMode();
     })();
   </script>
 </body>

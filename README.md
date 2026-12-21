@@ -12,10 +12,13 @@ models can produce trading calls. A document can only produce a categorical
 view with a source locator, an availability timestamp, and a human review state.
 Portfolio weights are computed later by deterministic code.
 
-## Project status: complete — 15 / 15 accepted milestones
+## Current status
 
-Document Signal Lab is complete as a public-data paper-research prototype and
-interview presentation. It is not a production trading system:
+- **v1.0:** complete — 15 / 15 accepted milestones
+- **v1.1 productization:** approved; **1 / 15** complete
+
+Document Signal Lab is a public-data paper-research product prototype. It is not
+a production trading system:
 
 - a frozen set of 16 public documents from four official publishers;
 - URLs, byte counts, SHA-256 values and local-only retention rules;
@@ -53,12 +56,14 @@ extraction-accuracy, live PnL or real-money evidence.
 
 ## Presentation assets
 
-- [Research page](site/index.html)
+- [Research workspace](site/index.html)
+- [v1.0 presentation report](site/legacy-v1.html)
 - [3-minute Chinese narrative](docs/PRESENTATION_3_MIN_ZH.md)
 - [10-minute Chinese narrative](docs/PRESENTATION_10_MIN_ZH.md)
 - [5-minute English narrative](docs/PRESENTATION_5_MIN_EN.md)
 - [Presentation Q&A](docs/PRESENTATION_QA.md)
 - [Final release audit](reports/day15_final_release_audit.md)
+- [v1.1 Day 1 product shell](reports/v11_day01_product_shell.md)
 
 ## Decision question
 
@@ -117,7 +122,7 @@ docs/                        Plan, integration design and source policy
 logs/                        One accepted workday per log entry
 schemas/                     Annotation and monthly-signal JSON Schemas
 src/document_signal_lab/     Contracts, extraction, signals, overlay and L1 adapter
-site/                        Responsive presentation-ready research page
+site/                        Product shell plus preserved v1.0 report
 tests/                       Contracts, evidence, backtest, UI and release tests
 ```
 
@@ -136,6 +141,7 @@ python scripts/build_overlay_requests.py
 python scripts/run_l1_overlay_backtest.py
 python scripts/build_research_page_data.py
 python scripts/qa_research_page.py
+python scripts/qa_product_shell.py
 python scripts/final_release_qa.py
 python -m pytest -q
 ```
@@ -153,19 +159,15 @@ The existing interview training platform now includes:
 项目实战 → 03 · Document Signal Lab
 ```
 
-The menu opens this project's local presentation page. No further workday build
-is scheduled for v1.0; future work requires a new research scope, ideally
-starting with independent human annotation and a longer rolling sample.
+The menu opens this project's local research workspace.
 
-## Proposed v1.1: productization review
+## v1.1 productization
 
-The v1.0 page is a presentation artifact, not yet a product workspace. A
-pre-implementation review and proposed 15-working-day redesign plan are
-available here:
+The approved 15-working-day plan is active. Day 1 replaced the default
+presentation page with a seven-workspace product shell; the original v1.0 report
+remains available as `site/legacy-v1.html`.
 
 - [GitHub product benchmark and current-UI audit](reports/github_product_benchmark_20261218.md)
 - [v1.1 15-working-day productization plan](docs/PRODUCT_V2_15D_PLAN.md)
-
-The v1.1 plan is not approved or scheduled; no presentation UI was changed in
-the review.
+- [Day 1 GitHub reference review](reports/v11_day01_github_reference.md)
 
