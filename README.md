@@ -15,7 +15,7 @@ Portfolio weights are computed later by deterministic code.
 ## Current status
 
 - **v1.0:** complete — 15 / 15 accepted milestones
-- **v1.1 productization:** approved; **1 / 15** complete
+- **v1.1 productization:** approved; **2 / 15** complete
 
 Document Signal Lab is a public-data paper-research product prototype. It is not
 a production trading system:
@@ -64,6 +64,7 @@ extraction-accuracy, live PnL or real-money evidence.
 - [Presentation Q&A](docs/PRESENTATION_QA.md)
 - [Final release audit](reports/day15_final_release_audit.md)
 - [v1.1 Day 1 product shell](reports/v11_day01_product_shell.md)
+- [v1.1 Day 2 document library](reports/v11_day02_document_library.md)
 
 ## Decision question
 
@@ -164,10 +165,14 @@ The menu opens this project's local research workspace.
 ## v1.1 productization
 
 The approved 15-working-day plan is active. Day 1 replaced the default
-presentation page with a seven-workspace product shell; the original v1.0 report
-remains available as `site/legacy-v1.html`.
+presentation page with a seven-workspace product shell. Day 2 made the
+Documents workspace operational over all 16 frozen sources: search, combinable
+filters, sortable columns, responsive cards, URL state, empty-state recovery
+and a manifest-backed Source Inspector. The original v1.0 report remains
+available as `site/legacy-v1.html`.
 
 - [GitHub product benchmark and current-UI audit](reports/github_product_benchmark_20261218.md)
 - [v1.1 15-working-day productization plan](docs/PRODUCT_V2_15D_PLAN.md)
 - [Day 1 GitHub reference review](reports/v11_day01_github_reference.md)
+- [Day 2 GitHub reference review](reports/v11_day02_github_reference.md)
 

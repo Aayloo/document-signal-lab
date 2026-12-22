@@ -21,6 +21,44 @@ def main() -> None:
     monthly = load("data_sources/monthly_signal_table_v1.json")
     requests = load("data_sources/overlay_requests_v1.json")
     backtest = load("data_sources/backtest_integration_v1.json")
+    extraction_by_id = {
+        item["document_id"]: item for item in extraction["documents"]
+    }
+    documents = []
+    for item in manifest["documents"]:
+        extracted = extraction_by_id[item["document_id"]]
+        documents.append(
+            {
+                "document_id": item["document_id"],
+                "publisher": item["publisher"],
+                "document_family": item["document_family"],
+                "title": item["title"],
+                "publication_date": item["publication_date"],
+                "publication_year": item["publication_date"][:4],
+                "publication_timezone": item["publication_timezone"],
+                "available_at_utc": item["available_at_utc"],
+                "status": item["status"],
+                "format": item["format"],
+                "mime_type": item["mime_type"],
+                "http_status": item["http_status"],
+                "bytes": item["bytes"],
+                "sha256": item["sha256"],
+                "direct_url": item["direct_url"],
+                "landing_page": item["landing_page"],
+                "raw_redistributed": item["raw_redistributed"],
+                "rights_status": item["rights_status"],
+                "time_precision": item["time_precision"],
+                "availability_basis": item["availability_basis"],
+                "text_route": item["text_route"],
+                "has_text_layer": item["has_text_layer"],
+                "page_count": item.get("page_count"),
+                "block_count": extracted["block_count"],
+                "parser": extracted["parser"],
+                "text_chars": extracted["text_chars"],
+                "locator_coverage": extracted["locator_coverage"],
+                "extraction_status": extracted["status"],
+            }
+        )
 
     payload = {
         "meta": {
@@ -34,6 +72,7 @@ def main() -> None:
             "publishers": sorted({item["publisher"] for item in manifest["documents"]}),
             "pdf": sum(item["format"] == "pdf" for item in manifest["documents"]),
             "html": sum(item["format"] == "html" for item in manifest["documents"]),
+            "rows": documents,
         },
         "extraction": extraction["summary"],
         "evidence": evidence["summary"],

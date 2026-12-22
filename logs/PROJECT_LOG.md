@@ -787,3 +787,73 @@ On the next approved working day, execute v1.1 Day 2: build the searchable,
 sortable and filterable 16-document library with a source inspector, after
 recording the required GitHub reference review.
 
+## v1.1 Day 2 — 2026-12-22
+
+**Status:** accepted. v1.1 progress: **2 / 15**.
+
+### GitHub-first review
+
+- Inspected GitHub snapshots for `sadmann7/tablecn`,
+  `openstatusHQ/data-table-filters`, `apache/superset`,
+  `actualbudget/actual` and `openbq-org/OpenBB`.
+- Recorded stars, update dates, licenses, adopted patterns and rejected
+  patterns in `reports/v11_day02_github_reference.md` before UI edits.
+- Adopted URL-backed table state, visible sorting, atomic result counts,
+  responsive cards, row-detail inspection and actionable empty states.
+- Rejected spreadsheet editing, collaboration, natural-language/MCP filtering,
+  pagination and unused BI builder surfaces.
+- Third-party code/assets copied: **none**. Paid APIs/services/data: **0**.
+
+### 已完成
+
+- Generated all 16 manifest documents into `site/data.js`, joined to parser,
+  block-count, coverage and text-character metadata from the extraction
+  manifest.
+- Replaced the Documents placeholder with a working library:
+  - search plus publisher, format, text-route, year and status filters;
+  - sortable desktop columns and card-layout sort controls below 1180px;
+  - result count with atomic live status and clear-filter actions;
+  - shareable URL state for filters, sort, direction and selected document;
+  - pointer and keyboard row selection with focus preservation;
+  - empty state that restores all 16 rows.
+- Added a Source Inspector showing full manifest metadata, UTC availability,
+  text route, parser, block count, SHA-256, direct source URL, publisher landing
+  page, availability basis and distribution boundary.
+- Added Day 2 contract/browser tests and a separate Day 2 QA artifact without
+  changing frozen v1.0 research outputs, annotation data, signals, overlays or
+  backtest results.
+- Did not add an LLM call, chat interface or Day 3 evidence browser.
+
+### 验证结果
+
+- `python scripts/build_research_page_data.py`: passed.
+- `python -m pytest -q`: **108 tests passed**.
+- `python scripts/qa_product_shell.py`: passed.
+- Browser checks cover **1440, 1024, 768, 390, 375 and 812×375**.
+- All 16 rows reconcile with manifest/extraction metadata.
+- Search `fomc` returns 2; combined Fed + PDF + text-layer + 2026 returns 1.
+- Filter/sort/selection survive reload; a shared deep link restores its state.
+- Block-count sort works descending and ascending with `aria-sort`; narrow
+  screens use the visible sort field/direction control and verify row order.
+- Empty-state reset restores 16 rows.
+- Page horizontal overflow: **0**; browser/console errors: **0**.
+- Minimum document and source-inspector touch height: **44px** at every
+  viewport.
+- Screenshots are non-blank and match all six viewport sizes.
+
+### 未完成风险
+
+- Automated QA verifies DOM, state, geometry, accessibility attributes and
+  screenshot non-blankness; it is not a claimed human visual-design review.
+- The site is a static prototype; `site/data.js` must be rebuilt whenever the
+  source or extraction manifest changes.
+- Evidence browser/review, signal matrix, timeline, overlay studio, interactive
+  backtest, lineage, command search and presentation mode remain Days 3–14.
+
+### 下一工作日唯一动作
+
+On the next approved working day, execute v1.1 Day 3 only: after recording a
+new GitHub-first reference review, build the searchable 77-excerpt evidence
+browser with document, field, date, confidence and locator filters plus a
+quote/source inspector. Do not add chat or move into Day 4/5.
+
