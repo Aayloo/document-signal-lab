@@ -857,3 +857,86 @@ new GitHub-first reference review, build the searchable 77-excerpt evidence
 browser with document, field, date, confidence and locator filters plus a
 quote/source inspector. Do not add chat or move into Day 4/5.
 
+## v1.1 Day 3 — 2026-12-23
+
+**Status:** accepted. v1.1 progress: **3 / 15**.
+
+### GitHub-first review
+
+- Inspected GitHub snapshots for `dagster-io/dagster` (Apache-2.0),
+  `HumanSignal/label-studio` (Apache-2.0),
+  `docling-project/docling` (MIT) and
+  `AI4Finance-Foundation/FinRAG` (Apache-2.0) from the `FinRAG` search.
+- Recorded queries, stars/update dates/licenses, adopted and rejected patterns
+  in `reports/v11_day03_github_reference.md` before UI edits.
+- Adopted asset/lineage separation, task-plus-detail focus and strict locator
+  discipline.
+- Rejected FinRAG-style chat/Q&A and answer-first citations, Day 5 editing,
+  Dagster pipeline operations and new OCR/VLM extraction.
+- Third-party code/assets copied: **none**. Paid APIs/services/data: **0**.
+
+### 已完成
+
+- Generated all 77 excerpt records into `site/data.js`, joined to document,
+  manifest and extraction metadata.
+- Replaced the Evidence placeholder with a working read-only browser:
+  - quote/ID/document/block/locator search;
+  - combinable document, candidate-field, exact publication-date and linked
+    confidence filters;
+  - newest, oldest, excerpt-ID and linked-confidence sorting;
+  - atomic result count, selected-row state and empty-state reset;
+  - URL state for filters, sort and selected excerpt;
+  - pointer selection plus Enter and ArrowUp/ArrowDown keyboard navigation.
+- Added an Evidence Inspector showing the complete quote, document → excerpt →
+  block → locator → availability trace, block offsets, validation state,
+  hashes, public source link, internal document link and copy-current-link
+  action with live feedback.
+- Derived `Linked confidence` deterministically from the highest provisional
+  field confidence among candidate topics. The UI persistently states that it
+  is non-human, not an excerpt accuracy score and not independent human gold;
+  no confidence was invented.
+- Added Day 3 contract/browser tests and a separate QA artifact without
+  modifying frozen v1.0 excerpts, annotations, signals, overlays or backtests.
+- Did not add chat, answer generation, vector search, LLM calls or Day 4/5
+  comparison/editing surfaces.
+
+### 验证结果
+
+- `python scripts/build_research_page_data.py`: passed.
+- `python -m pytest -q`: **114 tests passed**.
+- `python scripts/qa_product_shell.py`: passed.
+- Browser checks cover **1440, 1024, 768, 390, 375 and 812×375**.
+- All 77 rendered quotes reconcile with the evidence catalog; each row resolves
+  to its document, block and locator.
+- Combined Fed + `rate_direction` + 2025-01-29 + high linked confidence returns
+  exactly `FED_FOMC_20250129_E04`.
+- Low-confidence filter returns **3** rows; `risk_appetite` returns **7**;
+  oldest and confidence sorting pass.
+- Reload and shared deep links restore filters, selected excerpt and inspector.
+- Keyboard Enter and ArrowDown selection pass with focus preservation.
+- Clipboard write/read confirms Copy Link equals the live filtered deep link.
+- Impossible search shows `0 of 77 excerpts`; empty-state reset restores 77.
+- Page horizontal overflow: **0**; browser/console errors: **0**.
+- Minimum browser/inspector touch height: **44px** at every viewport.
+- Documents and Evidence screenshots are non-blank and match all six viewports.
+
+### 未完成风险
+
+- Linked confidence is a derived join to the provisional field reference, not
+  excerpt-label confidence; the reference remains agent-assisted, non-human
+  and `independent_of_baseline: false`.
+- The 77 excerpts are deterministic keyword windows, not validated model
+  output. No accuracy, live PnL or Alpha claim is made.
+- QA is automated DOM/interaction/geometry/clipboard/screenshot verification,
+  not a claimed human visual-design review.
+- Field comparison matrix, manual review, timeline, overlay studio, interactive
+  backtest, lineage, command search and presentation mode remain Days 4–14.
+
+### 下一工作日唯一动作
+
+On the next approved working day, execute v1.1 Day 4 only: after recording a
+new GitHub-first reference review, build the 16×5 signal-quality matrix
+comparing deterministic baseline and provisional reference, reconcile the 24
+exact agreements, keep the non-human warning persistent and allow a cell to
+open both evidence sets. Do not add manual editing or Day 5 features.
+

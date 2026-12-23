@@ -8,13 +8,14 @@ import sys
 import time
 import urllib.request
 from pathlib import Path
+from urllib.parse import urlencode
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "tmp" / "qa-v11-day02"
+OUTPUT = ROOT / "tmp" / "qa-v11-day03"
 OUTPUT.mkdir(parents=True, exist_ok=True)
 PORT = 8771
 URL = f"http://127.0.0.1:{PORT}/site/"
@@ -309,6 +310,317 @@ def verify_document_library(page, manifest: dict, extraction: dict) -> None:
     page.goto(f"{URL}#/documents", wait_until="networkidle")
 
 
+def verify_evidence_browser(page, bundle: dict) -> None:
+    rows = bundle["evidence"]["rows"]
+    by_id = {row["excerpt_id"]: row for row in rows}
+    if len(rows) != 77 or len(by_id) != 77:
+        raise AssertionError("browser bundle does not expose 77 unique excerpts")
+
+    def search_matches(query: str) -> list[dict]:
+        tokens = query.lower().split()
+        matches = []
+        for row in rows:
+            haystack = " ".join(
+                [
+                    row["quote"],
+                    row["excerpt_id"],
+                    row["document_id"],
+                    row["publisher"],
+                    row["source_title"],
+                    row["block_id"],
+                    row["locator"],
+                    row["section_path"] or "",
+                    row["format"],
+                    row["text_route"],
+                    *row["candidate_topics"],
+                ]
+            ).lower()
+            if all(token in haystack for token in tokens):
+                matches.append(row)
+        return matches
+
+    page.goto(f"{URL}#/evidence", wait_until="networkidle")
+    page.wait_for_function(
+        "document.querySelectorAll('#evidenceList .evidence-item').length === 77"
+    )
+    initial = page.evaluate(
+        """() => [...document.querySelectorAll('#evidenceList .evidence-item')].map(item => ({
+          id: item.dataset.excerptId,
+          quote: item.querySelector('.evidence-quote').textContent.trim(),
+          topics: [...item.querySelectorAll('.topic-tag')].map(node => node.textContent.trim()),
+          confidence: item.querySelector('.confidence-tag').textContent.trim(),
+          meta: item.querySelector('.evidence-meta').textContent.replace(/\\s+/g, ' ').trim(),
+        }))"""
+    )
+    if len(initial) != 77 or {item["id"] for item in initial} != set(by_id):
+        raise AssertionError("evidence browser does not render all 77 catalog rows")
+    for item in initial:
+        expected = by_id[item["id"]]
+        if item["quote"] != expected["quote"]:
+            raise AssertionError(f"quote mismatch for {item['id']}")
+        if expected["document_id"] not in item["meta"] or expected["block_id"].split("_")[-1] not in item["meta"]:
+            raise AssertionError(f"trace metadata missing from row {item['id']}")
+        if expected["top_linked_confidence"] not in item["confidence"]:
+            raise AssertionError(f"linked confidence missing from row {item['id']}")
+    if "77 of 77 excerpts" not in page.locator("#evidenceResultStatus").inner_text():
+        raise AssertionError("initial evidence count is incorrect")
+    if page.locator("#evidenceEmpty").is_visible():
+        raise AssertionError("evidence empty state visible with 77 rows")
+    if "不代表 excerpt 分类准确率" not in page.locator(".evidence-note-band").inner_text():
+        raise AssertionError("persistent linked-confidence boundary is missing")
+
+    search_query = "assessments will take into account"
+    expected_search = search_matches(search_query)
+    page.fill("#evidenceSearch", search_query)
+    page.wait_for_timeout(20)
+    if page.locator("#evidenceList .evidence-item").count() != len(expected_search):
+        raise AssertionError("evidence quote search returned the wrong row count")
+    if current_hash_state(page).get("q") != search_query:
+        raise AssertionError("evidence search state missing from URL")
+    page.click("#evidenceClearFilters")
+    page.wait_for_timeout(20)
+    if page.locator("#evidenceList .evidence-item").count() != 77:
+        raise AssertionError("evidence clear filters did not restore 77 rows")
+
+    document_id = "FED_FOMC_20250129"
+    combined_expected = [
+        row
+        for row in rows
+        if row["document_id"] == document_id
+        and "rate_direction" in row["candidate_topics"]
+        and row["publication_date"] == "2025-01-29"
+        and row["top_linked_confidence"] == "high"
+    ]
+    if len(combined_expected) != 1:
+        raise AssertionError("QA combined-filter fixture is not unique")
+    combined_excerpt = combined_expected[0]
+    page.select_option("#evidenceDocument", document_id)
+    page.select_option("#evidenceTopic", "rate_direction")
+    page.select_option("#evidenceDate", "2025-01-29")
+    page.select_option("#evidenceConfidence", "high")
+    page.wait_for_timeout(20)
+    if page.locator("#evidenceList .evidence-item").count() != 1:
+        raise AssertionError("combined evidence filters did not return one row")
+    if (
+        page.locator("#evidenceList .evidence-item").get_attribute("data-excerpt-id")
+        != combined_excerpt["excerpt_id"]
+    ):
+        raise AssertionError("combined evidence filters returned the wrong excerpt")
+    state = current_hash_state(page)
+    if (
+        state.get("document") != document_id
+        or state.get("topic") != "rate_direction"
+        or state.get("date") != "2025-01-29"
+        or state.get("confidence") != "high"
+    ):
+        raise AssertionError(f"combined evidence filter state missing from URL: {state}")
+    page.reload(wait_until="networkidle")
+    page.wait_for_function(
+        "document.querySelectorAll('#evidenceList .evidence-item').length === 1"
+    )
+    restored_controls = page.evaluate(
+        """() => ({
+          document: document.querySelector('#evidenceDocument').value,
+          topic: document.querySelector('#evidenceTopic').value,
+          date: document.querySelector('#evidenceDate').value,
+          confidence: document.querySelector('#evidenceConfidence').value,
+        })"""
+    )
+    if restored_controls != {
+        "document": document_id,
+        "topic": "rate_direction",
+        "date": "2025-01-29",
+        "confidence": "high",
+    }:
+        raise AssertionError(f"reload did not restore evidence filters: {restored_controls}")
+
+    page.locator("#evidenceList .evidence-select").first.click()
+    page.wait_for_timeout(25)
+    if current_hash_state(page).get("excerpt") != combined_excerpt["excerpt_id"]:
+        raise AssertionError("selected excerpt missing from URL")
+    if (
+        page.locator("#evidenceInspector").is_hidden()
+        or page.locator("#sourceInspector").is_visible()
+        or page.locator("#contextSections").is_visible()
+        or page.locator("#inspectorTitle").text_content() != "Evidence inspector"
+    ):
+        raise AssertionError("evidence inspector visibility state failed")
+    inspector_text = page.locator("#evidenceInspector").inner_text()
+    for expected_text in (
+        combined_excerpt["excerpt_id"],
+        combined_excerpt["quote"],
+        combined_excerpt["document_id"],
+        combined_excerpt["source_title"],
+        combined_excerpt["block_id"],
+        combined_excerpt["locator"],
+        combined_excerpt["quote_sha256"],
+        combined_excerpt["document_sha256"],
+        "candidate_unreviewed",
+        "not_started_day4_scope",
+        "Rate direction · high",
+    ):
+        if expected_text not in inspector_text:
+            raise AssertionError(f"evidence inspector missing: {expected_text}")
+    source_link = page.locator("#evidenceInspector .inspector-actions a").first.get_attribute(
+        "href"
+    )
+    if source_link != combined_excerpt["source_url"]:
+        raise AssertionError("evidence inspector source URL mismatch")
+    internal_doc_link = page.locator("#evidenceInspector .inspector-actions a").nth(
+        1
+    ).get_attribute("href")
+    if internal_doc_link != f"#/documents?doc={document_id}":
+        raise AssertionError("evidence inspector document deep link mismatch")
+
+    page.click("#evidenceCopyLink")
+    page.wait_for_function(
+        "document.querySelector('#evidenceCopyStatus').textContent.includes('已复制')"
+    )
+    copied_link = page.evaluate("navigator.clipboard.readText()")
+    if copied_link != page.evaluate("location.href"):
+        raise AssertionError("copy evidence link did not copy the current deep link")
+    page.reload(wait_until="networkidle")
+    page.wait_for_function(
+        "document.querySelector('#evidenceInspector').hidden === false"
+    )
+    if (
+        page.locator("#evidenceDocument").input_value() != document_id
+        or page.locator("#evidenceTopic").input_value() != "rate_direction"
+        or page.locator("#evidenceConfidence").input_value() != "high"
+        or current_hash_state(page).get("excerpt") != combined_excerpt["excerpt_id"]
+    ):
+        raise AssertionError("selected excerpt did not survive reload")
+
+    page.click("#evidenceClearFilters")
+    page.wait_for_timeout(20)
+    if page.locator("#evidenceList .evidence-item").count() != 77:
+        raise AssertionError("clear evidence filters did not restore full catalog")
+
+    page.select_option("#evidenceConfidence", "low")
+    page.wait_for_timeout(20)
+    low_expected = [row for row in rows if row["top_linked_confidence"] == "low"]
+    if page.locator("#evidenceList .evidence-item").count() != len(low_expected):
+        raise AssertionError("low linked-confidence filter count failed")
+    page.click("#evidenceClearFilters")
+    page.wait_for_timeout(20)
+
+    page.select_option("#evidenceTopic", "risk_appetite")
+    page.wait_for_timeout(20)
+    risk_expected = [row for row in rows if "risk_appetite" in row["candidate_topics"]]
+    if page.locator("#evidenceList .evidence-item").count() != len(risk_expected):
+        raise AssertionError("candidate-field filter count failed")
+    page.click("#evidenceClearFilters")
+    page.wait_for_timeout(20)
+
+    page.select_option("#evidenceDate", "2026-11-18")
+    page.wait_for_timeout(20)
+    date_expected = [row for row in rows if row["publication_date"] == "2026-11-18"]
+    if page.locator("#evidenceList .evidence-item").count() != len(date_expected):
+        raise AssertionError("publication-date filter count failed")
+    page.click("#evidenceClearFilters")
+    page.wait_for_timeout(20)
+
+    page.select_option("#evidenceSort", "oldest")
+    page.wait_for_timeout(20)
+    oldest_dates = page.evaluate(
+        """() => [...document.querySelectorAll('#evidenceList .evidence-item')]
+          .map(item => item.querySelector('.evidence-meta').textContent.match(/\\d{4}-\\d{2}-\\d{2}/)?.[0] || '')"""
+    )
+    if oldest_dates != sorted(oldest_dates) or current_hash_state(page).get("sort") != "oldest":
+        raise AssertionError("evidence oldest-first sort failed")
+    page.select_option("#evidenceSort", "confidence")
+    page.wait_for_timeout(20)
+    confidence_classes = page.evaluate(
+        """() => [...document.querySelectorAll('#evidenceList .evidence-item .confidence-tag')]
+          .map(node => [...node.classList].find(name => ['high','medium','low'].includes(name)))"""
+    )
+    rank = {"high": 3, "medium": 2, "low": 1}
+    ranks = [rank[value] for value in confidence_classes]
+    if ranks != sorted(ranks, reverse=True):
+        raise AssertionError("evidence linked-confidence sort failed")
+    page.goto(f"{URL}#/evidence", wait_until="networkidle")
+    page.wait_for_function(
+        "document.querySelectorAll('#evidenceList .evidence-item').length === 77"
+    )
+
+    page.fill("#evidenceSearch", "zzzz-no-evidence")
+    page.wait_for_timeout(20)
+    if (
+        page.locator("#evidenceList .evidence-item").count() != 0
+        or page.locator("#evidenceList").is_visible()
+        or page.locator("#evidenceEmpty").is_hidden()
+    ):
+        raise AssertionError("evidence empty state did not replace the list")
+    if "0 of 77 excerpts" not in page.locator("#evidenceResultStatus").inner_text():
+        raise AssertionError("zero-result evidence count is incorrect")
+    page.click("#evidenceEmptyClear")
+    page.wait_for_timeout(20)
+    if (
+        page.locator("#evidenceList .evidence-item").count() != 77
+        or page.locator("#evidenceList").is_hidden()
+        or page.locator("#evidenceEmpty").is_visible()
+    ):
+        raise AssertionError("evidence empty-state reset action failed")
+
+    evidence_ids = page.evaluate(
+        """() => [...document.querySelectorAll('#evidenceList .evidence-select')]
+          .map(node => node.dataset.openExcerpt)"""
+    )
+    first_button = page.locator("#evidenceList .evidence-select").first
+    first_button.focus()
+    page.keyboard.press("Enter")
+    page.wait_for_timeout(20)
+    if (
+        current_hash_state(page).get("excerpt") != evidence_ids[0]
+        or page.locator("#evidenceInspector").is_hidden()
+        or page.evaluate("document.activeElement?.dataset?.openExcerpt") != evidence_ids[0]
+    ):
+        raise AssertionError("keyboard Enter selection failed for evidence")
+    page.keyboard.press("ArrowDown")
+    page.wait_for_timeout(20)
+    if (
+        current_hash_state(page).get("excerpt") != evidence_ids[1]
+        or page.evaluate("document.activeElement?.dataset?.openExcerpt") != evidence_ids[1]
+    ):
+        raise AssertionError("keyboard ArrowDown selection failed for evidence")
+
+    deep_row = next(row for row in rows if len(row["candidate_topics"]) >= 2)
+    deep_topic = deep_row["candidate_topics"][0]
+    deep_params = {
+        "document": deep_row["document_id"],
+        "topic": deep_topic,
+        "date": deep_row["publication_date"],
+        "confidence": deep_row["top_linked_confidence"],
+        "excerpt": deep_row["excerpt_id"],
+    }
+    deep_expected = [
+        row
+        for row in rows
+        if row["document_id"] == deep_params["document"]
+        and deep_topic in row["candidate_topics"]
+        and row["publication_date"] == deep_params["date"]
+        and row["top_linked_confidence"] == deep_params["confidence"]
+    ]
+    deep_link = f"{URL}#/evidence?{urlencode(deep_params)}"
+    page.goto(deep_link, wait_until="networkidle")
+    page.wait_for_function(
+        f"document.querySelectorAll('#evidenceList .evidence-item').length === {len(deep_expected)}"
+    )
+    if (
+        page.locator("#evidenceDocument").input_value() != deep_params["document"]
+        or page.locator("#evidenceTopic").input_value() != deep_topic
+        or page.locator("#evidenceDate").input_value() != deep_params["date"]
+        or page.locator("#evidenceConfidence").input_value() != deep_params["confidence"]
+        or page.locator("#evidenceInspector").is_hidden()
+        or page.locator("#evidenceList .evidence-item.selected").get_attribute(
+            "data-excerpt-id"
+        )
+        != deep_params["excerpt"]
+    ):
+        raise AssertionError("shared evidence deep link did not restore state")
+    page.goto(f"{URL}#/evidence", wait_until="networkidle")
+
+
 def main() -> None:
     manifest = json.loads(
         (ROOT / "data_sources" / "manifest.json").read_text(encoding="utf-8")
@@ -317,6 +629,10 @@ def main() -> None:
         (ROOT / "data_sources" / "text_extraction_manifest.json").read_text(
             encoding="utf-8"
         )
+    )
+    bundle_text = (ROOT / "site" / "data.js").read_text(encoding="utf-8")
+    bundle = json.loads(
+        bundle_text[len("window.DSL_DATA = ") :].strip().removesuffix(";")
     )
     server = subprocess.Popen(
         [sys.executable, "-m", "http.server", str(PORT), "--bind", "127.0.0.1"],
@@ -338,7 +654,11 @@ def main() -> None:
                 ("mobile-small", 375, 812),
                 ("mobile-landscape", 812, 375),
             ):
-                page = browser.new_page(viewport={"width": width, "height": height})
+                context = browser.new_context(
+                    viewport={"width": width, "height": height},
+                    permissions=["clipboard-read", "clipboard-write"],
+                )
+                page = context.new_page()
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.on(
                     "console",
@@ -450,6 +770,7 @@ def main() -> None:
 
                 if name == "desktop":
                     verify_document_library(page, manifest, extraction)
+                    verify_evidence_browser(page, bundle)
 
                 page.goto(f"{URL}#/documents", wait_until="networkidle")
                 direct_title = page.locator("#workspaceTitle").inner_text()
@@ -564,6 +885,96 @@ def main() -> None:
                     )
                 if selected_metrics["scrollWidth"] > selected_metrics["clientWidth"] + 1:
                     raise AssertionError(f"{name}: selected library horizontal overflow")
+                document_screenshot = OUTPUT / f"{name}-documents.png"
+                page.screenshot(path=str(document_screenshot), full_page=False)
+                with Image.open(document_screenshot) as image:
+                    document_non_blank = any(
+                        low != high for low, high in image.convert("RGB").getextrema()
+                    )
+                    document_screenshot_size = list(image.size)
+                    if (
+                        document_screenshot_size != [width, height]
+                        or not document_non_blank
+                    ):
+                        raise AssertionError(f"{name}: invalid document screenshot")
+
+                page.goto(f"{URL}#/evidence", wait_until="networkidle")
+                page.wait_for_function(
+                    "document.querySelectorAll('#evidenceList .evidence-item').length === 77"
+                )
+                evidence_metrics = page.evaluate(
+                    """() => {
+                      const visible = nodes => [...nodes].filter(node => {
+                        const rect = node.getBoundingClientRect();
+                        const style = getComputedStyle(node);
+                        return rect.width > 1 && rect.height > 1 && style.visibility !== 'hidden';
+                      });
+                      const rows = document.querySelectorAll('#evidenceList .evidence-item');
+                      const controls = visible(document.querySelectorAll(
+                        '#view-evidence button,#view-evidence input,#view-evidence select,' +
+                        '#contextInspector a,#contextInspector button'
+                      ));
+                      return {
+                        rowCount: rows.length,
+                        listHidden: document.querySelector('#evidenceList').hidden,
+                        emptyHidden: document.querySelector('#evidenceEmpty').hidden,
+                        minTouchHeight: Math.min(...controls.map(node => node.getBoundingClientRect().height)),
+                        scrollWidth: document.documentElement.scrollWidth,
+                        clientWidth: document.documentElement.clientWidth,
+                      };
+                    }"""
+                )
+                if (
+                    evidence_metrics["rowCount"] != 77
+                    or evidence_metrics["listHidden"]
+                    or not evidence_metrics["emptyHidden"]
+                    or evidence_metrics["minTouchHeight"] < 43.5
+                ):
+                    raise AssertionError(f"{name}: evidence browser metrics failed {evidence_metrics}")
+                if evidence_metrics["scrollWidth"] > evidence_metrics["clientWidth"] + 1:
+                    raise AssertionError(f"{name}: evidence browser horizontal overflow")
+
+                page.locator("#evidenceList .evidence-select").first.click()
+                page.wait_for_timeout(25)
+                evidence_selected = page.evaluate(
+                    """() => {
+                      const visible = nodes => [...nodes].filter(node => {
+                        const rect = node.getBoundingClientRect();
+                        const style = getComputedStyle(node);
+                        return rect.width > 1 && rect.height > 1 && style.visibility !== 'hidden';
+                      });
+                      const inspector = document.querySelector('#evidenceInspector');
+                      const controls = visible(document.querySelectorAll(
+                        '#evidenceInspector a,#evidenceInspector button'
+                      ));
+                      return {
+                        selectedRows: document.querySelectorAll('#evidenceList .evidence-item.selected').length,
+                        inspectorVisible: !inspector.hidden && inspector.getBoundingClientRect().height > 1,
+                        sourceHidden: document.querySelector('#sourceInspector').hidden,
+                        contextHidden: document.querySelector('#contextSections').hidden,
+                        inspectorControls: controls.length,
+                        minTouchHeight: controls.length
+                          ? Math.min(...controls.map(node => node.getBoundingClientRect().height))
+                          : 0,
+                        scrollWidth: document.documentElement.scrollWidth,
+                        clientWidth: document.documentElement.clientWidth,
+                      };
+                    }"""
+                )
+                if (
+                    evidence_selected["selectedRows"] != 1
+                    or not evidence_selected["inspectorVisible"]
+                    or not evidence_selected["sourceHidden"]
+                    or not evidence_selected["contextHidden"]
+                    or evidence_selected["inspectorControls"] < 3
+                    or evidence_selected["minTouchHeight"] < 43.5
+                ):
+                    raise AssertionError(
+                        f"{name}: selected evidence inspector failed {evidence_selected}"
+                    )
+                if evidence_selected["scrollWidth"] > evidence_selected["clientWidth"] + 1:
+                    raise AssertionError(f"{name}: selected evidence horizontal overflow")
+
                 screenshot = OUTPUT / f"{name}.png"
                 page.screenshot(path=str(screenshot), full_page=False)
                 with Image.open(screenshot) as image:
@@ -572,7 +983,7 @@ def main() -> None:
                     )
                     screenshot_size = list(image.size)
                     if screenshot_size != [width, height] or not non_blank:
-                        raise AssertionError(f"{name}: invalid screenshot")
+                        raise AssertionError(f"{name}: invalid evidence screenshot")
                 reports.append(
                     {
                         "viewport": name,
@@ -590,11 +1001,19 @@ def main() -> None:
                         "documentMinTouchHeight": doc_metrics["minTouchHeight"],
                         "sourceMinTouchHeight": selected_metrics["sourceMinTouchHeight"],
                         "sourceInspectorVisible": selected_metrics["sourceVisible"],
+                        "documentScreenshot": document_screenshot_size,
+                        "documentScreenshotNonBlank": document_non_blank,
+                        "evidenceRows": evidence_metrics["rowCount"],
+                        "evidenceMinTouchHeight": evidence_metrics["minTouchHeight"],
+                        "evidenceInspectorVisible": evidence_selected["inspectorVisible"],
+                        "evidenceInspectorControls": evidence_selected["inspectorControls"],
+                        "evidenceInspectorMinTouchHeight": evidence_selected["minTouchHeight"],
                         "screenshot": screenshot_size,
                         "nonBlank": non_blank,
                     }
                 )
                 page.close()
+                context.close()
             browser.close()
     finally:
         server.terminate()
@@ -605,7 +1024,7 @@ def main() -> None:
     if errors:
         raise AssertionError(f"Browser errors: {errors}")
     payload = {"status": "pass", "reports": reports}
-    (ROOT / "reports" / "v11_day02_document_library_qa.json").write_text(
+    (ROOT / "reports" / "v11_day03_evidence_browser_qa.json").write_text(
         json.dumps(payload, indent=2) + "\n",
         encoding="utf-8",
     )

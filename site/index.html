@@ -146,6 +146,42 @@
     .source-meta .inspector-value b{text-align:right;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
     .source-hash{margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--copy);font:600 9px/1.45 var(--mono);overflow-wrap:anywhere}
     .source-basis{margin:0;color:var(--copy);font-size:10px;line-height:1.5}
+    .evidence-note-band{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;padding:11px 13px;border:1px solid #d8c7ab;border-left:3px solid var(--amber);border-radius:7px;background:#fbf4e8;color:#684719;font-size:11px;line-height:1.5}
+    .evidence-note-band svg{flex:0 0 auto;width:18px;height:18px;margin-top:1px;stroke:var(--amber);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .evidence-note-band strong{color:#563912}
+    .evidence-list{display:grid;background:#fff}
+    .evidence-item{border-bottom:1px solid var(--surface-3);transition:background 140ms ease}
+    .evidence-item:last-child{border-bottom:0}
+    .evidence-item:hover{background:#f7faf8}
+    .evidence-item.selected{background:#edf6f2;box-shadow:inset 3px 0 0 var(--brand)}
+    .evidence-select{display:block;width:100%;min-height:76px;padding:14px 15px;border:0;background:transparent;color:var(--ink);text-align:left}
+    .evidence-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .topic-tags,.confidence-row{display:flex;gap:5px;flex-wrap:wrap}
+    .topic-tag,.confidence-tag{display:inline-flex;align-items:center;padding:3px 6px;border-radius:4px;font:700 9px var(--mono);white-space:nowrap}
+    .topic-tag{background:var(--blue-soft);color:var(--blue);text-transform:capitalize}
+    .confidence-tag{background:var(--surface-3);color:var(--copy)}
+    .confidence-tag.high{background:var(--brand-soft);color:var(--brand)}
+    .confidence-tag.medium{background:var(--amber-soft);color:var(--amber)}
+    .confidence-tag.low{background:var(--red-soft);color:var(--red)}
+    .evidence-quote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:var(--ink);font:500 13px/1.55 var(--serif);overflow-wrap:anywhere}
+    .evidence-meta{display:flex;flex-wrap:wrap;gap:5px 11px;margin-top:9px;color:var(--muted);font:650 9px var(--mono)}
+    .evidence-meta .meta-strong{color:var(--copy)}
+    .evidence-quote-full{margin:0 0 12px;padding:12px;border-left:3px solid var(--blue);border-radius:0 6px 6px 0;background:#fff;color:var(--ink);font:500 13px/1.6 var(--serif);overflow-wrap:anywhere}
+    .inspector-actions{display:grid;gap:7px;margin:0 0 6px}
+    .inspector-actions .btn{justify-content:space-between;width:100%;min-height:44px}
+    .inspector-actions .btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .copy-status{min-height:18px;margin:2px 0 0;color:var(--brand);font-size:10px;font-weight:700}
+    .copy-status.error{color:var(--red)}
+    .confidence-explain{margin:7px 0 0;color:var(--copy);font-size:10px;line-height:1.5}
+    .trace-chain{display:grid;gap:0}
+    .trace-step{position:relative;display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;padding:0 0 12px}
+    .trace-step:last-child{padding-bottom:0}
+    .trace-step:not(:last-child)::before{content:"";position:absolute;left:8px;top:11px;bottom:-1px;width:1px;background:var(--line)}
+    .trace-dot{display:grid;place-items:center;width:17px;height:17px;border:1px solid var(--line-strong);border-radius:50%;background:#fff;color:var(--muted);font:700 8px var(--mono)}
+    .trace-content{min-width:0}
+    .trace-content small{display:block;color:var(--muted);font:700 8px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+    .trace-content b{display:block;margin-top:2px;color:var(--ink);font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+    .trace-content code{display:block;margin-top:2px;color:var(--copy);font:600 9px/1.45 var(--mono);overflow-wrap:anywhere;white-space:normal}
     .two-col{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:12px;margin-top:12px}
     .decision-band{padding:18px;border:1px solid #b9d1c7;border-radius:8px;background:linear-gradient(110deg,#eff7f3,#fff)}
     .decision-band .eyebrow{color:var(--brand);font:700 9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
@@ -330,10 +366,10 @@
           </div>
           <div class="two-col">
             <article class="panel">
-              <div class="panel-head"><div><h2>Workspace map</h2><p>从当前 Shell 进入各研究工作区</p></div><span class="status-pill">v1.1 Day 2</span></div>
+              <div class="panel-head"><div><h2>Workspace map</h2><p>从当前 Shell 进入各研究工作区</p></div><span class="status-pill">v1.1 Day 3</span></div>
               <div class="panel-body workspace-map">
                 <a class="workspace-card" href="#/documents"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4"/></svg></span><span><strong>Documents</strong><small>Search, filter and inspect 16 frozen sources</small></span><span class="build-tag done">Live</span></a>
-                <a class="workspace-card" href="#/evidence"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5"/></svg></span><span><strong>Evidence & Review</strong><small>77 excerpts · 80 field comparisons</small></span><span class="build-tag">Day 3</span></a>
+                <a class="workspace-card" href="#/evidence"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5"/></svg></span><span><strong>Evidence & Review</strong><small>Search 77 locator-backed excerpts</small></span><span class="build-tag done">Live</span></a>
                 <a class="workspace-card" href="#/signals"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 18V6M4 18h16M8 14l3-4 3 2 4-6"/></svg></span><span><strong>Signals</strong><small>23-month availability-aware timeline</small></span><span class="build-tag">Day 6</span></a>
                 <a class="workspace-card" href="#/overlay"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 17h14M8 4v6M16 14v6"/></svg></span><span><strong>Overlay</strong><small>9 active and 4 no-change requests</small></span><span class="build-tag">Day 7</span></a>
                 <a class="workspace-card" href="#/backtest"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-5 3 2 3-6"/></svg></span><span><strong>Backtest & Attribution</strong><small>Costed SAA comparison and contribution bridges</small></span><span class="build-tag">Day 8</span></a>
@@ -430,25 +466,58 @@
         </section>
 
         <section class="view" id="view-evidence" hidden>
-          <div class="grid metrics">
-            <article class="metric"><span>Excerpts</span><strong>77</strong><small>All locator-backed</small></article>
-            <article class="metric"><span>Field records</span><strong>80</strong><small>16 documents × 5 fields</small></article>
-            <article class="metric warning"><span>Exact agreement</span><strong>24 / 80</strong><small>Not human accuracy</small></article>
-            <article class="metric"><span>High-confidence match</span><strong>2 / 25</strong><small>Reference high confidence</small></article>
+          <div class="grid metrics library-summary">
+            <article class="metric"><span>Excerpts</span><strong>77</strong><small>Frozen candidate pool</small></article>
+            <article class="metric"><span>Documents covered</span><strong>16</strong><small>Every source has candidates</small></article>
+            <article class="metric warning"><span>Linked high confidence</span><strong>41</strong><small>Provisional field confidence · non-human</small></article>
+            <article class="metric"><span>Locator coverage</span><strong>100%</strong><small>Every excerpt maps to a block</small></article>
           </div>
-          <div class="two-col">
-            <article class="panel">
-              <div class="panel-head"><div><h2>Field agreement preview</h2><p>Available evidence summary from the frozen v1.0 artifact</p></div><span class="status-pill">Read-only</span></div>
-              <div class="panel-body field-bars">
-                <div class="field-row"><span>Market stance</span><div class="track"><div class="fill" style="width:12.5%;background:var(--red)"></div></div><b>2 / 16</b></div>
-                <div class="field-row"><span>Inflation focus</span><div class="track"><div class="fill" style="width:25%"></div></div><b>4 / 16</b></div>
-                <div class="field-row"><span>Rate direction</span><div class="track"><div class="fill" style="width:12.5%;background:var(--red)"></div></div><b>2 / 16</b></div>
-                <div class="field-row"><span>Risk appetite</span><div class="track"><div class="fill" style="width:62.5%;background:var(--amber)"></div></div><b>10 / 16</b></div>
-                <div class="field-row"><span>Horizon</span><div class="track"><div class="fill" style="width:37.5%;background:var(--blue)"></div></div><b>6 / 16</b></div>
+          <div class="evidence-note-band" role="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3zM12 9v5M12 17.5v.1"/></svg>
+            <div><strong>Read-only evidence, not an answer generator.</strong> “关联置信度”取自候选字段在临时非人工 reference 中的最高字段置信度，只用于筛选来源线索，不代表 excerpt 分类准确率、模型精度或交易结论。</div>
+          </div>
+          <article class="panel library-panel">
+            <div class="panel-head library-head">
+              <div><h2>Evidence browser</h2><p>77 条候选摘录的 quote、locator、字段线索与来源链；点击查看完整来源检查器。</p></div>
+              <span class="result-status" id="evidenceResultStatus" role="status" aria-live="polite" aria-atomic="true">Loading evidence…</span>
+            </div>
+            <div class="library-toolbar" role="search" aria-label="筛选候选证据">
+              <div class="filter-field search">
+                <label for="evidenceSearch">搜索摘录</label>
+                <input id="evidenceSearch" type="search" placeholder="quote、ID、block、locator 或标题…" autocomplete="off">
               </div>
-            </article>
-            <aside class="panel"><div class="panel-head"><div><h2>Day 3–5 scope</h2><p>Evidence browser → review queue</p></div></div><div class="panel-body status-list"><div class="status-row"><span>Search/filter excerpts</span><b>Day 3</b></div><div class="status-row"><span>Compare baseline/reference</span><b>Day 4</b></div><div class="status-row"><span>Draft manual labels</span><b>Day 5</b></div><div class="status-row"><span>Export reviewed JSON</span><b>Day 5</b></div></div></aside>
-          </div>
+              <div class="filter-field">
+                <label for="evidenceDocument">文档</label>
+                <select id="evidenceDocument"><option value="">全部文档</option></select>
+              </div>
+              <div class="filter-field">
+                <label for="evidenceTopic">候选字段</label>
+                <select id="evidenceTopic"><option value="">全部字段</option></select>
+              </div>
+              <div class="filter-field">
+                <label for="evidenceDate">发布日期</label>
+                <select id="evidenceDate"><option value="">全部日期</option></select>
+              </div>
+              <div class="filter-field">
+                <label for="evidenceConfidence">关联置信度</label>
+                <select id="evidenceConfidence"><option value="">全部等级</option></select>
+              </div>
+              <div class="filter-field">
+                <label for="evidenceSort">排序</label>
+                <select id="evidenceSort"></select>
+              </div>
+              <button class="btn toolbar-clear" id="evidenceClearFilters" type="button">清除筛选</button>
+            </div>
+            <div class="evidence-list" id="evidenceList" aria-describedby="evidenceResultStatus"></div>
+            <div class="empty-results" id="evidenceEmpty" hidden>
+              <div>
+                <div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a7 7 0 0 1 7-7m3 1.3A7 7 0 1 1 6.3 15M8 8l8 8"/></svg></div>
+                <h3>没有匹配的候选摘录</h3>
+                <p>尝试缩短 quote 关键词，或移除文档、字段、日期和置信度筛选。证据浏览器不会生成新摘录或补造来源。</p>
+                <button class="btn dark" id="evidenceEmptyClear" type="button">清除全部筛选</button>
+              </div>
+            </div>
+          </article>
         </section>
 
         <section class="view" id="view-signals" hidden>
@@ -489,6 +558,7 @@
       <aside class="inspector" id="contextInspector" aria-label="上下文与来源检查器">
         <h2 id="inspectorTitle">Context</h2>
         <div id="sourceInspector" hidden></div>
+        <div id="evidenceInspector" hidden></div>
         <div id="contextSections">
           <div class="inspector-section">
             <h3>Workspace</h3>
@@ -571,6 +641,9 @@
         ? window.DSL_DATA.sources.rows
         : [];
       const documentById = new Map(documents.map(document => [document.document_id, document]));
+      const evidenceMeta = window.DSL_DATA?.evidence || {};
+      const excerpts = Array.isArray(evidenceMeta.rows) ? evidenceMeta.rows : [];
+      const excerptById = new Map(excerpts.map(excerpt => [excerpt.excerpt_id, excerpt]));
       const uniqueDocumentValues = key => [...new Set(documents.map(document => document[key]))].sort();
       const publisherValues = uniqueDocumentValues("publisher");
       const formatValues = uniqueDocumentValues("format");
@@ -584,6 +657,29 @@
         "Reserve Bank of Australia": "Reserve Bank of Australia"
       };
       const publisherLabel = value => publisherLabels[value] || value;
+      const evidenceFieldLabels = {
+        market_stance: "Market stance",
+        inflation_focus: "Inflation focus",
+        rate_direction: "Rate direction",
+        risk_appetite: "Risk appetite",
+        horizon: "Horizon"
+      };
+      const evidenceFieldLabel = value => evidenceFieldLabels[value] || value.replaceAll("_", " ");
+      const evidenceFieldValues = Object.keys(evidenceFieldLabels).filter(field =>
+        excerpts.some(excerpt => excerpt.candidate_topics.includes(field))
+      );
+      const evidenceDocumentValues = [...new Set(excerpts.map(excerpt => excerpt.document_id))].sort();
+      const evidenceDateValues = [...new Set(excerpts.map(excerpt => excerpt.publication_date))]
+        .sort()
+        .reverse();
+      const confidenceRank = { low: 1, medium: 2, high: 3 };
+      const evidenceSortMeta = {
+        newest: { label: "Newest first" },
+        oldest: { label: "Oldest first" },
+        id: { label: "Excerpt ID" },
+        confidence: { label: "Linked confidence" }
+      };
+      const defaultEvidenceSort = "newest";
       const formatBytes = bytes => {
         if (!Number.isFinite(bytes)) return "—";
         if (bytes < 1024) return `${bytes} B`;
@@ -721,6 +817,104 @@
         else history.replaceState(null, "", hash);
         renderRoute();
       };
+      const readEvidenceState = params => {
+        const allowed = (key, values) => {
+          const value = params.get(key) || "";
+          return values.includes(value) ? value : "";
+        };
+        const selected = params.get("excerpt") || "";
+        return {
+          q: params.get("q") || "",
+          documentId: allowed("document", evidenceDocumentValues),
+          topic: allowed("topic", evidenceFieldValues),
+          date: allowed("date", evidenceDateValues),
+          confidence: allowed("confidence", ["high", "medium", "low"]),
+          sort: evidenceSortMeta[params.get("sort")]
+            ? params.get("sort")
+            : defaultEvidenceSort,
+          excerpt: excerptById.has(selected) ? selected : ""
+        };
+      };
+      const hasEvidenceFilters = state => Boolean(
+        state.q.trim()
+        || state.documentId
+        || state.topic
+        || state.date
+        || state.confidence
+      );
+      const compareExcerpts = (a, b, sort) => {
+        if (sort === "confidence") {
+          const confidenceDifference = (
+            (confidenceRank[b.top_linked_confidence] || 0)
+            - (confidenceRank[a.top_linked_confidence] || 0)
+          );
+          if (confidenceDifference) return confidenceDifference;
+          const dateDifference = b.publication_date.localeCompare(a.publication_date);
+          if (dateDifference) return dateDifference;
+          return a.excerpt_id.localeCompare(b.excerpt_id);
+        }
+        if (sort === "oldest") {
+          const dateDifference = a.publication_date.localeCompare(b.publication_date);
+          return dateDifference || a.excerpt_id.localeCompare(b.excerpt_id);
+        }
+        if (sort === "id") return a.excerpt_id.localeCompare(b.excerpt_id);
+        const dateDifference = b.publication_date.localeCompare(a.publication_date);
+        return dateDifference || a.excerpt_id.localeCompare(b.excerpt_id);
+      };
+      const filteredExcerpts = state => {
+        const tokens = state.q.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+        return excerpts
+          .filter(excerpt => {
+            if (state.documentId && excerpt.document_id !== state.documentId) return false;
+            if (state.topic && !excerpt.candidate_topics.includes(state.topic)) return false;
+            if (state.date && excerpt.publication_date !== state.date) return false;
+            if (state.confidence && excerpt.top_linked_confidence !== state.confidence) return false;
+            const haystack = [
+              excerpt.quote,
+              excerpt.excerpt_id,
+              excerpt.document_id,
+              excerpt.publisher,
+              excerpt.source_title,
+              excerpt.block_id,
+              excerpt.locator,
+              excerpt.section_path,
+              excerpt.format,
+              excerpt.text_route,
+              ...excerpt.candidate_topics,
+              ...excerpt.candidate_topics.map(evidenceFieldLabel)
+            ].join(" ").toLocaleLowerCase();
+            return tokens.every(token => haystack.includes(token));
+          })
+          .sort((a, b) => compareExcerpts(a, b, state.sort));
+      };
+      const buildEvidenceHash = state => {
+        const params = new URLSearchParams();
+        if (state.q.trim()) params.set("q", state.q);
+        if (state.documentId) params.set("document", state.documentId);
+        if (state.topic) params.set("topic", state.topic);
+        if (state.date) params.set("date", state.date);
+        if (state.confidence) params.set("confidence", state.confidence);
+        if (state.sort !== defaultEvidenceSort) params.set("sort", state.sort);
+        if (state.excerpt && excerptById.has(state.excerpt)) {
+          params.set("excerpt", state.excerpt);
+        }
+        const query = params.toString();
+        return `#/evidence${query ? `?${query}` : ""}`;
+      };
+      const writeEvidenceState = (patch, { push = false } = {}) => {
+        const current = readEvidenceState(parseHash().params);
+        const next = { ...current, ...patch };
+        if (
+          next.excerpt
+          && !filteredExcerpts(next).some(excerpt => excerpt.excerpt_id === next.excerpt)
+        ) {
+          next.excerpt = "";
+        }
+        const hash = buildEvidenceHash(next);
+        if (push) history.pushState(null, "", hash);
+        else history.replaceState(null, "", hash);
+        renderRoute();
+      };
       function setMenu(open) {
         document.body.classList.toggle("nav-open", open);
         $("mobileMenu").setAttribute("aria-expanded", String(open));
@@ -761,7 +955,39 @@
           sortSelect.append(option);
         });
       }
+      function populateEvidenceControls() {
+        const appendOptions = (id, values, labeler = value => value) => {
+          const select = $(id);
+          values.forEach(value => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = labeler(value);
+            select.append(option);
+          });
+        };
+        appendOptions("evidenceDocument", evidenceDocumentValues, value => {
+          const record = documentById.get(value);
+          const title = record?.title || value;
+          const shortTitle = title.length > 48 ? `${title.slice(0, 45)}…` : title;
+          return `${value} · ${shortTitle}`;
+        });
+        appendOptions("evidenceTopic", evidenceFieldValues, evidenceFieldLabel);
+        appendOptions("evidenceDate", evidenceDateValues);
+        appendOptions("evidenceConfidence", ["high", "medium", "low"], value =>
+          `${value.charAt(0).toUpperCase()}${value.slice(1)} · linked field`
+        );
+        appendOptions("evidenceSort", Object.keys(evidenceSortMeta), value =>
+          evidenceSortMeta[value].label
+        );
+      }
       function hideSourceInspector() {
+        $("sourceInspector").hidden = true;
+        $("evidenceInspector").hidden = true;
+        $("contextSections").hidden = false;
+        $("inspectorTitle").textContent = "Context";
+      }
+      function hideEvidenceInspector() {
+        $("evidenceInspector").hidden = true;
         $("sourceInspector").hidden = true;
         $("contextSections").hidden = false;
         $("inspectorTitle").textContent = "Context";
@@ -825,6 +1051,7 @@
             <div class="note">仅登记公开来源与提取路线；第三方原文及原始市场数据不由本项目再分发。此检查器不生成买卖结论。</div>
           </div>
         `;
+        $("evidenceInspector").hidden = true;
         $("sourceInspector").hidden = false;
         $("contextSections").hidden = true;
         $("inspectorTitle").textContent = "Source inspector";
@@ -895,6 +1122,139 @@
         $("documentEmpty").hidden = filtered.length !== 0;
         renderSourceInspector(state.doc ? documentById.get(state.doc) : null);
       }
+      function renderEvidenceInspector(excerpt) {
+        if (!excerpt) {
+          hideEvidenceInspector();
+          return;
+        }
+        const available = excerpt.available_at_utc
+          .replace("T", " ")
+          .replace(/:00Z$/, " UTC")
+          .replace(/Z$/, " UTC");
+        const confidenceTags = excerpt.linked_confidence.length
+          ? excerpt.linked_confidence.map(item => `
+              <span class="confidence-tag ${esc(item.linked_confidence)}">${esc(evidenceFieldLabel(item.field))} · ${esc(item.linked_confidence)}</span>
+            `).join("")
+          : `<span class="confidence-tag">unscored</span>`;
+        const reference = evidenceMeta.referenceProvenance || {};
+        const location = excerpt.page
+          ? `Page ${excerpt.page}`
+          : (excerpt.section_path || "Section not recorded");
+        $("evidenceInspector").innerHTML = `
+          <div class="source-kicker">
+            <span class="format-tag ${esc(excerpt.format)}">${esc(excerpt.format.toUpperCase())}</span>
+            <span>${esc(excerpt.text_route)}</span>
+          </div>
+          <h3 class="source-title">${esc(excerpt.excerpt_id)}</h3>
+          <p class="source-id">${esc(excerpt.document_id)} · ${esc(excerpt.source_title)}</p>
+          <blockquote class="evidence-quote-full">${esc(excerpt.quote)}</blockquote>
+          <div class="inspector-actions">
+            <button class="btn dark" id="evidenceCopyLink" type="button" data-copy-evidence><span>复制当前证据链接</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </div>
+          <p class="copy-status" id="evidenceCopyStatus" role="status" aria-live="polite"></p>
+          <div class="inspector-actions">
+            <a class="btn" href="${esc(excerpt.source_url)}" target="_blank" rel="noopener"><span>打开公开原文</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></a>
+            <a class="btn" href="#/documents?doc=${encodeURIComponent(excerpt.document_id)}"><span>查看文档来源</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6M9 17h5"/></svg></a>
+          </div>
+          <div class="inspector-section">
+            <h3>Linked confidence</h3>
+            <div class="confidence-row">${confidenceTags}</div>
+            <p class="confidence-explain">${esc(evidenceMeta.confidenceBasis)}</p>
+          </div>
+          <div class="inspector-section">
+            <h3>Evidence trace</h3>
+            <div class="trace-chain">
+              <div class="trace-step"><span class="trace-dot">1</span><div class="trace-content"><small>Excerpt</small><b>${esc(excerpt.excerpt_id)}</b><code>${esc(excerpt.block_char_start)}–${esc(excerpt.block_char_end)} block offsets · ${esc(excerpt.quote_chars)} quote chars</code></div></div>
+              <div class="trace-step"><span class="trace-dot">2</span><div class="trace-content"><small>Document</small><b>${esc(excerpt.source_title)}</b><code>${esc(excerpt.document_id)} · ${esc(publisherLabel(excerpt.publisher))}</code></div></div>
+              <div class="trace-step"><span class="trace-dot">3</span><div class="trace-content"><small>Block</small><b>${esc(excerpt.block_id)}</b><code>${esc(location)}</code></div></div>
+              <div class="trace-step"><span class="trace-dot">4</span><div class="trace-content"><small>Locator</small><code>${esc(excerpt.locator)}</code></div></div>
+              <div class="trace-step"><span class="trace-dot">5</span><div class="trace-content"><small>Availability</small><b>${esc(available)}</b><code>Published ${esc(excerpt.publication_date)}</code></div></div>
+            </div>
+          </div>
+          <div class="inspector-section source-meta">
+            <h3>Validation state</h3>
+            <div class="inspector-value"><span>Human review</span><b>${esc(excerpt.human_review_status)}</b></div>
+            <div class="inspector-value"><span>Classification</span><b>${esc(excerpt.classification_status)}</b></div>
+            <div class="inspector-value"><span>Direct trade instruction</span><b>${excerpt.direct_trade_instruction ? "Yes" : "No"}</b></div>
+            <div class="inspector-value"><span>Selection method</span><b>${esc(excerpt.selection_method)}</b></div>
+            <div class="inspector-value"><span>Parser</span><b>${esc(excerpt.parser)}</b></div>
+            <div class="inspector-value"><span>Extraction</span><b>${esc(excerpt.extraction_status)}</b></div>
+            <div class="inspector-value"><span>Reference status</span><b>${esc(reference.status || "provisional non-human")}</b></div>
+          </div>
+          <div class="inspector-section">
+            <h3>Hashes</h3>
+            <div class="source-hash">Quote · ${esc(excerpt.quote_sha256)}</div>
+            <div class="source-hash">Document · ${esc(excerpt.document_sha256)}</div>
+          </div>
+          <div class="inspector-section">
+            <h3>Boundary</h3>
+            <div class="note">候选摘录是确定性关键词窗口，不是已分类标签。关联置信度来自临时非人工 reference，不能表述为 excerpt 准确率、独立人工 gold、买卖建议或 Alpha。</div>
+          </div>
+        `;
+        $("sourceInspector").hidden = true;
+        $("evidenceInspector").hidden = false;
+        $("contextSections").hidden = true;
+        $("inspectorTitle").textContent = "Evidence inspector";
+      }
+      function renderEvidenceView(state) {
+        const controlState = {
+          evidenceSearch: state.q,
+          evidenceDocument: state.documentId,
+          evidenceTopic: state.topic,
+          evidenceDate: state.date,
+          evidenceConfidence: state.confidence,
+          evidenceSort: state.sort
+        };
+        Object.entries(controlState).forEach(([id, value]) => {
+          const control = $(id);
+          if (control.value !== value) control.value = value;
+        });
+        const filtered = filteredExcerpts(state);
+        if (
+          state.excerpt
+          && !filtered.some(excerpt => excerpt.excerpt_id === state.excerpt)
+        ) {
+          const currentParams = parseHash().params;
+          currentParams.delete("excerpt");
+          const query = currentParams.toString();
+          history.replaceState(null, "", `#/evidence${query ? `?${query}` : ""}`);
+          state.excerpt = "";
+        }
+        $("evidenceResultStatus").textContent = `${filtered.length} of ${excerpts.length} excerpts · ${evidenceSortMeta[state.sort].label}`;
+        $("evidenceClearFilters").disabled = !hasEvidenceFilters(state);
+        $("evidenceList").innerHTML = filtered.map(excerpt => {
+          const selected = excerpt.excerpt_id === state.excerpt;
+          const confidence = excerpt.top_linked_confidence;
+          const shortBlock = excerpt.block_id.startsWith(`${excerpt.document_id}_`)
+            ? excerpt.block_id.slice(excerpt.document_id.length + 1)
+            : excerpt.block_id;
+          const topics = excerpt.candidate_topics.map(topic =>
+            `<span class="topic-tag">${esc(evidenceFieldLabel(topic))}</span>`
+          ).join("");
+          return `
+            <article class="evidence-item ${selected ? "selected" : ""}" data-excerpt-id="${esc(excerpt.excerpt_id)}">
+              <button class="evidence-select" type="button" data-open-excerpt="${esc(excerpt.excerpt_id)}" aria-pressed="${selected}" aria-label="查看候选证据 ${esc(excerpt.excerpt_id)}">
+                <span class="evidence-row-top">
+                  <span class="topic-tags">${topics}</span>
+                  <span class="confidence-row"><span class="confidence-tag ${esc(confidence)}">${esc(confidence)} · linked field</span></span>
+                </span>
+                <span class="evidence-quote">${esc(excerpt.quote)}</span>
+                <span class="evidence-meta">
+                  <span class="meta-strong">${esc(excerpt.excerpt_id)}</span>
+                  <span>${esc(excerpt.document_id)}</span>
+                  <span>${esc(excerpt.publication_date)}</span>
+                  <span>${esc(excerpt.format.toUpperCase())}</span>
+                  <span>${esc(shortBlock)}</span>
+                  <span>${esc(excerpt.quote_chars)} chars</span>
+                </span>
+              </button>
+            </article>
+          `;
+        }).join("");
+        $("evidenceList").hidden = filtered.length === 0;
+        $("evidenceEmpty").hidden = filtered.length !== 0;
+        renderEvidenceInspector(state.excerpt ? excerptById.get(state.excerpt) : null);
+      }
       function renderRoute() {
         const { route, params } = parseHash();
         views.forEach(view => { view.hidden = view.id !== `view-${route}`; });
@@ -909,14 +1269,66 @@
         $("inspectorMode").textContent = routes[route].title;
         $("routeState").textContent = route === "documents"
           ? "Day 2 · live library"
-          : (route === "overview" ? "Day 1–2 workspace" : "Scaffolded workspace");
+          : (
+            route === "evidence"
+              ? "Day 3 · live evidence"
+              : (route === "overview" ? "Day 1–3 workspace" : "Scaffolded workspace")
+          );
         document.title = `${routes[route].title} · Document Signal Lab`;
         if (route === "documents") {
           renderDocumentsView(readDocumentState(params));
+        } else if (route === "evidence") {
+          renderEvidenceView(readEvidenceState(params));
         } else {
           hideSourceInspector();
         }
         setMenu(false);
+      }
+      async function copyEvidenceLink() {
+        const link = location.href;
+        let copied = false;
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(link);
+            copied = true;
+          }
+        } catch {
+          copied = false;
+        }
+        if (!copied) {
+          try {
+            const field = document.createElement("textarea");
+            field.value = link;
+            field.setAttribute("readonly", "");
+            field.style.position = "fixed";
+            field.style.left = "-9999px";
+            field.style.opacity = "0";
+            document.body.append(field);
+            field.select();
+            copied = document.execCommand("copy");
+            field.remove();
+          } catch {
+            copied = false;
+          }
+        }
+        const status = $("evidenceCopyStatus");
+        if (status) {
+          status.textContent = copied
+            ? "当前筛选与摘录深链已复制。"
+            : "浏览器未允许剪贴板；请从地址栏复制当前链接。";
+          status.classList.toggle("error", !copied);
+        }
+        return copied;
+      }
+      function selectEvidence(excerptId) {
+        const state = readEvidenceState(parseHash().params);
+        if (state.excerpt !== excerptId) {
+          writeEvidenceState({ excerpt: excerptId }, { push: true });
+        }
+        const button = $("evidenceList").querySelector(
+          `[data-open-excerpt="${CSS.escape(excerptId)}"]`
+        );
+        if (button) button.focus({ preventScroll: true });
       }
       $("mobileMenu").addEventListener("click", () => setMenu(!document.body.classList.contains("nav-open")));
       $("scrim").addEventListener("click", () => setMenu(false));
@@ -982,10 +1394,56 @@
         );
         if (button) button.focus({ preventScroll: true });
       });
+      const evidenceFilterBindings = {
+        evidenceSearch: "q",
+        evidenceDocument: "documentId",
+        evidenceTopic: "topic",
+        evidenceDate: "date",
+        evidenceConfidence: "confidence"
+      };
+      Object.entries(evidenceFilterBindings).forEach(([id, key]) => {
+        $(id).addEventListener(id === "evidenceSearch" ? "input" : "change", event => {
+          writeEvidenceState({ [key]: event.target.value });
+        });
+      });
+      $("evidenceSort").addEventListener("change", event => {
+        writeEvidenceState({ sort: event.target.value }, { push: true });
+      });
+      const clearEvidenceFilters = () => {
+        writeEvidenceState({
+          q: "",
+          documentId: "",
+          topic: "",
+          date: "",
+          confidence: ""
+        });
+      };
+      $("evidenceClearFilters").addEventListener("click", clearEvidenceFilters);
+      $("evidenceEmptyClear").addEventListener("click", clearEvidenceFilters);
+      $("evidenceList").addEventListener("click", event => {
+        const button = event.target.closest(".evidence-select");
+        if (!button) return;
+        selectEvidence(button.dataset.openExcerpt);
+      });
+      $("evidenceList").addEventListener("keydown", event => {
+        if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+        const buttons = [...$("evidenceList").querySelectorAll(".evidence-select")];
+        const current = event.target.closest(".evidence-select");
+        const index = buttons.indexOf(current);
+        if (index < 0) return;
+        const next = buttons[index + (event.key === "ArrowDown" ? 1 : -1)];
+        if (!next) return;
+        event.preventDefault();
+        next.click();
+      });
+      $("evidenceInspector").addEventListener("click", event => {
+        if (event.target.closest("[data-copy-evidence]")) copyEvidenceLink();
+      });
       window.addEventListener("hashchange", renderRoute);
       window.addEventListener("popstate", renderRoute);
       mobileQuery.addEventListener("change", syncRailMode);
       populateDocumentControls();
+      populateEvidenceControls();
       const initialPath = location.hash.replace(/^#\/?/, "").split("?", 1)[0];
       if (!routes[initialPath]) {
         history.replaceState(null, "", "#/overview");

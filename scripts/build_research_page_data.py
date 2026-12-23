@@ -21,6 +21,7 @@ def main() -> None:
     monthly = load("data_sources/monthly_signal_table_v1.json")
     requests = load("data_sources/overlay_requests_v1.json")
     backtest = load("data_sources/backtest_integration_v1.json")
+    provisional_reference = load("annotations/provisional_reference_v1.json")
     extraction_by_id = {
         item["document_id"]: item for item in extraction["documents"]
     }
@@ -59,6 +60,68 @@ def main() -> None:
                 "extraction_status": extracted["status"],
             }
         )
+    documents_by_id = {item["document_id"]: item for item in documents}
+    field_confidence = {}
+    for document in provisional_reference["documents"]:
+        for field, record in document["fields"].items():
+            field_confidence[(document["document_id"], field)] = record["confidence"]
+    confidence_rank = {"low": 1, "medium": 2, "high": 3}
+    evidence_rows = []
+    confidence_counts = {"high": 0, "medium": 0, "low": 0}
+    for excerpt in evidence["excerpts"]:
+        document = documents_by_id[excerpt["document_id"]]
+        linked_confidence = []
+        for field in excerpt["candidate_topics"]:
+            confidence = field_confidence.get((excerpt["document_id"], field))
+            if confidence:
+                linked_confidence.append(
+                    {"field": field, "linked_confidence": confidence}
+                )
+        linked_confidence.sort(
+            key=lambda item: (-confidence_rank[item["linked_confidence"]], item["field"])
+        )
+        top_confidence = (
+            linked_confidence[0]["linked_confidence"]
+            if linked_confidence
+            else "unscored"
+        )
+        if top_confidence in confidence_counts:
+            confidence_counts[top_confidence] += 1
+        evidence_rows.append(
+            {
+                "excerpt_id": excerpt["excerpt_id"],
+                "document_id": excerpt["document_id"],
+                "publisher": excerpt["publisher"],
+                "source_title": excerpt["source_title"],
+                "source_url": excerpt["source_url"],
+                "publication_date": excerpt["publication_date"],
+                "publication_year": excerpt["publication_date"][:4],
+                "available_at_utc": excerpt["available_at_utc"],
+                "block_id": excerpt["block_id"],
+                "locator": excerpt["locator"],
+                "section_path": excerpt["section_path"],
+                "page": excerpt["page"],
+                "block_char_start": excerpt["block_char_start"],
+                "block_char_end": excerpt["block_char_end"],
+                "quote": excerpt["quote"],
+                "quote_chars": excerpt["quote_chars"],
+                "quote_sha256": excerpt["quote_sha256"],
+                "candidate_topics": excerpt["candidate_topics"],
+                "topic_keyword_counts": excerpt["topic_keyword_counts"],
+                "selection_method": excerpt["selection_method"],
+                "label": excerpt["label"],
+                "classification_status": excerpt["classification_status"],
+                "human_review_status": excerpt["human_review_status"],
+                "direct_trade_instruction": excerpt["direct_trade_instruction"],
+                "format": document["format"],
+                "text_route": document["text_route"],
+                "parser": document["parser"],
+                "extraction_status": document["extraction_status"],
+                "document_sha256": document["sha256"],
+                "linked_confidence": linked_confidence,
+                "top_linked_confidence": top_confidence,
+            }
+        )
 
     payload = {
         "meta": {
@@ -75,7 +138,27 @@ def main() -> None:
             "rows": documents,
         },
         "extraction": extraction["summary"],
-        "evidence": evidence["summary"],
+        "evidence": {
+            "summary": evidence["summary"],
+            "selection": evidence["selection"],
+            "confidenceBasis": (
+                "Top provisional field confidence among candidate topics; "
+                "not excerpt classification accuracy or independent human gold."
+            ),
+            "confidenceCounts": confidence_counts,
+            "referenceProvenance": {
+                "schemaVersion": provisional_reference["schema_version"],
+                "status": provisional_reference["status"],
+                "reviewMode": provisional_reference["review_mode"],
+                "reviewerId": provisional_reference["reviewer_id"],
+                "humanReviewed": provisional_reference["human_reviewed"],
+                "independentOfBaseline": provisional_reference[
+                    "independent_of_baseline"
+                ],
+                "intendedUse": provisional_reference["intended_use"],
+            },
+            "rows": evidence_rows,
+        },
         "quality": {
             "summary": evaluation["summary"],
             "fields": evaluation["fields"],

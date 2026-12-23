@@ -162,6 +162,6 @@ def test_day2_github_reference_records_adopt_reject_and_zero_cost():
         encoding="utf-8"
     )
     log = (PROJECT_ROOT / "logs" / "PROJECT_LOG.md").read_text(encoding="utf-8")
-    assert "**Progress:** 2 / 15" in plan
+    assert "### Day 2 — Document library" in plan
     assert "## v1.1 Day 2 — 2026-12-22" in log
     assert "v1.1 progress: **2 / 15**" in log

@@ -1,0 +1,197 @@
+{
+  "status": "pass",
+  "reports": [
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "navLinks": 7,
+      "views": 7,
+      "visibleViews": 1,
+      "minTouchHeight": 44,
+      "documentRows": 16,
+      "documentLayout": "table-row",
+      "responsiveSortControl": false,
+      "documentMinTouchHeight": 44,
+      "sourceMinTouchHeight": 44,
+      "sourceInspectorVisible": true,
+      "documentScreenshot": [
+        1440,
+        1000
+      ],
+      "documentScreenshotNonBlank": true,
+      "evidenceRows": 77,
+      "evidenceMinTouchHeight": 44,
+      "evidenceInspectorVisible": true,
+      "evidenceInspectorControls": 3,
+      "evidenceInspectorMinTouchHeight": 44,
+      "screenshot": [
+        1440,
+        1000
+      ],
+      "nonBlank": true
+    },
+    {
+      "viewport": "laptop",
+      "width": 1024,
+      "height": 900,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "navLinks": 7,
+      "views": 7,
+      "visibleViews": 1,
+      "minTouchHeight": 44,
+      "documentRows": 16,
+      "documentLayout": "block",
+      "responsiveSortControl": true,
+      "documentMinTouchHeight": 44,
+      "sourceMinTouchHeight": 44,
+      "sourceInspectorVisible": true,
+      "documentScreenshot": [
+        1024,
+        900
+      ],
+      "documentScreenshotNonBlank": true,
+      "evidenceRows": 77,
+      "evidenceMinTouchHeight": 44,
+      "evidenceInspectorVisible": true,
+      "evidenceInspectorControls": 3,
+      "evidenceInspectorMinTouchHeight": 44,
+      "screenshot": [
+        1024,
+        900
+      ],
+      "nonBlank": true
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "height": 900,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "navLinks": 7,
+      "views": 7,
+      "visibleViews": 1,
+      "minTouchHeight": 44,
+      "documentRows": 16,
+      "documentLayout": "block",
+      "responsiveSortControl": true,
+      "documentMinTouchHeight": 44,
+      "sourceMinTouchHeight": 44,
+      "sourceInspectorVisible": true,
+      "documentScreenshot": [
+        768,
+        900
+      ],
+      "documentScreenshotNonBlank": true,
+      "evidenceRows": 77,
+      "evidenceMinTouchHeight": 44,
+      "evidenceInspectorVisible": true,
+      "evidenceInspectorControls": 3,
+      "evidenceInspectorMinTouchHeight": 44,
+      "screenshot": [
+        768,
+        900
+      ],
+      "nonBlank": true
+    },
+    {
+      "viewport": "mobile-large",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "navLinks": 7,
+      "views": 7,
+      "visibleViews": 1,
+      "minTouchHeight": 44,
+      "documentRows": 16,
+      "documentLayout": "block",
+      "responsiveSortControl": true,
+      "documentMinTouchHeight": 44,
+      "sourceMinTouchHeight": 44,
+      "sourceInspectorVisible": true,
+      "documentScreenshot": [
+        390,
+        844
+      ],
+      "documentScreenshotNonBlank": true,
+      "evidenceRows": 77,
+      "evidenceMinTouchHeight": 44,
+      "evidenceInspectorVisible": true,
+      "evidenceInspectorControls": 3,
+      "evidenceInspectorMinTouchHeight": 44,
+      "screenshot": [
+        390,
+        844
+      ],
+      "nonBlank": true
+    },
+    {
+      "viewport": "mobile-small",
+      "width": 375,
+      "height": 812,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "navLinks": 7,
+      "views": 7,
+      "visibleViews": 1,
+      "minTouchHeight": 44,
+      "documentRows": 16,
+      "documentLayout": "block",
+      "responsiveSortControl": true,
+      "documentMinTouchHeight": 44,
+      "sourceMinTouchHeight": 44,
+      "sourceInspectorVisible": true,
+      "documentScreenshot": [
+        375,
+        812
+      ],
+      "documentScreenshotNonBlank": true,
+      "evidenceRows": 77,
+      "evidenceMinTouchHeight": 44,
+      "evidenceInspectorVisible": true,
+      "evidenceInspectorControls": 3,
+      "evidenceInspectorMinTouchHeight": 44,
+      "screenshot": [
+        375,
+        812
+      ],
+      "nonBlank": true
+    },
+    {
+      "viewport": "mobile-landscape",
+      "width": 812,
+      "height": 375,
+      "scrollWidth": 812,
+      "clientWidth": 812,
+      "navLinks": 7,
+      "views": 7,
+      "visibleViews": 1,
+      "minTouchHeight": 44,
+      "documentRows": 16,
+      "documentLayout": "block",
+      "responsiveSortControl": true,
+      "documentMinTouchHeight": 44,
+      "sourceMinTouchHeight": 44,
+      "sourceInspectorVisible": true,
+      "documentScreenshot": [
+        812,
+        375
+      ],
+      "documentScreenshotNonBlank": true,
+      "evidenceRows": 77,
+      "evidenceMinTouchHeight": 44,
+      "evidenceInspectorVisible": true,
+      "evidenceInspectorControls": 3,
+      "evidenceInspectorMinTouchHeight": 44,
+      "screenshot": [
+        812,
+        375
+      ],
+      "nonBlank": true
+    }
+  ]
+}
