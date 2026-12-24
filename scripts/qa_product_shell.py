@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "tmp" / "qa-v11-day03"
+OUTPUT = ROOT / "tmp" / "qa-v11-day04"
 OUTPUT.mkdir(parents=True, exist_ok=True)
 PORT = 8771
 URL = f"http://127.0.0.1:{PORT}/site/"
@@ -366,7 +366,9 @@ def verify_evidence_browser(page, bundle: dict) -> None:
         raise AssertionError("initial evidence count is incorrect")
     if page.locator("#evidenceEmpty").is_visible():
         raise AssertionError("evidence empty state visible with 77 rows")
-    if "不代表 excerpt 分类准确率" not in page.locator(".evidence-note-band").inner_text():
+    if "不代表 excerpt 分类准确率" not in page.locator(
+        "#evidence-browser-pane .evidence-note-band"
+    ).inner_text():
         raise AssertionError("persistent linked-confidence boundary is missing")
 
     search_query = "assessments will take into account"
@@ -621,6 +623,306 @@ def verify_evidence_browser(page, bundle: dict) -> None:
     page.goto(f"{URL}#/evidence", wait_until="networkidle")
 
 
+def verify_quality_matrix(page, bundle: dict) -> None:
+    quality = bundle["quality"]
+    matrix_rows = quality["matrix"]["rows"]
+    comparisons = quality["comparisons"]
+    reconciliation = quality["matrix"]["reconciliation"]
+    if reconciliation != {
+        "documents": 16,
+        "fields": 5,
+        "comparisons": 80,
+        "agreements": 24,
+        "expectedAgreements": 24,
+        "delta": 0,
+    }:
+        raise AssertionError(f"matrix reconciliation is invalid: {reconciliation}")
+
+    def matches(item: dict, outcome="all", error="", confidence="") -> bool:
+        if outcome == "agree" and not item["label_matches"]:
+            return False
+        if outcome == "differ" and item["label_matches"]:
+            return False
+        if error and item["error_category"] != error:
+            return False
+        if confidence and item["reference_confidence"] != confidence:
+            return False
+        return True
+
+    def expected_state(outcome="all", error="", confidence="") -> tuple[int, int]:
+        filtered = [
+            item
+            for item in comparisons
+            if matches(item, outcome, error, confidence)
+        ]
+        visible_documents = {
+            item["document_id"] for item in filtered
+        }
+        return len(filtered), len(visible_documents)
+
+    page.goto(f"{URL}#/evidence", wait_until="networkidle")
+    page.click('.mode-tab[data-evidence-mode="matrix"]')
+    page.wait_for_function(
+        "document.querySelectorAll('#matrixBody .matrix-cell-btn').length === 80"
+    )
+    if (
+        current_hash_state(page).get("mode") != "matrix"
+        or page.locator("#evidence-browser-pane").is_visible()
+        or page.locator("#quality-matrix-pane").is_hidden()
+        or page.locator('.mode-tab[data-evidence-mode="matrix"]').get_attribute(
+            "aria-current"
+        )
+        != "page"
+    ):
+        raise AssertionError("matrix mode switch or active state failed")
+
+    initial = page.evaluate(
+        """() => [...document.querySelectorAll('#matrixBody .matrix-cell-btn')].map(button => ({
+          id: button.dataset.comparisonId,
+          state: button.querySelector('.matrix-state-line span:last-child').textContent.trim(),
+          hasIcon: Boolean(button.querySelector('.matrix-state-icon svg')),
+          ariaLabel: button.getAttribute('aria-label'),
+          baseline: button.querySelector('.matrix-side.baseline strong').textContent.trim(),
+          reference: button.querySelector('.matrix-side.reference strong').textContent.trim(),
+        }))"""
+    )
+    if len(initial) != 80 or len({item["id"] for item in initial}) != 80:
+        raise AssertionError("matrix does not render 80 unique cells")
+    if any(not item["hasIcon"] or not item["state"] or not item["ariaLabel"] for item in initial):
+        raise AssertionError("matrix cell lacks text+icon accessible state")
+    state_counts = {}
+    for item in initial:
+        state_counts[item["state"]] = state_counts.get(item["state"], 0) + 1
+    expected_state_counts = {
+        "Agreement": 24,
+        "Conflict": 5,
+        "Baseline abstained": 45,
+        "Abstention mismatch": 6,
+    }
+    if state_counts != expected_state_counts:
+        raise AssertionError(f"matrix state counts do not reconcile: {state_counts}")
+    if (
+        page.locator("#matrixBody tr[data-matrix-document]").count() != 16
+        or page.locator("#matrixHeadRow th").count() != 6
+        or any(
+            page.locator("#matrixBody tr[data-matrix-document]").nth(index).locator(
+                ".matrix-cell-btn"
+            ).count()
+            != 5
+            for index in range(16)
+        )
+    ):
+        raise AssertionError("matrix is not 16×5")
+    if "80 of 80 comparisons · 16 of 16 documents" not in page.locator(
+        "#qualityResultStatus"
+    ).inner_text():
+        raise AssertionError("initial matrix result count is incorrect")
+    warning = page.locator("#quality-matrix-pane .evidence-note-band").inner_text()
+    if (
+        "Comparison, not model accuracy." not in warning
+        or "不是独立人工 gold" not in warning
+    ):
+        raise AssertionError("persistent non-human matrix warning is missing")
+
+    agree_count, agree_docs = expected_state(outcome="agree")
+    page.select_option("#matrixOutcome", "agree")
+    page.wait_for_timeout(20)
+    if (
+        page.locator("#matrixBody .matrix-cell-btn").count() != agree_count
+        or page.locator("#matrixBody tr[data-matrix-document]").count() != agree_docs
+        or current_hash_state(page).get("outcome") != "agree"
+    ):
+        raise AssertionError("agreement filter failed")
+    page.click("#matrixClearFilters")
+    page.wait_for_timeout(20)
+    if page.locator("#matrixBody .matrix-cell-btn").count() != 80:
+        raise AssertionError("matrix clear filters did not restore 80 cells")
+
+    conflict_count, conflict_docs = expected_state(
+        outcome="differ", error="conflicting_specific_labels"
+    )
+    page.select_option("#matrixError", "conflicting_specific_labels")
+    page.wait_for_timeout(20)
+    if (
+        page.locator("#matrixBody .matrix-cell-btn").count() != conflict_count
+        or page.locator("#matrixBody tr[data-matrix-document]").count() != conflict_docs
+        or current_hash_state(page).get("error") != "conflicting_specific_labels"
+        or current_hash_state(page).get("outcome") != "differ"
+    ):
+        raise AssertionError("error-category filter failed")
+    page.select_option("#matrixConfidence", "low")
+    page.wait_for_timeout(20)
+    if (
+        page.locator("#matrixBody .matrix-cell-btn").count() != 0
+        or page.locator("#matrixTableWrap").is_visible()
+        or page.locator("#matrixEmpty").is_hidden()
+        or "0 of 80 comparisons" not in page.locator("#qualityResultStatus").inner_text()
+    ):
+        raise AssertionError("matrix empty state failed")
+    page.click("#matrixEmptyClear")
+    page.wait_for_timeout(20)
+    if page.locator("#matrixBody .matrix-cell-btn").count() != 80:
+        raise AssertionError("matrix empty-state reset failed")
+
+    high_count, _ = expected_state(confidence="high")
+    page.select_option("#matrixConfidence", "high")
+    page.wait_for_timeout(20)
+    if (
+        page.locator("#matrixBody .matrix-cell-btn").count() != high_count
+        or current_hash_state(page).get("confidence") != "high"
+    ):
+        raise AssertionError("reference-confidence filter failed")
+    page.click("#matrixClearFilters")
+    page.wait_for_timeout(20)
+
+    combined_count, _ = expected_state(
+        outcome="differ",
+        error="baseline_abstention_missed_reference_label",
+        confidence="medium",
+    )
+    page.select_option("#matrixOutcome", "differ")
+    page.select_option("#matrixError", "baseline_abstention_missed_reference_label")
+    page.select_option("#matrixConfidence", "medium")
+    page.wait_for_timeout(20)
+    if page.locator("#matrixBody .matrix-cell-btn").count() != combined_count:
+        raise AssertionError("combined matrix filters failed")
+    page.click("#matrixClearFilters")
+    page.wait_for_timeout(20)
+
+    comparison_id = "BOC_MPR_20250129|horizon"
+    selected_comparison = next(
+        item for item in comparisons if item["comparison_id"] == comparison_id
+    )
+    page.locator(
+        f'.matrix-cell-btn[data-comparison-id="{comparison_id}"]'
+    ).click()
+    page.wait_for_timeout(25)
+    if (
+        current_hash_state(page).get("cell") != comparison_id
+        or page.locator("#qualityInspector").is_hidden()
+        or page.locator("#sourceInspector").is_visible()
+        or page.locator("#evidenceInspector").is_visible()
+        or page.locator("#contextSections").is_visible()
+        or page.locator("#inspectorTitle").text_content() != "Quality comparison"
+    ):
+        raise AssertionError("matrix cell did not open quality inspector")
+    inspector_text = page.locator("#qualityInspector").text_content()
+    for expected_text in (
+        "Deterministic baseline",
+        "Provisional reference · non-human",
+        "Conflict",
+        "0–3 months",
+        "Over 12 months",
+        selected_comparison["reference_rationale"],
+        "conflicting_specific_labels",
+        "不是 accuracy",
+        "非独立人工 gold",
+    ):
+        if expected_text not in inspector_text:
+            raise AssertionError(f"quality inspector missing: {expected_text}")
+    baseline_evidence_text = page.locator(
+        "#qualityInspector .compare-card.baseline .compare-evidence"
+    ).text_content()
+    reference_evidence_text = page.locator(
+        "#qualityInspector .compare-card.reference .compare-evidence"
+    ).text_content()
+    if (
+        selected_comparison["baseline_evidence"][0]["quote"]
+        not in baseline_evidence_text
+        or selected_comparison["baseline_evidence"][0]["locator"]
+        not in baseline_evidence_text
+        or selected_comparison["reference_evidence"][0]["quote"]
+        not in reference_evidence_text
+        or selected_comparison["reference_evidence"][0]["locator"]
+        not in reference_evidence_text
+    ):
+        raise AssertionError("quality inspector did not show both evidence sets")
+    baseline_link = page.locator(
+        "#qualityInspector .compare-card.baseline .compare-link"
+    ).first.get_attribute("href")
+    if baseline_link != "#/evidence?excerpt=BOC_MPR_20250129_E04":
+        raise AssertionError("quality inspector baseline excerpt link is invalid")
+
+    page.select_option("#matrixError", "conflicting_specific_labels")
+    page.select_option("#matrixConfidence", "medium")
+    page.wait_for_timeout(20)
+    page.reload(wait_until="networkidle")
+    page.wait_for_function(
+        "document.querySelector('#qualityInspector').hidden === false"
+    )
+    if (
+        page.locator("#matrixOutcome").input_value() != "differ"
+        or page.locator("#matrixError").input_value()
+        != "conflicting_specific_labels"
+        or page.locator("#matrixConfidence").input_value() != "medium"
+        or current_hash_state(page).get("cell") != comparison_id
+        or page.locator(
+            f'.matrix-cell-btn[data-comparison-id="{comparison_id}"]'
+        ).get_attribute("aria-pressed")
+        != "true"
+    ):
+        raise AssertionError("matrix filters and selected cell did not survive reload")
+
+    page.click("#matrixClearFilters")
+    page.wait_for_timeout(20)
+    matrix_ids = page.evaluate(
+        """() => [...document.querySelectorAll('#matrixBody .matrix-cell-btn')]
+          .map(button => button.dataset.comparisonId)"""
+    )
+    first_button = page.locator("#matrixBody .matrix-cell-btn").first
+    first_button.focus()
+    page.keyboard.press("Enter")
+    page.wait_for_timeout(20)
+    if (
+        current_hash_state(page).get("cell") != matrix_ids[0]
+        or page.evaluate("document.activeElement?.dataset?.comparisonId") != matrix_ids[0]
+    ):
+        raise AssertionError("matrix Enter selection failed")
+    page.keyboard.press("ArrowRight")
+    page.wait_for_timeout(20)
+    if (
+        current_hash_state(page).get("cell") != matrix_ids[1]
+        or page.evaluate("document.activeElement?.dataset?.comparisonId") != matrix_ids[1]
+    ):
+        raise AssertionError("matrix ArrowRight navigation failed")
+    page.keyboard.press("ArrowDown")
+    page.wait_for_timeout(20)
+    if (
+        page.evaluate("document.activeElement?.dataset?.field")
+        != "inflation_focus"
+        or page.evaluate("document.activeElement?.closest('tr')?.dataset?.matrixDocument")
+        != "FED_MPR_20250620"
+    ):
+        raise AssertionError("matrix ArrowDown navigation failed")
+
+    deep_link = (
+        f"{URL}#/evidence?mode=matrix&outcome=differ"
+        "&error=conflicting_specific_labels&confidence=medium"
+        "&cell=BOC_MPR_20250129%7Chorizon"
+    )
+    page.goto(deep_link, wait_until="networkidle")
+    page.wait_for_function(
+        "document.querySelector('#qualityInspector').hidden === false"
+    )
+    if (
+        page.locator("#matrixError").input_value() != "conflicting_specific_labels"
+        or page.locator("#matrixConfidence").input_value() != "medium"
+        or page.locator("#qualityInspector").is_hidden()
+        or current_hash_state(page).get("cell") != comparison_id
+    ):
+        raise AssertionError("shared matrix deep link did not restore state")
+    page.click('.mode-tab[data-evidence-mode="excerpts"]')
+    page.wait_for_function(
+        "document.querySelectorAll('#evidenceList .evidence-item').length === 77"
+    )
+    if page.locator("#quality-matrix-pane").is_visible():
+        raise AssertionError("matrix pane remained visible after switching to excerpts")
+    page.click('.mode-tab[data-evidence-mode="matrix"]')
+    page.wait_for_function(
+        "document.querySelectorAll('#matrixBody .matrix-cell-btn').length === 80"
+    )
+
+
 def main() -> None:
     manifest = json.loads(
         (ROOT / "data_sources" / "manifest.json").read_text(encoding="utf-8")
@@ -771,6 +1073,7 @@ def main() -> None:
                 if name == "desktop":
                     verify_document_library(page, manifest, extraction)
                     verify_evidence_browser(page, bundle)
+                    verify_quality_matrix(page, bundle)
 
                 page.goto(f"{URL}#/documents", wait_until="networkidle")
                 direct_title = page.locator("#workspaceTitle").inner_text()
@@ -975,6 +1278,116 @@ def main() -> None:
                 if evidence_selected["scrollWidth"] > evidence_selected["clientWidth"] + 1:
                     raise AssertionError(f"{name}: selected evidence horizontal overflow")
 
+                evidence_screenshot = OUTPUT / f"{name}-evidence.png"
+                page.screenshot(path=str(evidence_screenshot), full_page=False)
+                with Image.open(evidence_screenshot) as image:
+                    evidence_non_blank = any(
+                        low != high for low, high in image.convert("RGB").getextrema()
+                    )
+                    evidence_screenshot_size = list(image.size)
+                    if (
+                        evidence_screenshot_size != [width, height]
+                        or not evidence_non_blank
+                    ):
+                        raise AssertionError(f"{name}: invalid evidence screenshot")
+
+                page.goto(f"{URL}#/evidence?mode=matrix", wait_until="networkidle")
+                page.wait_for_function(
+                    "document.querySelectorAll('#matrixBody .matrix-cell-btn').length === 80"
+                )
+                matrix_metrics = page.evaluate(
+                    """() => {
+                      const visible = nodes => [...nodes].filter(node => {
+                        const rect = node.getBoundingClientRect();
+                        const style = getComputedStyle(node);
+                        return rect.width > 1 && rect.height > 1 && style.visibility !== 'hidden';
+                      });
+                      const rows = [...document.querySelectorAll('#matrixBody tr[data-matrix-document]')];
+                      const cells = [...document.querySelectorAll('#matrixBody .matrix-cell-btn')];
+                      const controls = visible(document.querySelectorAll(
+                        '#quality-matrix-pane button,#quality-matrix-pane input,' +
+                        '#quality-matrix-pane select,#quality-matrix-pane a,' +
+                        '#contextInspector a,#contextInspector button'
+                      ));
+                      return {
+                        rowCount: rows.length,
+                        cellCount: cells.length,
+                        browserPaneHidden: document.querySelector('#evidence-browser-pane').hidden,
+                        matrixPaneVisible: !document.querySelector('#quality-matrix-pane').hidden,
+                        tableHidden: document.querySelector('#matrixTableWrap').hidden,
+                        emptyHidden: document.querySelector('#matrixEmpty').hidden,
+                        rowDisplay: rows.length ? getComputedStyle(rows[0]).display : null,
+                        minTouchHeight: Math.min(...controls.map(node => node.getBoundingClientRect().height)),
+                        scrollWidth: document.documentElement.scrollWidth,
+                        clientWidth: document.documentElement.clientWidth,
+                      };
+                    }"""
+                )
+                if (
+                    matrix_metrics["rowCount"] != 16
+                    or matrix_metrics["cellCount"] != 80
+                    or not matrix_metrics["browserPaneHidden"]
+                    or not matrix_metrics["matrixPaneVisible"]
+                    or matrix_metrics["tableHidden"]
+                    or not matrix_metrics["emptyHidden"]
+                    or matrix_metrics["minTouchHeight"] < 43.5
+                ):
+                    raise AssertionError(f"{name}: matrix metrics failed {matrix_metrics}")
+                if matrix_metrics["scrollWidth"] > matrix_metrics["clientWidth"] + 1:
+                    raise AssertionError(f"{name}: matrix horizontal overflow")
+                matrix_expected_display = "table-row" if width > 1180 else "grid"
+                if matrix_metrics["rowDisplay"] != matrix_expected_display:
+                    raise AssertionError(
+                        f"{name}: matrix layout {matrix_metrics['rowDisplay']} != {matrix_expected_display}"
+                    )
+                if "Comparison, not model accuracy." not in page.locator(
+                    "#quality-matrix-pane .evidence-note-band"
+                ).inner_text():
+                    raise AssertionError(f"{name}: matrix warning is not visible")
+
+                page.locator("#matrixBody .matrix-cell-btn").first.click()
+                page.wait_for_timeout(25)
+                matrix_selected = page.evaluate(
+                    """() => {
+                      const visible = nodes => [...nodes].filter(node => {
+                        const rect = node.getBoundingClientRect();
+                        const style = getComputedStyle(node);
+                        return rect.width > 1 && rect.height > 1 && style.visibility !== 'hidden';
+                      });
+                      const inspector = document.querySelector('#qualityInspector');
+                      const controls = visible(document.querySelectorAll(
+                        '#qualityInspector a,#qualityInspector button'
+                      ));
+                      return {
+                        selectedCells: document.querySelectorAll('#matrixBody .matrix-cell-btn[aria-pressed="true"]').length,
+                        inspectorVisible: !inspector.hidden && inspector.getBoundingClientRect().height > 1,
+                        evidenceHidden: document.querySelector('#evidenceInspector').hidden,
+                        sourceHidden: document.querySelector('#sourceInspector').hidden,
+                        contextHidden: document.querySelector('#contextSections').hidden,
+                        inspectorControls: controls.length,
+                        minTouchHeight: controls.length
+                          ? Math.min(...controls.map(node => node.getBoundingClientRect().height))
+                          : 0,
+                        scrollWidth: document.documentElement.scrollWidth,
+                        clientWidth: document.documentElement.clientWidth,
+                      };
+                    }"""
+                )
+                if (
+                    matrix_selected["selectedCells"] != 1
+                    or not matrix_selected["inspectorVisible"]
+                    or not matrix_selected["evidenceHidden"]
+                    or not matrix_selected["sourceHidden"]
+                    or not matrix_selected["contextHidden"]
+                    or matrix_selected["inspectorControls"] < 1
+                    or matrix_selected["minTouchHeight"] < 43.5
+                ):
+                    raise AssertionError(
+                        f"{name}: selected matrix inspector failed {matrix_selected}"
+                    )
+                if matrix_selected["scrollWidth"] > matrix_selected["clientWidth"] + 1:
+                    raise AssertionError(f"{name}: selected matrix horizontal overflow")
+
                 screenshot = OUTPUT / f"{name}.png"
                 page.screenshot(path=str(screenshot), full_page=False)
                 with Image.open(screenshot) as image:
@@ -983,7 +1396,7 @@ def main() -> None:
                     )
                     screenshot_size = list(image.size)
                     if screenshot_size != [width, height] or not non_blank:
-                        raise AssertionError(f"{name}: invalid evidence screenshot")
+                        raise AssertionError(f"{name}: invalid matrix screenshot")
                 reports.append(
                     {
                         "viewport": name,
@@ -1008,6 +1421,15 @@ def main() -> None:
                         "evidenceInspectorVisible": evidence_selected["inspectorVisible"],
                         "evidenceInspectorControls": evidence_selected["inspectorControls"],
                         "evidenceInspectorMinTouchHeight": evidence_selected["minTouchHeight"],
+                        "evidenceScreenshot": evidence_screenshot_size,
+                        "evidenceScreenshotNonBlank": evidence_non_blank,
+                        "matrixRows": matrix_metrics["rowCount"],
+                        "matrixCells": matrix_metrics["cellCount"],
+                        "matrixLayout": matrix_metrics["rowDisplay"],
+                        "matrixMinTouchHeight": matrix_metrics["minTouchHeight"],
+                        "matrixInspectorVisible": matrix_selected["inspectorVisible"],
+                        "matrixInspectorControls": matrix_selected["inspectorControls"],
+                        "matrixInspectorMinTouchHeight": matrix_selected["minTouchHeight"],
                         "screenshot": screenshot_size,
                         "nonBlank": non_blank,
                     }
@@ -1024,7 +1446,7 @@ def main() -> None:
     if errors:
         raise AssertionError(f"Browser errors: {errors}")
     payload = {"status": "pass", "reports": reports}
-    (ROOT / "reports" / "v11_day03_evidence_browser_qa.json").write_text(
+    (ROOT / "reports" / "v11_day04_signal_quality_matrix_qa.json").write_text(
         json.dumps(payload, indent=2) + "\n",
         encoding="utf-8",
     )

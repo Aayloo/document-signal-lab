@@ -122,6 +122,95 @@ def main() -> None:
                 "top_linked_confidence": top_confidence,
             }
         )
+    evidence_rows_by_id = {
+        row["excerpt_id"]: row for row in evidence_rows
+    }
+    evidence_rows_by_locator_quote = {
+        (row["locator"], row["quote"]): row for row in evidence_rows
+    }
+    comparison_rows = []
+    for comparison in evaluation["comparisons"]:
+        baseline_evidence = []
+        for item in comparison["baseline_evidence"]:
+            excerpt = evidence_rows_by_id.get(item["excerpt_id"], {})
+            baseline_evidence.append(
+                {
+                    **item,
+                    "quote": excerpt.get("quote"),
+                    "block_id": excerpt.get("block_id"),
+                    "document_id": comparison["document_id"],
+                }
+            )
+        reference_evidence = []
+        for item in comparison["reference_evidence"]:
+            excerpt = evidence_rows_by_locator_quote.get(
+                (item["locator"], item.get("quote"))
+            )
+            reference_evidence.append(
+                {
+                    **item,
+                    "excerpt_id": excerpt["excerpt_id"] if excerpt else None,
+                    "block_id": excerpt["block_id"] if excerpt else None,
+                    "document_id": comparison["document_id"],
+                }
+            )
+        comparison_rows.append(
+            {
+                "comparison_id": (
+                    f"{comparison['document_id']}|{comparison['field']}"
+                ),
+                "document_id": comparison["document_id"],
+                "field": comparison["field"],
+                "baseline_label": comparison["baseline_label"],
+                "reference_label": comparison["reference_label"],
+                "baseline_confidence": comparison["baseline_confidence"],
+                "reference_confidence": comparison["reference_confidence"],
+                "label_matches": comparison["label_matches"],
+                "error_category": comparison["error_category"],
+                "baseline_rationale_code": comparison["baseline_rationale_code"],
+                "reference_rationale": comparison["reference_rationale"],
+                "baseline_evidence": baseline_evidence,
+                "reference_evidence": reference_evidence,
+            }
+        )
+    field_order = [
+        "market_stance",
+        "inflation_focus",
+        "rate_direction",
+        "risk_appetite",
+        "horizon",
+    ]
+    comparison_by_key = {
+        (row["document_id"], row["field"]): row for row in comparison_rows
+    }
+    matrix_rows = []
+    for document in documents:
+        cells = [
+            comparison_by_key[(document["document_id"], field)]
+            for field in field_order
+        ]
+        matrix_rows.append(
+            {
+                "document_id": document["document_id"],
+                "publisher": document["publisher"],
+                "title": document["title"],
+                "publication_date": document["publication_date"],
+                "format": document["format"],
+                "text_route": document["text_route"],
+                "agreement_count": sum(cell["label_matches"] for cell in cells),
+                "comparison_count": len(cells),
+                "cells": cells,
+            }
+        )
+    agreement_count = sum(row["label_matches"] for row in comparison_rows)
+    reconciliation = {
+        "documents": len(matrix_rows),
+        "fields": len(field_order),
+        "comparisons": len(comparison_rows),
+        "agreements": agreement_count,
+        "expectedAgreements": evaluation["summary"]["agreements"],
+        "delta": agreement_count - evaluation["summary"]["agreements"],
+    }
 
     payload = {
         "meta": {
@@ -165,6 +254,12 @@ def main() -> None:
             "confidence": evaluation["confidence_strata"]["reference"],
             "metricInterpretation": evaluation["metric_interpretation"],
             "referenceProvenance": evaluation["reference_provenance"],
+            "comparisons": comparison_rows,
+            "matrix": {
+                "fields": field_order,
+                "rows": matrix_rows,
+                "reconciliation": reconciliation,
+            },
         },
         "signals": {
             "summary": monthly["summary"],

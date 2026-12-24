@@ -940,3 +940,95 @@ comparing deterministic baseline and provisional reference, reconcile the 24
 exact agreements, keep the non-human warning persistent and allow a cell to
 open both evidence sets. Do not add manual editing or Day 5 features.
 
+## v1.1 Day 4 — 2026-12-24
+
+**Status:** accepted. v1.1 progress: **4 / 15**.
+
+### GitHub-first review
+
+- Inspected GitHub snapshots for `microsoft/qlib` (MIT),
+  `QuantConnect/Lean` (Apache-2.0), `evidentlyai/evidently` (Apache-2.0) and
+  `fivetran/great_expectations` (Apache-2.0).
+- Recorded queries, stars/update dates/licenses, adopted and rejected patterns
+  in `reports/v11_day04_github_reference.md` before UI edits.
+- Adopted research-domain organization, explicit side-by-side comparison,
+  pass/fail text plus icon states and discrepancy inspection.
+- Rejected model training/serving, monitoring/Cloud/alerting, data-quality
+  editors, trading-engine scope and color-only heatmaps.
+- Third-party code/assets copied: **none**. Paid APIs/services/data: **0**.
+
+### 已完成
+
+- Generated all 80 baseline/reference comparisons into `site/data.js` and
+  reconciled 16 documents × 5 fields × 80 cells.
+- Added a second URL-addressable mode in the existing Evidence & Review
+  workspace:
+  - `#/evidence` remains the 77-excerpt browser;
+  - `#/evidence?mode=matrix` opens the Day 4 quality matrix.
+- Built the 16×5 matrix with:
+  - 24 Agreement, 5 Conflict, 45 Baseline abstained and 6 Abstention mismatch
+    cells;
+  - explicit state text, original SVG icon and aria-label in every cell;
+  - labels and confidence for both baseline and provisional reference;
+  - combinable agreement, error-category and reference-confidence filters;
+  - atomic result count, per-column counts, row summaries, clear action and
+    zero-result state;
+  - URL state for mode, filters and selected cell;
+  - Enter/Space and arrow-key cell navigation.
+- Added a read-only Quality Comparison inspector showing:
+  - both labels, confidence levels, rationales and comparison state;
+  - the baseline evidence set with excerpt IDs, rule scores, quotes, locators
+    and links back to the Evidence browser;
+  - the reference evidence set with quotes/locators, linking to an excerpt only
+    on exact catalog matches and never inventing an excerpt ID for other
+    citations;
+  - persistent non-human, non-accuracy and non-Alpha boundaries.
+- Added Day 4 contract/browser tests and a separate QA artifact without
+  modifying frozen v1.0 baseline, reference, excerpt, signal, overlay or
+  backtest artifacts.
+- Did not add manual editing, LLM calls, chat, accuracy claims or Day 5 scope.
+
+### 验证结果
+
+- `python scripts/build_research_page_data.py`: passed.
+- `python -m pytest -q`: **120 tests passed**.
+- `python scripts/qa_product_shell.py`: passed.
+- Browser checks cover **1440, 1024, 768, 390, 375 and 812×375**.
+- Initial matrix renders 16 rows, 80 cells and state counts 24/5/45/6.
+- Agreement, error-category and reference-confidence filters reconcile to the
+  expected counts, including their combined subsets.
+- Selecting `BOC_MPR_20250129 · horizon` opens both evidence sets: baseline
+  `0–3 months` and reference `Over 12 months`, with both quotes, locators and
+  rationales visible.
+- Reload and shared matrix deep links restore filters, selected cell and
+  inspector.
+- Enter, ArrowRight and ArrowDown update selection, URL and focus.
+- An impossible filter combination shows `0 of 80 comparisons`; reset restores
+  80 cells.
+- Page horizontal overflow: **0**; browser/console errors: **0**.
+- Minimum matrix, browser and inspector control height: **44px** at every
+  viewport.
+- Documents, Evidence and Matrix screenshots are non-blank and match all six
+  viewport sizes.
+
+### 未完成风险
+
+- 24/80 is agreement between the deterministic baseline and provisional
+  reference, not accuracy or independent human gold. The reference remains
+  agent-assisted, non-human and marked `independent_of_baseline: false`.
+- Reference evidence outside the 77-excerpt catalog has a quote/locator but no
+  fabricated excerpt link.
+- QA is automated DOM/data/interaction/geometry/screenshot verification, not a
+  claimed human visual-design review.
+- Manual review/editor, timeline, overlay studio, interactive backtest,
+  attribution, lineage, command search and presentation mode remain Days 5–14.
+
+### 下一工作日唯一动作
+
+On the next approved working day, execute v1.1 Day 5 only: after recording a
+new GitHub-first reference review, build the draft manual-review workspace with
+reviewer identity, controlled labels, evidence selection, abstention,
+validation and JSON export. Never mark a provisional record as human gold
+automatically; require an explicit independent-review flag. Do not add LLM
+calls or move into Day 6.
+

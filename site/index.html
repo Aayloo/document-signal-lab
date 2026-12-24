@@ -182,6 +182,76 @@
     .trace-content small{display:block;color:var(--muted);font:700 8px var(--mono);letter-spacing:.07em;text-transform:uppercase}
     .trace-content b{display:block;margin-top:2px;color:var(--ink);font-size:10px;line-height:1.4;overflow-wrap:anywhere}
     .trace-content code{display:block;margin-top:2px;color:var(--copy);font:600 9px/1.45 var(--mono);overflow-wrap:anywhere;white-space:normal}
+    .mode-tabs{display:inline-flex;gap:4px;padding:4px;margin-bottom:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
+    .mode-tab{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border-radius:5px;color:var(--copy);text-decoration:none;font-size:12px;font-weight:700}
+    .mode-tab b{padding:2px 5px;border-radius:4px;background:var(--surface-3);font:700 9px var(--mono)}
+    .mode-tab:hover{color:var(--ink);background:#fff}
+    .mode-tab[aria-current="page"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,37,31,.1)}
+    .matrix-field-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:12px 15px;border-bottom:1px solid var(--line);background:#fbfcfb}
+    .matrix-field-stat{padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+    .matrix-field-stat span{display:block;color:var(--muted);font:700 8px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+    .matrix-field-stat strong{display:block;margin-top:4px;color:var(--ink);font:750 14px var(--mono)}
+    .matrix-field-stat small{display:block;margin-top:2px;color:var(--muted);font-size:9px}
+    .matrix-key{display:flex;flex-wrap:wrap;gap:8px 14px;padding:10px 15px;border-bottom:1px solid var(--line);background:#fff;color:var(--copy);font-size:10px}
+    .matrix-key-item{display:inline-flex;align-items:center;gap:5px}
+    .matrix-key-item svg{width:15px;height:15px;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .matrix-key-item.agree svg{color:var(--brand)}
+    .matrix-key-item.conflict svg{color:var(--red)}
+    .matrix-key-item.abstained svg{color:var(--amber)}
+    .matrix-key-item.mismatch svg{color:var(--blue)}
+    .matrix-table-wrap{width:100%;overflow-x:auto;background:#fff}
+    .matrix-table{width:100%;min-width:880px;border-collapse:collapse;table-layout:fixed;font-size:10px}
+    .matrix-table th,.matrix-table td{padding:0;border-right:1px solid var(--surface-3);border-bottom:1px solid var(--surface-3);vertical-align:top}
+    .matrix-table tr th:last-child,.matrix-table tr td:last-child{border-right:0}
+    .matrix-table thead th{height:54px;padding:7px 8px;background:#f6f9f7;color:var(--copy);text-align:left;font:700 9px/1.25 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+    .matrix-table thead th:first-child{width:21%}
+    .matrix-table thead th:not(:first-child){width:15.8%}
+    .matrix-column-count{display:block;margin-top:3px;color:var(--muted);font:600 8px var(--mono);letter-spacing:0;text-transform:none}
+    .matrix-row-head{padding:10px 9px!important;background:#fbfcfb;text-align:left;vertical-align:top}
+    .matrix-doc-link{display:block;min-height:44px;color:var(--ink);text-decoration:none}
+    .matrix-doc-link:hover strong{color:var(--brand)}
+    .matrix-doc-link strong{display:block;font-size:11px;line-height:1.35}
+    .matrix-doc-meta{display:block;margin-top:4px;color:var(--muted);font:600 8px/1.4 var(--mono);overflow-wrap:anywhere}
+    .matrix-row-count{display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:3px 6px;border-radius:4px;background:var(--surface-3);color:var(--copy);font:700 8px var(--mono)}
+    .matrix-cell-btn{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:7px;width:100%;height:100%;min-height:104px;padding:9px;border:0;background:#fff;color:var(--ink);text-align:left;transition:background 140ms ease}
+    .matrix-cell-btn:hover{background:#f7faf8}
+    .matrix-cell-btn[aria-pressed="true"]{background:#edf6f2;box-shadow:inset 0 0 0 2px var(--brand)}
+    .matrix-state-line{display:flex;align-items:center;gap:5px;color:var(--copy);font:700 9px var(--mono)}
+    .matrix-state-icon{display:grid;place-items:center;flex:0 0 auto;width:18px;height:18px;border-radius:50%}
+    .matrix-state-icon svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .matrix-state-line.agree .matrix-state-icon{background:var(--brand-soft);color:var(--brand)}
+    .matrix-state-line.conflict .matrix-state-icon{background:var(--red-soft);color:var(--red)}
+    .matrix-state-line.abstained .matrix-state-icon{background:var(--amber-soft);color:var(--amber)}
+    .matrix-state-line.mismatch .matrix-state-icon{background:var(--blue-soft);color:var(--blue)}
+    .matrix-pair{display:grid;gap:4px}
+    .matrix-side{display:grid;grid-template-columns:15px minmax(0,1fr);gap:4px;align-items:start}
+    .matrix-side small{display:grid;place-items:center;width:15px;height:15px;border-radius:3px;background:var(--surface-3);color:var(--muted);font:700 8px var(--mono)}
+    .matrix-side strong{color:var(--ink);font-size:10px;line-height:1.3;overflow-wrap:anywhere}
+    .matrix-side.reference small{background:var(--brand-soft);color:var(--brand)}
+    .matrix-confidence{display:flex;justify-content:space-between;gap:5px;margin-top:auto;color:var(--muted);font:650 8px var(--mono)}
+    .matrix-cell-slot.excluded{background:repeating-linear-gradient(-45deg,#fafbfa,#fafbfa 5px,#f1f4f2 5px,#f1f4f2 10px)}
+    .matrix-filtered-note{display:grid;place-items:center;min-height:104px;padding:8px;color:#87968f;font:600 8px var(--mono);text-align:center}
+    .quality-state{display:flex;align-items:center;gap:8px;margin:7px 0 12px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:11px;font-weight:750}
+    .quality-state .matrix-state-icon{width:22px;height:22px}
+    .quality-state.agree{border-left:3px solid var(--brand)}
+    .quality-state.conflict{border-left:3px solid var(--red)}
+    .quality-state.abstained{border-left:3px solid var(--amber)}
+    .quality-state.mismatch{border-left:3px solid var(--blue)}
+    .compare-grid{display:grid;gap:8px}
+    .compare-card{padding:10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+    .compare-card.baseline{border-left:3px solid var(--blue)}
+    .compare-card.reference{border-left:3px solid var(--brand)}
+    .compare-card h4{margin:0 0 4px;color:var(--muted);font:700 8px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .compare-label{display:block;color:var(--ink);font:750 15px/1.25 var(--sans);letter-spacing:-.02em}
+    .compare-badges{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+    .compare-rationale{margin:6px 0 0;color:var(--copy);font-size:10px;line-height:1.5}
+    .compare-evidence{display:grid;gap:6px;margin-top:9px}
+    .compare-evidence-item{padding:8px;border:1px solid var(--line);border-radius:5px;background:var(--surface-2)}
+    .compare-evidence-meta{color:var(--muted);font:650 8px/1.4 var(--mono);overflow-wrap:anywhere}
+    .compare-quote{margin:4px 0;color:var(--ink);font:500 11px/1.5 var(--serif);overflow-wrap:anywhere}
+    .compare-locator{display:block;color:var(--muted);font:600 8px/1.45 var(--mono);overflow-wrap:anywhere}
+    .compare-empty{margin:7px 0 0;color:var(--muted);font-size:10px;font-style:italic}
+    .compare-link{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;color:var(--blue);font-size:10px;font-weight:700}
     .two-col{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:12px;margin-top:12px}
     .decision-band{padding:18px;border:1px solid #b9d1c7;border-radius:8px;background:linear-gradient(110deg,#eff7f3,#fff)}
     .decision-band .eyebrow{color:var(--brand);font:700 9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
@@ -252,6 +322,18 @@
       .filter-field.search{flex-basis:100%}
       .toolbar-clear{width:100%}
       .sort-bar{display:flex}
+      .mode-tabs{display:flex;width:100%}
+      .mode-tab{flex:1;justify-content:center}
+      .matrix-field-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .matrix-table-wrap{overflow:visible}
+      .matrix-table{display:block;min-width:0;border-collapse:separate}
+      .matrix-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+      .matrix-table tbody{display:grid;gap:10px;padding:12px}
+      .matrix-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;border:1px solid var(--line);border-radius:7px;background:#fff}
+      .matrix-table tbody tr[hidden]{display:none}
+      .matrix-table .matrix-row-head{grid-column:1/-1;padding:0 0 8px!important;border:0;border-bottom:1px solid var(--surface-3);border-radius:0;background:transparent}
+      .matrix-table td{display:block;min-width:0;border:0}
+      .matrix-table td.excluded{display:none}
     }
     @media(max-width:880px){
       .topbar{position:sticky;padding:0 10px;gap:8px}
@@ -279,6 +361,8 @@
       .library-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
       .filter-field{flex-basis:calc(50% - 5px);min-width:0}
       .result-status{white-space:normal;line-height:1.35;padding:6px 9px}
+      .matrix-field-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .matrix-table tbody tr{grid-template-columns:1fr}
     }
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
@@ -366,10 +450,10 @@
           </div>
           <div class="two-col">
             <article class="panel">
-              <div class="panel-head"><div><h2>Workspace map</h2><p>从当前 Shell 进入各研究工作区</p></div><span class="status-pill">v1.1 Day 3</span></div>
+              <div class="panel-head"><div><h2>Workspace map</h2><p>从当前 Shell 进入各研究工作区</p></div><span class="status-pill">v1.1 Day 4</span></div>
               <div class="panel-body workspace-map">
                 <a class="workspace-card" href="#/documents"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4"/></svg></span><span><strong>Documents</strong><small>Search, filter and inspect 16 frozen sources</small></span><span class="build-tag done">Live</span></a>
-                <a class="workspace-card" href="#/evidence"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5"/></svg></span><span><strong>Evidence & Review</strong><small>Search 77 locator-backed excerpts</small></span><span class="build-tag done">Live</span></a>
+                <a class="workspace-card" href="#/evidence"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5"/></svg></span><span><strong>Evidence & Review</strong><small>77 excerpts · 80-cell quality matrix</small></span><span class="build-tag done">Live</span></a>
                 <a class="workspace-card" href="#/signals"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 18V6M4 18h16M8 14l3-4 3 2 4-6"/></svg></span><span><strong>Signals</strong><small>23-month availability-aware timeline</small></span><span class="build-tag">Day 6</span></a>
                 <a class="workspace-card" href="#/overlay"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 17h14M8 4v6M16 14v6"/></svg></span><span><strong>Overlay</strong><small>9 active and 4 no-change requests</small></span><span class="build-tag">Day 7</span></a>
                 <a class="workspace-card" href="#/backtest"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-5 3 2 3-6"/></svg></span><span><strong>Backtest & Attribution</strong><small>Costed SAA comparison and contribution bridges</small></span><span class="build-tag">Day 8</span></a>
@@ -466,6 +550,11 @@
         </section>
 
         <section class="view" id="view-evidence" hidden>
+          <nav class="mode-tabs" aria-label="Evidence workspace views">
+            <a class="mode-tab" href="#/evidence" data-evidence-mode="excerpts" aria-current="page">Excerpts <b>77</b></a>
+            <a class="mode-tab" href="#/evidence?mode=matrix" data-evidence-mode="matrix">Quality matrix <b>80</b></a>
+          </nav>
+          <div id="evidence-browser-pane">
           <div class="grid metrics library-summary">
             <article class="metric"><span>Excerpts</span><strong>77</strong><small>Frozen candidate pool</small></article>
             <article class="metric"><span>Documents covered</span><strong>16</strong><small>Every source has candidates</small></article>
@@ -518,6 +607,62 @@
               </div>
             </div>
           </article>
+          </div>
+          <div id="quality-matrix-pane" hidden>
+            <div class="grid metrics library-summary">
+              <article class="metric"><span>Comparisons</span><strong>80</strong><small>16 documents × 5 fields</small></article>
+              <article class="metric warning"><span>Exact agreement</span><strong>24 / 80</strong><small>30% agreement · not accuracy</small></article>
+              <article class="metric"><span>Baseline abstained</span><strong>45</strong><small>Reference gave a specific label</small></article>
+              <article class="metric"><span>Conflicting labels</span><strong>5</strong><small>Both sides chose specific labels</small></article>
+            </div>
+            <div class="evidence-note-band" role="note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3zM12 9v5M12 17.5v.1"/></svg>
+              <div><strong>Comparison, not model accuracy.</strong> Provisional reference 是临时代理审阅，不是独立人工 gold，也非 accuracy 或 Alpha 证据。24/80 只表示 deterministic baseline 与临时 reference 的精确标签一致数。</div>
+            </div>
+            <article class="panel library-panel">
+              <div class="panel-head library-head">
+                <div><h2>Signal quality matrix</h2><p>每个单元格对照 baseline 与 provisional reference 的标签、置信度、错误类别和两侧证据。</p></div>
+                <span class="result-status" id="qualityResultStatus" role="status" aria-live="polite" aria-atomic="true">Loading comparisons…</span>
+              </div>
+              <div class="library-toolbar" role="search" aria-label="筛选信号质量矩阵">
+                <div class="filter-field">
+                  <label for="matrixOutcome">Agreement</label>
+                  <select id="matrixOutcome"></select>
+                </div>
+                <div class="filter-field">
+                  <label for="matrixError">Error category</label>
+                  <select id="matrixError"></select>
+                </div>
+                <div class="filter-field">
+                  <label for="matrixConfidence">Reference confidence</label>
+                  <select id="matrixConfidence"></select>
+                </div>
+                <button class="btn toolbar-clear" id="matrixClearFilters" type="button">清除筛选</button>
+              </div>
+              <div class="matrix-field-strip" id="matrixFieldStrip"></div>
+              <div class="matrix-key" aria-label="Matrix state legend">
+                <span class="matrix-key-item agree"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Agreement · labels equal</span>
+                <span class="matrix-key-item conflict"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>Conflict · specific labels differ</span>
+                <span class="matrix-key-item abstained"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>Baseline abstained · reference specific</span>
+                <span class="matrix-key-item mismatch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-.9.7-1.5 1.2-1.5 2.4M12 16.8v.1"/></svg>Abstention state mismatch</span>
+              </div>
+              <div class="matrix-table-wrap" id="matrixTableWrap">
+                <table class="matrix-table" aria-describedby="qualityResultStatus">
+                  <caption class="sr-only">16 份公开文档和 5 个结构字段的 baseline 对 provisional reference 质量矩阵。</caption>
+                  <thead><tr id="matrixHeadRow"></tr></thead>
+                  <tbody id="matrixBody"></tbody>
+                </table>
+              </div>
+              <div class="empty-results" id="matrixEmpty" hidden>
+                <div>
+                  <div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a7 7 0 0 1 7-7m3 1.3A7 7 0 1 1 6.3 15M8 8l8 8"/></svg></div>
+                  <h3>没有匹配的质量比较单元格</h3>
+                  <p>移除一个筛选条件即可恢复 80 个比较单元格。矩阵不会隐藏差异、补造标签或把 agreement 改写成 accuracy。</p>
+                  <button class="btn dark" id="matrixEmptyClear" type="button">清除全部筛选</button>
+                </div>
+              </div>
+            </article>
+          </div>
         </section>
 
         <section class="view" id="view-signals" hidden>
@@ -559,6 +704,7 @@
         <h2 id="inspectorTitle">Context</h2>
         <div id="sourceInspector" hidden></div>
         <div id="evidenceInspector" hidden></div>
+        <div id="qualityInspector" hidden></div>
         <div id="contextSections">
           <div class="inspector-section">
             <h3>Workspace</h3>
@@ -605,7 +751,7 @@
         },
         evidence: {
           title: "Evidence & Review",
-          description: "Candidate excerpts, controlled fields and the non-human review status.",
+          description: "Read-only excerpts and the 16×5 baseline/reference quality matrix.",
           kicker: "Workspace / Evidence & Review"
         },
         signals: {
@@ -680,6 +826,56 @@
         confidence: { label: "Linked confidence" }
       };
       const defaultEvidenceSort = "newest";
+      const qualityMeta = window.DSL_DATA?.quality || {};
+      const matrixMeta = qualityMeta.matrix || {};
+      const matrixRows = Array.isArray(matrixMeta.rows) ? matrixMeta.rows : [];
+      const matrixComparisons = Array.isArray(qualityMeta.comparisons)
+        ? qualityMeta.comparisons
+        : [];
+      const matrixFields = Array.isArray(matrixMeta.fields) ? matrixMeta.fields : [];
+      const comparisonById = new Map(
+        matrixComparisons.map(item => [item.comparison_id, item])
+      );
+      const signalLabel = value => ({
+        risk_on: "Risk on",
+        risk_off: "Risk off",
+        neutral: "Neutral",
+        mixed: "Mixed",
+        unclear: "Unclear",
+        above_target: "Above target",
+        near_target: "Near target",
+        not_mentioned: "Not mentioned",
+        easing: "Easing",
+        tightening: "Tightening",
+        hold: "Hold",
+        "0_3_months": "0–3 months",
+        "3_12_months": "3–12 months",
+        over_12_months: "Over 12 months"
+      }[value] || String(value || "").replaceAll("_", " "));
+      const matrixStateMeta = {
+        agreement: { key: "agree", label: "Agreement" },
+        conflicting_specific_labels: { key: "conflict", label: "Conflict" },
+        baseline_abstention_missed_reference_label: {
+          key: "abstained",
+          label: "Baseline abstained"
+        },
+        abstention_state_mismatch: { key: "mismatch", label: "Abstention mismatch" }
+      };
+      const matrixOutcomeMeta = {
+        all: { label: "All comparisons" },
+        agree: { label: "Agreements only" },
+        differ: { label: "Differences only" }
+      };
+      const matrixErrorValues = [
+        "conflicting_specific_labels",
+        "baseline_abstention_missed_reference_label",
+        "abstention_state_mismatch"
+      ];
+      const baselineRationaleLabels = {
+        no_candidate_excerpts_for_topic: "No candidate excerpts were available for this topic.",
+        only_label_with_rule_hits: "One label matched the deterministic rule hits.",
+        topic_present_without_specific_label_rule_hit: "The topic was present, but no specific label rule fired."
+      };
       const formatBytes = bytes => {
         if (!Number.isFinite(bytes)) return "—";
         if (bytes < 1024) return `${bytes} B`;
@@ -915,6 +1111,53 @@
         else history.replaceState(null, "", hash);
         renderRoute();
       };
+      const readMatrixState = params => {
+        const allowed = (key, values, fallback = "") => {
+          const value = params.get(key) || "";
+          return values.includes(value) ? value : fallback;
+        };
+        const requestedCell = params.get("cell") || "";
+        const [documentId, field] = requestedCell.split("|", 2);
+        const cellId = `${documentId}|${field}`;
+        return {
+          outcome: allowed("outcome", ["all", "agree", "differ"], "all"),
+          error: allowed("error", matrixErrorValues),
+          confidence: allowed("confidence", ["high", "medium", "low"]),
+          cell: comparisonById.has(cellId) ? cellId : ""
+        };
+      };
+      const hasMatrixFilters = state => Boolean(
+        state.outcome !== "all" || state.error || state.confidence
+      );
+      const matrixComparisonMatches = (comparison, state) => {
+        if (state.outcome === "agree" && !comparison.label_matches) return false;
+        if (state.outcome === "differ" && comparison.label_matches) return false;
+        if (state.error && comparison.error_category !== state.error) return false;
+        if (state.confidence && comparison.reference_confidence !== state.confidence) {
+          return false;
+        }
+        return true;
+      };
+      const buildMatrixHash = state => {
+        const params = new URLSearchParams({ mode: "matrix" });
+        if (state.outcome !== "all") params.set("outcome", state.outcome);
+        if (state.error) params.set("error", state.error);
+        if (state.confidence) params.set("confidence", state.confidence);
+        if (state.cell && comparisonById.has(state.cell)) params.set("cell", state.cell);
+        return `#/evidence?${params.toString()}`;
+      };
+      const writeMatrixState = (patch, { push = false } = {}) => {
+        const current = readMatrixState(parseHash().params);
+        const next = { ...current, ...patch };
+        if (next.outcome === "agree") next.error = "";
+        if (next.error && next.outcome !== "differ") next.outcome = "differ";
+        const selected = next.cell ? comparisonById.get(next.cell) : null;
+        if (selected && !matrixComparisonMatches(selected, next)) next.cell = "";
+        const hash = buildMatrixHash(next);
+        if (push) history.pushState(null, "", hash);
+        else history.replaceState(null, "", hash);
+        renderRoute();
+      };
       function setMenu(open) {
         document.body.classList.toggle("nav-open", open);
         $("mobileMenu").setAttribute("aria-expanded", String(open));
@@ -980,13 +1223,60 @@
           evidenceSortMeta[value].label
         );
       }
+      function populateMatrixControls() {
+        const appendOptions = (id, entries) => {
+          const select = $(id);
+          entries.forEach(([value, label]) => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = label;
+            select.append(option);
+          });
+        };
+        const agreementCount = matrixComparisons.filter(item => item.label_matches).length;
+        appendOptions("matrixOutcome", [
+          ["all", `All comparisons (${matrixComparisons.length})`],
+          ["agree", `Agreements only (${agreementCount})`],
+          ["differ", `Differences only (${matrixComparisons.length - agreementCount})`]
+        ]);
+        const errorCounts = {};
+        const confidenceCounts = {};
+        matrixComparisons.forEach(item => {
+          errorCounts[item.error_category] = (errorCounts[item.error_category] || 0) + 1;
+          confidenceCounts[item.reference_confidence] =
+            (confidenceCounts[item.reference_confidence] || 0) + 1;
+        });
+        appendOptions("matrixError", [
+          ["", "All error categories"],
+          ...matrixErrorValues.map(value => [
+            value,
+            `${matrixStateMeta[value].label} (${errorCounts[value] || 0})`
+          ])
+        ]);
+        appendOptions("matrixConfidence", [
+          ["", "Any reference confidence"],
+          ...["high", "medium", "low"].map(value => [
+            value,
+            `${value.charAt(0).toUpperCase()}${value.slice(1)} (${confidenceCounts[value] || 0})`
+          ])
+        ]);
+      }
       function hideSourceInspector() {
         $("sourceInspector").hidden = true;
         $("evidenceInspector").hidden = true;
+        $("qualityInspector").hidden = true;
         $("contextSections").hidden = false;
         $("inspectorTitle").textContent = "Context";
       }
       function hideEvidenceInspector() {
+        $("evidenceInspector").hidden = true;
+        $("sourceInspector").hidden = true;
+        $("qualityInspector").hidden = true;
+        $("contextSections").hidden = false;
+        $("inspectorTitle").textContent = "Context";
+      }
+      function hideQualityInspector() {
+        $("qualityInspector").hidden = true;
         $("evidenceInspector").hidden = true;
         $("sourceInspector").hidden = true;
         $("contextSections").hidden = false;
@@ -1051,6 +1341,7 @@
             <div class="note">仅登记公开来源与提取路线；第三方原文及原始市场数据不由本项目再分发。此检查器不生成买卖结论。</div>
           </div>
         `;
+        $("qualityInspector").hidden = true;
         $("evidenceInspector").hidden = true;
         $("sourceInspector").hidden = false;
         $("contextSections").hidden = true;
@@ -1192,6 +1483,7 @@
           </div>
         `;
         $("sourceInspector").hidden = true;
+        $("qualityInspector").hidden = true;
         $("evidenceInspector").hidden = false;
         $("contextSections").hidden = true;
         $("inspectorTitle").textContent = "Evidence inspector";
@@ -1255,8 +1547,169 @@
         $("evidenceEmpty").hidden = filtered.length !== 0;
         renderEvidenceInspector(state.excerpt ? excerptById.get(state.excerpt) : null);
       }
+      function matrixIconSvg(key) {
+        const paths = {
+          agree: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+          conflict: '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',
+          abstained: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/>',
+          mismatch: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-.9.7-1.5 1.2-1.5 2.4M12 16.8v.1"/>'
+        };
+        return `<span class="matrix-state-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${paths[key] || paths.mismatch}</svg></span>`;
+      }
+      function renderQualityInspector(comparison) {
+        if (!comparison) {
+          hideQualityInspector();
+          return;
+        }
+        const documentRecord = documentById.get(comparison.document_id) || {};
+        const stateMeta = matrixStateMeta[comparison.error_category] || matrixStateMeta.agreement;
+        const baselineEvidence = comparison.baseline_evidence.length
+          ? comparison.baseline_evidence.map(item => `
+              <article class="compare-evidence-item">
+                <div class="compare-evidence-meta">${esc(item.excerpt_id)}${Number.isFinite(item.score) ? ` · rule score ${esc(item.score)}` : ""}</div>
+                ${item.quote ? `<blockquote class="compare-quote">${esc(item.quote)}</blockquote>` : ""}
+                <code class="compare-locator">${esc(item.locator)}</code>
+                <a class="compare-link" href="#/evidence?excerpt=${encodeURIComponent(item.excerpt_id)}">打开 baseline 摘录 →</a>
+              </article>
+            `).join("")
+          : `<p class="compare-empty">No candidate excerpt was available. The deterministic baseline returned an abstention label through its no-candidate rule path.</p>`;
+        const referenceEvidence = comparison.reference_evidence.length
+          ? comparison.reference_evidence.map(item => `
+              <article class="compare-evidence-item">
+                <div class="compare-evidence-meta">${item.excerpt_id ? `Excerpt ${esc(item.excerpt_id)} · matched candidate catalog` : (item.quote ? "Reference locator · outside 77-excerpt candidate window" : "Full-document screening")}</div>
+                ${item.quote ? `<blockquote class="compare-quote">${esc(item.quote)}</blockquote>` : `<p class="compare-empty">No quote recorded; reference cites full-document screening for this abstention.</p>`}
+                <code class="compare-locator">${esc(item.locator)}</code>
+                ${item.excerpt_id ? `<a class="compare-link" href="#/evidence?excerpt=${encodeURIComponent(item.excerpt_id)}">打开 reference 摘录 →</a>` : ""}
+              </article>
+            `).join("")
+          : `<p class="compare-empty">No reference evidence item was recorded for this field.</p>`;
+        $("qualityInspector").innerHTML = `
+          <div class="source-kicker">
+            <span class="format-tag">${esc(evidenceFieldLabel(comparison.field))}</span>
+            <span>${esc(documentRecord.format || "")}</span>
+          </div>
+          <h3 class="source-title">${esc(documentRecord.title || comparison.document_id)}</h3>
+          <p class="source-id">${esc(comparison.document_id)} · ${esc(publisherLabel(documentRecord.publisher || ""))} · ${esc(documentRecord.publication_date || "")}</p>
+          <div class="quality-state ${esc(stateMeta.key)}">
+            ${matrixIconSvg(stateMeta.key)}
+            <span>${esc(stateMeta.label)}</span>
+          </div>
+          <div class="compare-grid">
+            <article class="compare-card baseline">
+              <h4>Deterministic baseline</h4>
+              <span class="compare-label">${esc(signalLabel(comparison.baseline_label))}</span>
+              <div class="compare-badges"><span class="confidence-tag ${esc(comparison.baseline_confidence)}">${esc(comparison.baseline_confidence)} confidence</span></div>
+              <p class="compare-rationale">${esc(baselineRationaleLabels[comparison.baseline_rationale_code] || comparison.baseline_rationale_code)}</p>
+              <div class="compare-evidence">${baselineEvidence}</div>
+            </article>
+            <article class="compare-card reference">
+              <h4>Provisional reference · non-human</h4>
+              <span class="compare-label">${esc(signalLabel(comparison.reference_label))}</span>
+              <div class="compare-badges"><span class="confidence-tag ${esc(comparison.reference_confidence)}">${esc(comparison.reference_confidence)} confidence</span><span class="confidence-tag">agent-assisted</span></div>
+              <p class="compare-rationale">${esc(comparison.reference_rationale)}</p>
+              <div class="compare-evidence">${referenceEvidence}</div>
+            </article>
+          </div>
+          <div class="inspector-section source-meta">
+            <h3>Comparison</h3>
+            <div class="inspector-value"><span>Exact label match</span><b>${comparison.label_matches ? "Yes" : "No"}</b></div>
+            <div class="inspector-value"><span>Error category</span><b>${esc(comparison.error_category)}</b></div>
+            <div class="inspector-value"><span>Reference confidence</span><b>${esc(comparison.reference_confidence)}</b></div>
+            <div class="inspector-value"><span>Baseline rationale</span><b>${esc(comparison.baseline_rationale_code)}</b></div>
+          </div>
+          <div class="inspector-section">
+            <h3>Boundary</h3>
+            <div class="note">Agreement 不是 accuracy；provisional reference 由临时代理审阅生成、非独立人工 gold。此比较只核对冻结标签与证据，不生成买卖结论、Alpha 或实盘判断。</div>
+          </div>
+        `;
+        $("sourceInspector").hidden = true;
+        $("evidenceInspector").hidden = true;
+        $("qualityInspector").hidden = false;
+        $("contextSections").hidden = true;
+        $("inspectorTitle").textContent = "Quality comparison";
+      }
+      function renderQualityView(state) {
+        const controls = {
+          matrixOutcome: state.outcome,
+          matrixError: state.error,
+          matrixConfidence: state.confidence
+        };
+        Object.entries(controls).forEach(([id, value]) => {
+          const control = $(id);
+          if (control.value !== value) control.value = value;
+        });
+        const filtered = matrixComparisons.filter(item => matrixComparisonMatches(item, state));
+        const visibleComparisonIds = new Set(filtered.map(item => item.comparison_id));
+        if (state.cell && !visibleComparisonIds.has(state.cell)) {
+          history.replaceState(null, "", buildMatrixHash({ ...state, cell: "" }));
+          state.cell = "";
+        }
+        const visibleRows = matrixRows.filter(row =>
+          row.cells.some(cell => visibleComparisonIds.has(cell.comparison_id))
+        );
+        $("qualityResultStatus").textContent = `${filtered.length} of ${matrixComparisons.length} comparisons · ${visibleRows.length} of ${matrixRows.length} documents`;
+        $("matrixClearFilters").disabled = !hasMatrixFilters(state);
+        $("matrixHeadRow").innerHTML = `
+          <th scope="col">Document<span class="matrix-column-count">16 sources · 5 fields</span></th>
+          ${matrixFields.map(field => {
+            const count = filtered.filter(item => item.field === field).length;
+            return `<th scope="col">${esc(evidenceFieldLabel(field))}<span class="matrix-column-count">${count} shown</span></th>`;
+          }).join("")}
+        `;
+        $("matrixFieldStrip").innerHTML = matrixFields.map(field => {
+          const count = filtered.filter(item => item.field === field).length;
+          const stats = qualityMeta.fields?.[field] || {};
+          return `<div class="matrix-field-stat"><span>${esc(evidenceFieldLabel(field))}</span><strong>${count} shown</strong><small>${esc(stats.agreement_count ?? 0)} / ${esc(stats.n ?? matrixRows.length)} exact agreements</small></div>`;
+        }).join("");
+        $("matrixBody").innerHTML = visibleRows.map(row => {
+          const matchedInRow = row.cells.filter(cell =>
+            visibleComparisonIds.has(cell.comparison_id)
+          ).length;
+          const rowSummary = hasMatrixFilters(state)
+            ? `${matchedInRow} / ${row.comparison_count} shown`
+            : `${row.agreement_count} / ${row.comparison_count} agree`;
+          const cells = row.cells.map(comparison => {
+            if (!visibleComparisonIds.has(comparison.comparison_id)) {
+              return `<td class="matrix-cell-slot excluded" aria-hidden="true"><div class="matrix-filtered-note">Filtered out</div></td>`;
+            }
+            const stateMeta = matrixStateMeta[comparison.error_category] || matrixStateMeta.agreement;
+            const selected = state.cell === comparison.comparison_id;
+            const ariaLabel = `${row.document_id}, ${evidenceFieldLabel(comparison.field)}: ${stateMeta.label}. Baseline ${signalLabel(comparison.baseline_label)}, ${comparison.baseline_confidence} confidence. Reference ${signalLabel(comparison.reference_label)}, ${comparison.reference_confidence} confidence.`;
+            return `
+              <td data-field="${esc(comparison.field)}">
+                <button class="matrix-cell-btn" type="button" data-comparison-id="${esc(comparison.comparison_id)}" data-document-id="${esc(row.document_id)}" data-field="${esc(comparison.field)}" aria-pressed="${selected}" aria-label="${esc(ariaLabel)}">
+                  <span class="matrix-state-line ${esc(stateMeta.key)}">${matrixIconSvg(stateMeta.key)}<span>${esc(stateMeta.label)}</span></span>
+                  <span class="matrix-pair">
+                    <span class="matrix-side baseline"><small>B</small><strong>${esc(signalLabel(comparison.baseline_label))}</strong></span>
+                    <span class="matrix-side reference"><small>R</small><strong>${esc(signalLabel(comparison.reference_label))}</strong></span>
+                  </span>
+                  <span class="matrix-confidence"><span>B ${esc(comparison.baseline_confidence)}</span><span>R ${esc(comparison.reference_confidence)}</span></span>
+                </button>
+              </td>
+            `;
+          }).join("");
+          return `
+            <tr data-matrix-document="${esc(row.document_id)}">
+              <th scope="row" class="matrix-row-head">
+                <a class="matrix-doc-link" href="#/documents?doc=${encodeURIComponent(row.document_id)}">
+                  <strong>${esc(row.title)}</strong>
+                  <span class="matrix-doc-meta">${esc(row.document_id)} · ${esc(row.publication_date)} · ${esc(publisherLabel(row.publisher))}</span>
+                </a>
+                <span class="matrix-row-count">${esc(rowSummary)}</span>
+              </th>
+              ${cells}
+            </tr>
+          `;
+        }).join("");
+        $("matrixTableWrap").hidden = filtered.length === 0;
+        $("matrixEmpty").hidden = filtered.length !== 0;
+        renderQualityInspector(state.cell ? comparisonById.get(state.cell) : null);
+      }
       function renderRoute() {
         const { route, params } = parseHash();
+        const evidenceMode = route === "evidence" && params.get("mode") === "matrix"
+          ? "matrix"
+          : "excerpts";
         views.forEach(view => { view.hidden = view.id !== `view-${route}`; });
         navLinks.forEach(link => {
           if (link.dataset.route === route) link.setAttribute("aria-current", "page");
@@ -1266,19 +1719,34 @@
         $("workspaceDescription").textContent = routes[route].description;
         $("breadcrumb").textContent = routes[route].kicker;
         $("inspectorRoute").textContent = `#/${route}`;
-        $("inspectorMode").textContent = routes[route].title;
+        $("inspectorMode").textContent = route === "evidence" && evidenceMode === "matrix"
+          ? "Evidence & Review · matrix"
+          : routes[route].title;
         $("routeState").textContent = route === "documents"
           ? "Day 2 · live library"
           : (
             route === "evidence"
-              ? "Day 3 · live evidence"
-              : (route === "overview" ? "Day 1–3 workspace" : "Scaffolded workspace")
+              ? (evidenceMode === "matrix" ? "Day 4 · live matrix" : "Day 3 · live evidence")
+              : (route === "overview" ? "Day 1–4 workspace" : "Scaffolded workspace")
           );
         document.title = `${routes[route].title} · Document Signal Lab`;
         if (route === "documents") {
           renderDocumentsView(readDocumentState(params));
         } else if (route === "evidence") {
-          renderEvidenceView(readEvidenceState(params));
+          $("evidence-browser-pane").hidden = evidenceMode === "matrix";
+          $("quality-matrix-pane").hidden = evidenceMode !== "matrix";
+          document.querySelectorAll(".mode-tab").forEach(link => {
+            if (link.dataset.evidenceMode === evidenceMode) {
+              link.setAttribute("aria-current", "page");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+          if (evidenceMode === "matrix") {
+            renderQualityView(readMatrixState(params));
+          } else {
+            renderEvidenceView(readEvidenceState(params));
+          }
         } else {
           hideSourceInspector();
         }
@@ -1327,6 +1795,16 @@
         }
         const button = $("evidenceList").querySelector(
           `[data-open-excerpt="${CSS.escape(excerptId)}"]`
+        );
+        if (button) button.focus({ preventScroll: true });
+      }
+      function selectMatrixCell(comparisonId) {
+        const state = readMatrixState(parseHash().params);
+        if (state.cell !== comparisonId) {
+          writeMatrixState({ cell: comparisonId }, { push: true });
+        }
+        const button = $("matrixBody").querySelector(
+          `[data-comparison-id="${CSS.escape(comparisonId)}"]`
         );
         if (button) button.focus({ preventScroll: true });
       }
@@ -1439,11 +1917,64 @@
       $("evidenceInspector").addEventListener("click", event => {
         if (event.target.closest("[data-copy-evidence]")) copyEvidenceLink();
       });
+      $("matrixOutcome").addEventListener("change", event => {
+        const outcome = event.target.value;
+        writeMatrixState(
+          outcome === "agree" ? { outcome, error: "" } : { outcome },
+          { push: true }
+        );
+      });
+      $("matrixError").addEventListener("change", event => {
+        const error = event.target.value;
+        writeMatrixState(
+          error ? { error, outcome: "differ" } : { error },
+          { push: true }
+        );
+      });
+      $("matrixConfidence").addEventListener("change", event => {
+        writeMatrixState({ confidence: event.target.value }, { push: true });
+      });
+      const clearMatrixFilters = () => {
+        writeMatrixState({ outcome: "all", error: "", confidence: "" });
+      };
+      $("matrixClearFilters").addEventListener("click", clearMatrixFilters);
+      $("matrixEmptyClear").addEventListener("click", clearMatrixFilters);
+      $("matrixBody").addEventListener("click", event => {
+        const button = event.target.closest(".matrix-cell-btn");
+        if (!button) return;
+        selectMatrixCell(button.dataset.comparisonId);
+      });
+      $("matrixBody").addEventListener("keydown", event => {
+        if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) {
+          return;
+        }
+        const current = event.target.closest(".matrix-cell-btn");
+        if (!current) return;
+        let target = null;
+        if (["ArrowLeft", "ArrowRight"].includes(event.key)) {
+          const rowButtons = [...current.closest("tr").querySelectorAll(".matrix-cell-btn")];
+          const index = rowButtons.indexOf(current);
+          target = rowButtons[index + (event.key === "ArrowRight" ? 1 : -1)] || null;
+        } else {
+          const rows = [...$("matrixBody").querySelectorAll("tr[data-matrix-document]")];
+          const rowIndex = rows.indexOf(current.closest("tr"));
+          const targetRow = rows[rowIndex + (event.key === "ArrowDown" ? 1 : -1)];
+          target = targetRow
+            ? targetRow.querySelector(
+                `.matrix-cell-btn[data-field="${CSS.escape(current.dataset.field)}"]`
+              )
+            : null;
+        }
+        if (!target) return;
+        event.preventDefault();
+        target.click();
+      });
       window.addEventListener("hashchange", renderRoute);
       window.addEventListener("popstate", renderRoute);
       mobileQuery.addEventListener("change", syncRailMode);
       populateDocumentControls();
       populateEvidenceControls();
+      populateMatrixControls();
       const initialPath = location.hash.replace(/^#\/?/, "").split("?", 1)[0];
       if (!routes[initialPath]) {
         history.replaceState(null, "", "#/overview");

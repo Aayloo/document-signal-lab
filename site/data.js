@@ -4307,6 +4307,6119 @@ window.DSL_DATA = {
       "baseline_visible": true,
       "independent_of_baseline": false,
       "status": "provisional_reference_complete_pending_independent_human_review"
+    },
+    "comparisons": [
+      {
+        "comparison_id": "BOC_MPR_20250129|horizon",
+        "document_id": "BOC_MPR_20250129",
+        "field": "horizon",
+        "baseline_label": "0_3_months",
+        "reference_label": "over_12_months",
+        "baseline_confidence": "medium",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "conflicting_specific_labels",
+        "baseline_rationale_code": "only_label_with_rule_hits",
+        "reference_rationale": "The projection covers growth in both 2025 and 2026.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "BOC_MPR_20250129_E04",
+            "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 15",
+            "quote_sha256": "fc1a3344596a98cd1bd5a90ce91f85fbdfb2dac227b0fc2b33f66263dc362e3b",
+            "score": 2,
+            "quote": "In China, policy measures are fuelling economic activity in the near term, with a slowdown expected later in the projection.",
+            "block_id": "BOC_MPR_20250129_B00015",
+            "document_id": "BOC_MPR_20250129"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 14",
+            "quote": "Canadian economic growth is forecast to average 1.8% in 2025 and 2026. Household spending strengthens and is anticipated to remain robust, supported by past cuts to interest rates. Excess supply is expected to gradually dissipate over the projection.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "BOC_MPR_20250129"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20250129|inflation_focus",
+        "document_id": "BOC_MPR_20250129",
+        "field": "inflation_focus",
+        "baseline_label": "near_target",
+        "reference_label": "near_target",
+        "baseline_confidence": "medium",
+        "reference_confidence": "high",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "only_label_with_rule_hits",
+        "reference_rationale": "Inflation is expected to remain near the 2 percent target over the projection horizon.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "BOC_MPR_20250129_E01",
+            "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 16",
+            "quote_sha256": "4f4a8d7634d13ea55c1d224fd6b9a3a144d2de91c63db0c1d8e278911004f70a",
+            "score": 1,
+            "quote": "Both upside and downside risks surround the outlook, and the Bank is equally concerned with inflation rising above the 2% target or falling below it.",
+            "block_id": "BOC_MPR_20250129_B00016",
+            "document_id": "BOC_MPR_20250129"
+          },
+          {
+            "excerpt_id": "BOC_MPR_20250129_E03",
+            "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 12",
+            "quote_sha256": "d2fa63934239dfa46690d51f8fc29eee59bcdbc32f23024b6d386589d089d618",
+            "score": 1,
+            "quote": "Inflation is expected to remain near the 2% target over the projection horizon .",
+            "block_id": "BOC_MPR_20250129_B00012",
+            "document_id": "BOC_MPR_20250129"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 12",
+            "quote": "Inflation is expected to remain near the 2% target over the projection horizon .",
+            "quote_is_exact": true,
+            "excerpt_id": "BOC_MPR_20250129_E03",
+            "block_id": "BOC_MPR_20250129_B00012",
+            "document_id": "BOC_MPR_20250129"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20250129|market_stance",
+        "document_id": "BOC_MPR_20250129",
+        "field": "market_stance",
+        "baseline_label": "unclear",
+        "reference_label": "mixed",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Growth is expected to strengthen without new tariffs, but tariff threats are a major source of uncertainty.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "BOC_MPR_20250129_E01",
+            "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 16",
+            "quote_sha256": "4f4a8d7634d13ea55c1d224fd6b9a3a144d2de91c63db0c1d8e278911004f70a",
+            "score": 0,
+            "quote": "Both upside and downside risks surround the outlook, and the Bank is equally concerned with inflation rising above the 2% target or falling below it.",
+            "block_id": "BOC_MPR_20250129_B00016",
+            "document_id": "BOC_MPR_20250129"
+          },
+          {
+            "excerpt_id": "BOC_MPR_20250129_E04",
+            "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 15",
+            "quote_sha256": "fc1a3344596a98cd1bd5a90ce91f85fbdfb2dac227b0fc2b33f66263dc362e3b",
+            "score": 0,
+            "quote": "In China, policy measures are fuelling economic activity in the near term, with a slowdown expected later in the projection.",
+            "block_id": "BOC_MPR_20250129_B00015",
+            "document_id": "BOC_MPR_20250129"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—January 2025 > block 4",
+            "quote": "In the absence of new tariffs, growth is forecast to strengthen, and inflation remains close to 2%.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "BOC_MPR_20250129"
+          },
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 16",
+            "quote": "Both upside and downside risks surround the outlook, and the Bank is equally concerned with inflation rising above the 2% target or falling below it.",
+            "quote_is_exact": true,
+            "excerpt_id": "BOC_MPR_20250129_E01",
+            "block_id": "BOC_MPR_20250129_B00016",
+            "document_id": "BOC_MPR_20250129"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20250129|rate_direction",
+        "document_id": "BOC_MPR_20250129",
+        "field": "rate_direction",
+        "baseline_label": "unclear",
+        "reference_label": "easing",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The Bank reduced the overnight rate target by 25 basis points.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "BOC_MPR_20250129_E02",
+            "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 11",
+            "quote_sha256": "7659e4f10059c5547d88a633f1724d5128f5099531258c3a2b8d6d0c2bda2035",
+            "score": 0,
+            "quote": "Inflation rates for most major components of the consumer price index are below their historical averages, but inflation in shelter prices is elevated and is easing slowly.",
+            "block_id": "BOC_MPR_20250129_B00011",
+            "document_id": "BOC_MPR_20250129"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Bank of Canada reduces policy rate by 25 basis points to 3%, announces end of quantitative tightening > block 7",
+            "quote": "The Bank of Canada today reduced its target for the overnight rate to 3%, with the Bank Rate at 3.25% and the deposit rate at 2.95%.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "BOC_MPR_20250129"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20250129|risk_appetite",
+        "document_id": "BOC_MPR_20250129",
+        "field": "risk_appetite",
+        "baseline_label": "not_mentioned",
+        "reference_label": "not_mentioned",
+        "baseline_confidence": "medium",
+        "reference_confidence": "medium",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+        "reference_rationale": "The report states no portfolio or market risk-appetite preference.",
+        "baseline_evidence": [],
+        "reference_evidence": [
+          {
+            "locator": "full-document screening: portfolio risk appetite",
+            "quote": null,
+            "quote_is_exact": false,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "BOC_MPR_20250129"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20250416|horizon",
+        "document_id": "BOC_MPR_20250416",
+        "field": "horizon",
+        "baseline_label": "unclear",
+        "reference_label": "unclear",
+        "baseline_confidence": "low",
+        "reference_confidence": "low",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The report presents a wide range of scenarios without one signal-validity horizon.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "BOC_MPR_20250416_E02",
+            "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Outlook > block 11",
+            "quote_sha256": "3fcd0b1ffc1a067b6c19dc18e55133cf620748b83638085977e0f6e59cf17b6f",
+            "score": 0,
+            "quote": "The trade conflict has made the outlook for the Canadian economy highly uncertain.",
+            "block_id": "BOC_MPR_20250416_B00011",
+            "document_id": "BOC_MPR_20250416"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Outlook > block 11",
+            "quote": "The trade conflict has made the outlook for the Canadian economy highly uncertain.",
+            "quote_is_exact": true,
+            "excerpt_id": "BOC_MPR_20250416_E02",
+            "block_id": "BOC_MPR_20250416_B00011",
+            "document_id": "BOC_MPR_20250416"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20250416|inflation_focus",
+        "document_id": "BOC_MPR_20250416",
+        "field": "inflation_focus",
+        "baseline_label": "near_target",
+        "reference_label": "mixed",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "conflicting_specific_labels",
+        "baseline_rationale_code": "only_label_with_rule_hits",
+        "reference_rationale": "Tariffs add price pressures while removal of the carbon tax lowers energy prices.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "BOC_MPR_20250416_E01",
+            "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Current conditions > block 7",
+            "quote_sha256": "95a74726c5e78f7fe0be9950f8c8ac9ef2c87cb5ce81645dea703066b5ff9d3b",
+            "score": 1,
+            "quote": "Inflation was near the 2% target in the fourth quarter of 2024, and interest rate cuts had bolstered economic growth.",
+            "block_id": "BOC_MPR_20250416_B00007",
+            "document_id": "BOC_MPR_20250416"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Overview > block 5",
+            "quote": "While tariffs are expected to increase price pressures, removing the consumer carbon tax has lowered energy prices.",
+            "quote_is_exact": true,
+            "excerpt_id": "BOC_MPR_20250416_E05",
+            "block_id": "BOC_MPR_20250416_B00005",
+            "document_id": "BOC_MPR_20250416"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20250416|market_stance",
+        "document_id": "BOC_MPR_20250416",
+        "field": "market_stance",
+        "baseline_label": "unclear",
+        "reference_label": "mixed",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Prior growth was strong, but tariffs and trade uncertainty are expected to weaken activity while affecting prices.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "BOC_MPR_20250416_E03",
+            "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Risks > block 15",
+            "quote_sha256": "0ed8306ece6c79a42118907db82f418ca830580e0992bd56b2a854a9f5ced2ab",
+            "score": 0,
+            "quote": "Given the unprecedented shift in the direction of US trade policy, there is considerable uncertainty about how tariffs could impact the economy.",
+            "block_id": "BOC_MPR_20250416_B00015",
+            "document_id": "BOC_MPR_20250416"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Overview > block 5",
+            "quote": "However, the escalating trade conflict is diminishing growth prospects.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "BOC_MPR_20250416"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20250416|rate_direction",
+        "document_id": "BOC_MPR_20250416",
+        "field": "rate_direction",
+        "baseline_label": "easing",
+        "reference_label": "hold",
+        "baseline_confidence": "medium",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "conflicting_specific_labels",
+        "baseline_rationale_code": "only_label_with_rule_hits",
+        "reference_rationale": "The Bank held the policy rate at 2.75 percent.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "BOC_MPR_20250416_E01",
+            "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Current conditions > block 7",
+            "quote_sha256": "95a74726c5e78f7fe0be9950f8c8ac9ef2c87cb5ce81645dea703066b5ff9d3b",
+            "score": 2,
+            "quote": "Inflation was near the 2% target in the fourth quarter of 2024, and interest rate cuts had bolstered economic growth.",
+            "block_id": "BOC_MPR_20250416_B00007",
+            "document_id": "BOC_MPR_20250416"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—April 2025 > block 23",
+            "quote": "Bank of Canada holds policy rate at 2¾%",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "BOC_MPR_20250416"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20250416|risk_appetite",
+        "document_id": "BOC_MPR_20250416",
+        "field": "risk_appetite",
+        "baseline_label": "not_mentioned",
+        "reference_label": "not_mentioned",
+        "baseline_confidence": "medium",
+        "reference_confidence": "medium",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+        "reference_rationale": "No portfolio or market risk-appetite choice is stated.",
+        "baseline_evidence": [],
+        "reference_evidence": [
+          {
+            "locator": "full-document screening: portfolio risk appetite",
+            "quote": null,
+            "quote_is_exact": false,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "BOC_MPR_20250416"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20251029|horizon",
+        "document_id": "BOC_MPR_20251029",
+        "field": "horizon",
+        "baseline_label": "unclear",
+        "reference_label": "over_12_months",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Projections extend through 2026 and 2027.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "BOC_MPR_20251029_E01",
+            "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Outlook > block 11",
+            "quote_sha256": "b6d9bbc081c2d7885566d0783b25b44efe73558222ff0bee3d701f05004588e9",
+            "score": 0,
+            "quote": "Reflecting these two competing forces, inflation remains near the 2% target over the projection horizon.",
+            "block_id": "BOC_MPR_20251029_B00011",
+            "document_id": "BOC_MPR_20251029"
+          },
+          {
+            "excerpt_id": "BOC_MPR_20251029_E03",
+            "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Projections > block 15",
+            "quote_sha256": "fd340d6e35d577f8158ea8be332822e8e4729c37b05df0c3cd39f6c85a9dbe6f",
+            "score": 0,
+            "quote": "Inflation is expected to remain around 2% over the projection horizon.",
+            "block_id": "BOC_MPR_20251029_B00015",
+            "document_id": "BOC_MPR_20251029"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Projections > block 15",
+            "quote": "Economic growth in Canada is projected to strengthen from around 0.75% in the second half of 2025, with annual growth averaging 1.4% over 2026 and 2027. Inflation is expected to remain around 2% over the projection horizon.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "BOC_MPR_20251029"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20251029|inflation_focus",
+        "document_id": "BOC_MPR_20251029",
+        "field": "inflation_focus",
+        "baseline_label": "near_target",
+        "reference_label": "near_target",
+        "baseline_confidence": "medium",
+        "reference_confidence": "medium",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "only_label_with_rule_hits",
+        "reference_rationale": "Total inflation is near 2 percent and projected to remain around target, although underlying inflation is somewhat higher.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "BOC_MPR_20251029_E01",
+            "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Outlook > block 11",
+            "quote_sha256": "b6d9bbc081c2d7885566d0783b25b44efe73558222ff0bee3d701f05004588e9",
+            "score": 1,
+            "quote": "Reflecting these two competing forces, inflation remains near the 2% target over the projection horizon.",
+            "block_id": "BOC_MPR_20251029_B00011",
+            "document_id": "BOC_MPR_20251029"
+          },
+          {
+            "excerpt_id": "BOC_MPR_20251029_E02",
+            "locator": "html:main#main-content > Monetary Policy Report—October 2025 > In focus > Assessing underlying inflation > block 20",
+            "quote_sha256": "bee21f2c5e858babe1e4223cd417ef331b55df10f8708d32dba1fd6495bfe879",
+            "score": 1,
+            "quote": "The goal of monetary policy is to keep total inflation close to the 2% target.",
+            "block_id": "BOC_MPR_20251029_B00020",
+            "document_id": "BOC_MPR_20251029"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Projections > block 15",
+            "quote": "Inflation is expected to remain around 2% over the projection horizon.",
+            "quote_is_exact": true,
+            "excerpt_id": "BOC_MPR_20251029_E03",
+            "block_id": "BOC_MPR_20251029_B00015",
+            "document_id": "BOC_MPR_20251029"
+          },
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Overview > block 5",
+            "quote": "Total inflation has been around 2%, while underlying inflation has continued to be about 2½%.",
+            "quote_is_exact": true,
+            "excerpt_id": "BOC_MPR_20251029_E04",
+            "block_id": "BOC_MPR_20251029_B00005",
+            "document_id": "BOC_MPR_20251029"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20251029|market_stance",
+        "document_id": "BOC_MPR_20251029",
+        "field": "market_stance",
+        "baseline_label": "not_mentioned",
+        "reference_label": "risk_off",
+        "baseline_confidence": "medium",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+        "reference_rationale": "Tariffs reduce demand and the report describes a lasting negative impact on activity.",
+        "baseline_evidence": [],
+        "reference_evidence": [
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Outlook > block 11",
+            "quote": "The ongoing trade conflict is fundamentally reshaping Canada’s economy and will have a lasting negative impact on economic activity.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "BOC_MPR_20251029"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20251029|rate_direction",
+        "document_id": "BOC_MPR_20251029",
+        "field": "rate_direction",
+        "baseline_label": "unclear",
+        "reference_label": "easing",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The Bank lowered the policy rate to 2.25 percent.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "BOC_MPR_20251029_E02",
+            "locator": "html:main#main-content > Monetary Policy Report—October 2025 > In focus > Assessing underlying inflation > block 20",
+            "quote_sha256": "bee21f2c5e858babe1e4223cd417ef331b55df10f8708d32dba1fd6495bfe879",
+            "score": 0,
+            "quote": "The goal of monetary policy is to keep total inflation close to the 2% target.",
+            "block_id": "BOC_MPR_20251029_B00020",
+            "document_id": "BOC_MPR_20251029"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—October 2025 > block 24",
+            "quote": "Bank of Canada lowers policy rate to 2¼%",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "BOC_MPR_20251029"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20251029|risk_appetite",
+        "document_id": "BOC_MPR_20251029",
+        "field": "risk_appetite",
+        "baseline_label": "not_mentioned",
+        "reference_label": "not_mentioned",
+        "baseline_confidence": "medium",
+        "reference_confidence": "medium",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+        "reference_rationale": "No portfolio or market risk-appetite choice is stated.",
+        "baseline_evidence": [],
+        "reference_evidence": [
+          {
+            "locator": "full-document screening: portfolio risk appetite",
+            "quote": null,
+            "quote_is_exact": false,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "BOC_MPR_20251029"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20260429|horizon",
+        "document_id": "BOC_MPR_20260429",
+        "field": "horizon",
+        "baseline_label": "unclear",
+        "reference_label": "3_12_months",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Inflation is projected to rise in the near term before easing toward 2 percent in early 2027.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "BOC_MPR_20260429_E01",
+            "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Overview > block 5",
+            "quote_sha256": "ff7f3da595724e64c023bf6acb1c4d64d9a6d192670d9c5b52221609d0c48748",
+            "score": 0,
+            "quote": "Since the war began, oil prices have risen, pushing inflation up, and the outlook has become more uncertain.",
+            "block_id": "BOC_MPR_20260429_B00005",
+            "document_id": "BOC_MPR_20260429"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Outlook > block 11",
+            "quote": "Inflation is projected to rise in the near term before easing toward 2% in early 2027, while economic growth remains modest.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "BOC_MPR_20260429"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20260429|inflation_focus",
+        "document_id": "BOC_MPR_20260429",
+        "field": "inflation_focus",
+        "baseline_label": "unclear",
+        "reference_label": "above_target",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Inflation rose and is expected to rise further before easing toward target.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "BOC_MPR_20260429_E01",
+            "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Overview > block 5",
+            "quote_sha256": "ff7f3da595724e64c023bf6acb1c4d64d9a6d192670d9c5b52221609d0c48748",
+            "score": 0,
+            "quote": "Since the war began, oil prices have risen, pushing inflation up, and the outlook has become more uncertain.",
+            "block_id": "BOC_MPR_20260429_B00005",
+            "document_id": "BOC_MPR_20260429"
+          },
+          {
+            "excerpt_id": "BOC_MPR_20260429_E03",
+            "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Current conditions > block 7",
+            "quote_sha256": "32944d9a6c2015a50e8c23d144ec4675b4b794a3600c1404cb94039f8ef30db9",
+            "score": 0,
+            "quote": "After being close to 2% for more than a year, inflation increased in March as the war in the Middle East pushed up oil prices.",
+            "block_id": "BOC_MPR_20260429_B00007",
+            "document_id": "BOC_MPR_20260429"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Current conditions > block 7",
+            "quote": "After being close to 2% for more than a year, inflation increased in March as the war in the Middle East pushed up oil prices.",
+            "quote_is_exact": true,
+            "excerpt_id": "BOC_MPR_20260429_E03",
+            "block_id": "BOC_MPR_20260429_B00007",
+            "document_id": "BOC_MPR_20260429"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20260429|market_stance",
+        "document_id": "BOC_MPR_20260429",
+        "field": "market_stance",
+        "baseline_label": "unclear",
+        "reference_label": "risk_off",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Activity is on a lower path and inflation is higher after the energy shock.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "BOC_MPR_20260429_E02",
+            "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Outlook > block 11",
+            "quote_sha256": "2d6e60c5b83ea252961195f42933e6372d9521afe4741422138d86501764a2ee",
+            "score": 0,
+            "quote": "The Canadian economy continues to adjust to US tariffs and trade uncertainty, with economic activity on a lower path than before tariffs were imposed.",
+            "block_id": "BOC_MPR_20260429_B00011",
+            "document_id": "BOC_MPR_20260429"
+          },
+          {
+            "excerpt_id": "BOC_MPR_20260429_E04",
+            "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Tariff and other assumptions > block 9",
+            "quote_sha256": "b27364d0215f7a162501a285b81f20f330e7eb48c33bc1da9f6d9e63f47cac41",
+            "score": 0,
+            "quote": "But the future of trade in North America remains a key source of uncertainty.",
+            "block_id": "BOC_MPR_20260429_B00009",
+            "document_id": "BOC_MPR_20260429"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Outlook > block 11",
+            "quote": "The Canadian economy continues to adjust to US tariffs and trade uncertainty, with economic activity on a lower path than before tariffs were imposed.",
+            "quote_is_exact": true,
+            "excerpt_id": "BOC_MPR_20260429_E02",
+            "block_id": "BOC_MPR_20260429_B00011",
+            "document_id": "BOC_MPR_20260429"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20260429|rate_direction",
+        "document_id": "BOC_MPR_20260429",
+        "field": "rate_direction",
+        "baseline_label": "not_mentioned",
+        "reference_label": "hold",
+        "baseline_confidence": "medium",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+        "reference_rationale": "The Bank maintained the policy rate at 2.25 percent.",
+        "baseline_evidence": [],
+        "reference_evidence": [
+          {
+            "locator": "html:main#main-content > Monetary Policy Report—April 2026 > block 27",
+            "quote": "Bank of Canada maintains policy rate at 2¼%",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "BOC_MPR_20260429"
+          }
+        ]
+      },
+      {
+        "comparison_id": "BOC_MPR_20260429|risk_appetite",
+        "document_id": "BOC_MPR_20260429",
+        "field": "risk_appetite",
+        "baseline_label": "not_mentioned",
+        "reference_label": "not_mentioned",
+        "baseline_confidence": "medium",
+        "reference_confidence": "medium",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+        "reference_rationale": "No portfolio or market risk-appetite choice is stated.",
+        "baseline_evidence": [],
+        "reference_evidence": [
+          {
+            "locator": "full-document screening: portfolio risk appetite",
+            "quote": null,
+            "quote_is_exact": false,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "BOC_MPR_20260429"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202505|horizon",
+        "document_id": "ECB_FSR_202505",
+        "field": "horizon",
+        "baseline_label": "unclear",
+        "reference_label": "unclear",
+        "baseline_confidence": "low",
+        "reference_confidence": "low",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The report discusses current vulnerabilities and tail events without a single signal-validity horizon.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202505_E02",
+            "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+            "quote_sha256": "819c05bcaed69e05491a7e73e7ce88a8f63a12792875c9a03f9d05ac710ae24b",
+            "score": 0,
+            "quote": "That said, the credit risk outlook for corporate and household portfolios remains tilted to the downside, given weak macro-financial conditions, the lagged impact of high interest rates on borrowers and escalating trade tensions.",
+            "block_id": "ECB_FSR_202505_B00036",
+            "document_id": "ECB_FSR_202505"
+          },
+          {
+            "excerpt_id": "ECB_FSR_202505_E04",
+            "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > Chart 4 > block 43",
+            "quote_sha256": "b0f2c3c4ae747638ed7e3ea82474078b9e1981129d92018ad3a5206b27b2dd75",
+            "score": 0,
+            "quote": "However, weak economic conditions, coupled with rising protectionism and trade policy uncertainty, have led to a deteriorating credit risk outlook, exposing the NBFI sector to revaluation losses from unexpected downgrades and increasing default risk.",
+            "block_id": "ECB_FSR_202505_B00043",
+            "document_id": "ECB_FSR_202505"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:div.section > Overview > Stretched valuations and declining non-bank liquidity make markets prone to further outsized reactions > block 26",
+            "quote": "In fact, real estate markets are highly sensitive to fluctuations in long-term interest rates and business cycle developments, which implies notable downside risks against the current backdrop of high macroeconomic uncertainty and geopolitical risks.",
+            "quote_is_exact": true,
+            "excerpt_id": "ECB_FSR_202505_E05",
+            "block_id": "ECB_FSR_202505_B00026",
+            "document_id": "ECB_FSR_202505"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202505|inflation_focus",
+        "document_id": "ECB_FSR_202505",
+        "field": "inflation_focus",
+        "baseline_label": "unclear",
+        "reference_label": "unclear",
+        "baseline_confidence": "low",
+        "reference_confidence": "low",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The report says trade tensions could affect inflation but does not establish a directional inflation regime.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202505_E01",
+            "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+            "quote_sha256": "c3c295093104a6b6f20e80ce7744627495bbf5752a92dca1bba97188924fa04f",
+            "score": 0,
+            "quote": "Although the announcements of trade agreements between the United States and some of its trading partners point towards an easing of trade tensions, concerns remain that these tensions could escalate into a trade war with the potential for significant adverse impacts on global growth, inflation and asset prices.",
+            "block_id": "ECB_FSR_202505_B00011",
+            "document_id": "ECB_FSR_202505"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+            "quote": "Although the announcements of trade agreements between the United States and some of its trading partners point towards an easing of trade tensions, concerns remain that these tensions could escalate into a trade war with the potential for significant adverse impacts on global growth, inflation and asset prices.",
+            "quote_is_exact": true,
+            "excerpt_id": "ECB_FSR_202505_E01",
+            "block_id": "ECB_FSR_202505_B00011",
+            "document_id": "ECB_FSR_202505"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202505|market_stance",
+        "document_id": "ECB_FSR_202505",
+        "field": "market_stance",
+        "baseline_label": "unclear",
+        "reference_label": "risk_off",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The report highlights weak conditions, deteriorating credit risk and downside risks after a major uncertainty shock.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202505_E01",
+            "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+            "quote_sha256": "c3c295093104a6b6f20e80ce7744627495bbf5752a92dca1bba97188924fa04f",
+            "score": 0,
+            "quote": "Although the announcements of trade agreements between the United States and some of its trading partners point towards an easing of trade tensions, concerns remain that these tensions could escalate into a trade war with the potential for significant adverse impacts on global growth, inflation and asset prices.",
+            "block_id": "ECB_FSR_202505_B00011",
+            "document_id": "ECB_FSR_202505"
+          },
+          {
+            "excerpt_id": "ECB_FSR_202505_E02",
+            "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+            "quote_sha256": "819c05bcaed69e05491a7e73e7ce88a8f63a12792875c9a03f9d05ac710ae24b",
+            "score": 0,
+            "quote": "That said, the credit risk outlook for corporate and household portfolios remains tilted to the downside, given weak macro-financial conditions, the lagged impact of high interest rates on borrowers and escalating trade tensions.",
+            "block_id": "ECB_FSR_202505_B00036",
+            "document_id": "ECB_FSR_202505"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+            "quote": "That said, the credit risk outlook for corporate and household portfolios remains tilted to the downside, given weak macro-financial conditions, the lagged impact of high interest rates on borrowers and escalating trade tensions.",
+            "quote_is_exact": true,
+            "excerpt_id": "ECB_FSR_202505_E02",
+            "block_id": "ECB_FSR_202505_B00036",
+            "document_id": "ECB_FSR_202505"
+          },
+          {
+            "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > Chart 4 > block 43",
+            "quote": "However, weak economic conditions, coupled with rising protectionism and trade policy uncertainty, have led to a deteriorating credit risk outlook, exposing the NBFI sector to revaluation losses from unexpected downgrades and increasing default risk.",
+            "quote_is_exact": true,
+            "excerpt_id": "ECB_FSR_202505_E04",
+            "block_id": "ECB_FSR_202505_B00043",
+            "document_id": "ECB_FSR_202505"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202505|rate_direction",
+        "document_id": "ECB_FSR_202505",
+        "field": "rate_direction",
+        "baseline_label": "unclear",
+        "reference_label": "easing",
+        "baseline_confidence": "low",
+        "reference_confidence": "low",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The report refers to easing monetary policy supporting commercial real estate, without specifying a future policy path.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202505_E01",
+            "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+            "quote_sha256": "c3c295093104a6b6f20e80ce7744627495bbf5752a92dca1bba97188924fa04f",
+            "score": 0,
+            "quote": "Although the announcements of trade agreements between the United States and some of its trading partners point towards an easing of trade tensions, concerns remain that these tensions could escalate into a trade war with the potential for significant adverse impacts on global growth, inflation and asset prices.",
+            "block_id": "ECB_FSR_202505_B00011",
+            "document_id": "ECB_FSR_202505"
+          },
+          {
+            "excerpt_id": "ECB_FSR_202505_E02",
+            "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+            "quote_sha256": "819c05bcaed69e05491a7e73e7ce88a8f63a12792875c9a03f9d05ac710ae24b",
+            "score": 0,
+            "quote": "That said, the credit risk outlook for corporate and household portfolios remains tilted to the downside, given weak macro-financial conditions, the lagged impact of high interest rates on borrowers and escalating trade tensions.",
+            "block_id": "ECB_FSR_202505_B00036",
+            "document_id": "ECB_FSR_202505"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:div.section > Overview > Stretched valuations and declining non-bank liquidity make markets prone to further outsized reactions > block 26",
+            "quote": "n in euro area commercial real estate (CRE) markets appears to be bottoming out as recent price corrections have reduced broader overvaluation, while easing monetary policy has strengthened confidence in CRE markets to some extent ( Section 1.5 ). That said, downside risks prevail, as the sector continues to be challenged by structural factors such as lower demand for office space and for non-prime and non-energy efficient properties – which is a",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "ECB_FSR_202505"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202505|risk_appetite",
+        "document_id": "ECB_FSR_202505",
+        "field": "risk_appetite",
+        "baseline_label": "unclear",
+        "reference_label": "not_mentioned",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "abstention_state_mismatch",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The report discusses risk sentiment and vulnerabilities but states no portfolio risk-appetite choice.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202505_E03",
+            "locator": "html:div.section > 4 Non-bank financial sector > 4.2 Liquidity mismatches and increasing leverage in parts of the investment fund sector > Chart 4.4 > block 326",
+            "quote_sha256": "8d6f94bd738692744e583b742766d168ac348c11406cd2359810d9edf611b8ba",
+            "score": 0,
+            "quote": "They make significant use of synthetic leverage in the form of derivative exposures, which may give rise to margin calls during spikes of market volatility and re-enforce liquidity vulnerabilities in the sector.",
+            "block_id": "ECB_FSR_202505_B00326",
+            "document_id": "ECB_FSR_202505"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "full-document screening: portfolio risk appetite",
+            "quote": null,
+            "quote_is_exact": false,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "ECB_FSR_202505"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202511|horizon",
+        "document_id": "ECB_FSR_202511",
+        "field": "horizon",
+        "baseline_label": "unclear",
+        "reference_label": "unclear",
+        "baseline_confidence": "low",
+        "reference_confidence": "low",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Near- and longer-term risks are discussed without one document-level validity horizon.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202511_E04",
+            "locator": "html:div.section > 3 Euro area banking sector > 3.1 An improving near-term outlook for banking sector profitability, although some downside risks remain > Chart 3.3 > block 232",
+            "quote_sha256": "273a201847140be487d08b37ad75e071535164ede4ab55548928285f4d795432",
+            "score": 0,
+            "quote": "That said, these benign profitability projections remain subject to downside risks.",
+            "block_id": "ECB_FSR_202511_B00232",
+            "document_id": "ECB_FSR_202511"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:div.section > 3 Euro area banking sector > 3.1 An improving near-term outlook for banking sector profitability, although some downside risks remain > Chart 3.3 > block 232",
+            "quote": "That said, these benign profitability projections remain subject to downside risks.",
+            "quote_is_exact": true,
+            "excerpt_id": "ECB_FSR_202511_E04",
+            "block_id": "ECB_FSR_202511_B00232",
+            "document_id": "ECB_FSR_202511"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202511|inflation_focus",
+        "document_id": "ECB_FSR_202511",
+        "field": "inflation_focus",
+        "baseline_label": "near_target",
+        "reference_label": "near_target",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "only_label_with_rule_hits",
+        "reference_rationale": "Inflation is described as stabilising around the ECB's 2 percent target.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202511_E03",
+            "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Some fiscal paths may raise debt sustainability concerns > Chart 1.4 > block 87",
+            "quote_sha256": "c6465cb7307095fa4bec93b8f2c1fba81992bcbd2b8d639dc87e373fcbf0a1c2",
+            "score": 1,
+            "quote": "Higher interest rates, coupled with inflation stabilising around the ECB’s 2% target and subdued real economic growth, imply that the favourable impact of the interest rate-growth differential on debt levels will fade.",
+            "block_id": "ECB_FSR_202511_B00087",
+            "document_id": "ECB_FSR_202511"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Some fiscal paths may raise debt sustainability concerns > Chart 1.4 > block 87",
+            "quote": "Higher interest rates, coupled with inflation stabilising around the ECB’s 2% target and subdued real economic growth, imply that the favourable impact of the interest rate-growth differential on debt levels will fade.",
+            "quote_is_exact": true,
+            "excerpt_id": "ECB_FSR_202511_E03",
+            "block_id": "ECB_FSR_202511_B00087",
+            "document_id": "ECB_FSR_202511"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202511|market_stance",
+        "document_id": "ECB_FSR_202511",
+        "field": "market_stance",
+        "baseline_label": "risk_on",
+        "reference_label": "risk_off",
+        "baseline_confidence": "medium",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "conflicting_specific_labels",
+        "baseline_rationale_code": "only_label_with_rule_hits",
+        "reference_rationale": "Vulnerabilities remain elevated and risk sentiment could deteriorate again.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202511_E05",
+            "locator": "html:div.section > 2 Financial markets > 2.2 Compressed risk pricing in equity and corporate bond markets > block 171",
+            "quote_sha256": "14699e20442583edb20599f9c4c5ba9966c542af86f3e146c8ac812aa04d0327",
+            "score": 3,
+            "quote": "In the United States, policy rates are expected to fall sharply and the end of quantitative tightening has been announced, while the probability of recession has recently declined.",
+            "block_id": "ECB_FSR_202511_B00171",
+            "document_id": "ECB_FSR_202511"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > block 54",
+            "quote": "Additionally, it is possible that risk sentiment could deteriorate again as some risky asset valuations remain high, with relatively benign pricing seemingly at odds with prevailing uncertainties about macro-financial and geoeconomic conditions.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "ECB_FSR_202511"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202511|rate_direction",
+        "document_id": "ECB_FSR_202511",
+        "field": "rate_direction",
+        "baseline_label": "unclear",
+        "reference_label": "easing",
+        "baseline_confidence": "low",
+        "reference_confidence": "low",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The report cites expectations that US policy rates will fall sharply; the directional signal is market-based rather than an ECB decision.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202511_E01",
+            "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > block 10",
+            "quote_sha256": "99c766bfc2cd88378c781efc4edaca8c39ebf02ceb6196be4bf30cf44326b756",
+            "score": 0,
+            "quote": "Despite the easing of trade tensions, the current environment remains one of elevated uncertainty and, if history is any guide, renewed spikes in trade policy uncertainty cannot be ruled out down the road ( Chart 1 , panel a).",
+            "block_id": "ECB_FSR_202511_B00010",
+            "document_id": "ECB_FSR_202511"
+          },
+          {
+            "excerpt_id": "ECB_FSR_202511_E02",
+            "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > Chart 1 > block 17",
+            "quote_sha256": "58b1effb91acfb80aa7a67d7097f928dde5e33c25c00fd4c58a7f2ffb011b8f7",
+            "score": 0,
+            "quote": "Should they occur, such sudden market drawdowns could pose balance sheet challenges for euro area non-banks, given their persistent liquidity and leverage vulnerabilities, increasing the risk of fire sales which could amplify market stress.",
+            "block_id": "ECB_FSR_202511_B00017",
+            "document_id": "ECB_FSR_202511"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:div.section > 2 Financial markets > 2.2 Compressed risk pricing in equity and corporate bond markets > block 171",
+            "quote": "In the United States, policy rates are expected to fall sharply and the end of quantitative tightening has been announced, while the probability of recession has recently declined.",
+            "quote_is_exact": true,
+            "excerpt_id": "ECB_FSR_202511_E05",
+            "block_id": "ECB_FSR_202511_B00171",
+            "document_id": "ECB_FSR_202511"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202511|risk_appetite",
+        "document_id": "ECB_FSR_202511",
+        "field": "risk_appetite",
+        "baseline_label": "unclear",
+        "reference_label": "not_mentioned",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "abstention_state_mismatch",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The report identifies leverage and liquidity vulnerabilities but states no portfolio risk-appetite preference.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202511_E02",
+            "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > Chart 1 > block 17",
+            "quote_sha256": "58b1effb91acfb80aa7a67d7097f928dde5e33c25c00fd4c58a7f2ffb011b8f7",
+            "score": 0,
+            "quote": "Should they occur, such sudden market drawdowns could pose balance sheet challenges for euro area non-banks, given their persistent liquidity and leverage vulnerabilities, increasing the risk of fire sales which could amplify market stress.",
+            "block_id": "ECB_FSR_202511_B00017",
+            "document_id": "ECB_FSR_202511"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "full-document screening: portfolio risk appetite",
+            "quote": null,
+            "quote_is_exact": false,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "ECB_FSR_202511"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202605|horizon",
+        "document_id": "ECB_FSR_202605",
+        "field": "horizon",
+        "baseline_label": "unclear",
+        "reference_label": "unclear",
+        "baseline_confidence": "low",
+        "reference_confidence": "low",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The severity and duration of the fallout are explicitly uncertain.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202605_E01",
+            "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+            "quote_sha256": "45573a53b694223975e59a7892cbf7757fc528246597799789d8d15dbef71a1b",
+            "score": 0,
+            "quote": "Negative surprises – including sharply deteriorating outlooks for energy markets, inflation and growth, a re-escalation of trade tensions, sudden shifts in monetary policy expectations or intensifying market concerns about AI disruption risk – could trigger abrupt sentiment shifts, with spillovers across asset classes and regions.",
+            "block_id": "ECB_FSR_202605_B00025",
+            "document_id": "ECB_FSR_202605"
+          },
+          {
+            "excerpt_id": "ECB_FSR_202605_E04",
+            "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Trade fragmentation and energy supply disruptions are clouding the outlook for the euro area > Chart 1.1 > block 62",
+            "quote_sha256": "76f0c245931f83933cff6f6e31d47391157e19a514ff0edc2253214d3ddca778",
+            "score": 0,
+            "quote": "This baseline projection now appears increasingly benign, however, with risks tilted to the upside for inflation and to the downside for growth.",
+            "block_id": "ECB_FSR_202605_B00062",
+            "document_id": "ECB_FSR_202605"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+            "quote": "Negative surprises – including sharply deteriorating outlooks for energy markets, inflation and growth, a re-escalation of trade tensions, sudden shifts in monetary policy expectations or intensifying market concerns about AI disruption risk – could trigger abrupt sentiment shifts, with spillovers across asset classes and regions.",
+            "quote_is_exact": true,
+            "excerpt_id": "ECB_FSR_202605_E01",
+            "block_id": "ECB_FSR_202605_B00025",
+            "document_id": "ECB_FSR_202605"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202605|inflation_focus",
+        "document_id": "ECB_FSR_202605",
+        "field": "inflation_focus",
+        "baseline_label": "unclear",
+        "reference_label": "above_target",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Risks are described as tilted to the upside for inflation after the energy shock.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202605_E01",
+            "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+            "quote_sha256": "45573a53b694223975e59a7892cbf7757fc528246597799789d8d15dbef71a1b",
+            "score": 0,
+            "quote": "Negative surprises – including sharply deteriorating outlooks for energy markets, inflation and growth, a re-escalation of trade tensions, sudden shifts in monetary policy expectations or intensifying market concerns about AI disruption risk – could trigger abrupt sentiment shifts, with spillovers across asset classes and regions.",
+            "block_id": "ECB_FSR_202605_B00025",
+            "document_id": "ECB_FSR_202605"
+          },
+          {
+            "excerpt_id": "ECB_FSR_202605_E03",
+            "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+            "quote_sha256": "d778fd20ba5d50f432e8ebec3dd7c9e24d714e0b489154d58b1add3635113344",
+            "score": 0,
+            "quote": "Rising energy prices and higher interest rates would exacerbate cost pressures, as would lingering tariff-related uncertainty and potential supply chain disruptions.",
+            "block_id": "ECB_FSR_202605_B00047",
+            "document_id": "ECB_FSR_202605"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Trade fragmentation and energy supply disruptions are clouding the outlook for the euro area > Chart 1.1 > block 62",
+            "quote": "This baseline projection now appears increasingly benign, however, with risks tilted to the upside for inflation and to the downside for growth.",
+            "quote_is_exact": true,
+            "excerpt_id": "ECB_FSR_202605_E04",
+            "block_id": "ECB_FSR_202605_B00062",
+            "document_id": "ECB_FSR_202605"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202605|market_stance",
+        "document_id": "ECB_FSR_202605",
+        "field": "market_stance",
+        "baseline_label": "unclear",
+        "reference_label": "risk_off",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The report is shaped by acute geopolitical stress, downside growth risks and possible abrupt market sell-offs.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202605_E02",
+            "locator": "html:div.section > Overview > Vulnerabilities among non-banks, including those active in private markets, could amplify financial market stress > Chart 3 > block 37",
+            "quote_sha256": "6c134dd54c066b97bf174a141297f2858a7f669d99aadcf33f46b5b889935e70",
+            "score": 0,
+            "quote": "Inadequate liquidity buffers in times of heightened volatility ( Chart 3 , panel c) and liquidity mismatch in open-ended investment funds, especially in corporate bond and private credit funds, could exacerbate market volatility in times of stress through procyclical selling.",
+            "block_id": "ECB_FSR_202605_B00037",
+            "document_id": "ECB_FSR_202605"
+          },
+          {
+            "excerpt_id": "ECB_FSR_202605_E03",
+            "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+            "quote_sha256": "d778fd20ba5d50f432e8ebec3dd7c9e24d714e0b489154d58b1add3635113344",
+            "score": 0,
+            "quote": "Rising energy prices and higher interest rates would exacerbate cost pressures, as would lingering tariff-related uncertainty and potential supply chain disruptions.",
+            "block_id": "ECB_FSR_202605_B00047",
+            "document_id": "ECB_FSR_202605"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:div.section > Overview > Vulnerabilities among non-banks, including those active in private markets, could amplify financial market stress > Chart 3 > block 37",
+            "quote": "Inadequate liquidity buffers in times of heightened volatility ( Chart 3 , panel c) and liquidity mismatch in open-ended investment funds, especially in corporate bond and private credit funds, could exacerbate market volatility in times of stress through procyclical selling.",
+            "quote_is_exact": true,
+            "excerpt_id": "ECB_FSR_202605_E02",
+            "block_id": "ECB_FSR_202605_B00037",
+            "document_id": "ECB_FSR_202605"
+          },
+          {
+            "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Trade fragmentation and energy supply disruptions are clouding the outlook for the euro area > Chart 1.1 > block 62",
+            "quote": "This baseline projection now appears increasingly benign, however, with risks tilted to the upside for inflation and to the downside for growth.",
+            "quote_is_exact": true,
+            "excerpt_id": "ECB_FSR_202605_E04",
+            "block_id": "ECB_FSR_202605_B00062",
+            "document_id": "ECB_FSR_202605"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202605|rate_direction",
+        "document_id": "ECB_FSR_202605",
+        "field": "rate_direction",
+        "baseline_label": "unclear",
+        "reference_label": "unclear",
+        "baseline_confidence": "low",
+        "reference_confidence": "low",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The report discusses consequences of higher rates but does not state one expected policy direction.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202605_E01",
+            "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+            "quote_sha256": "45573a53b694223975e59a7892cbf7757fc528246597799789d8d15dbef71a1b",
+            "score": 0,
+            "quote": "Negative surprises – including sharply deteriorating outlooks for energy markets, inflation and growth, a re-escalation of trade tensions, sudden shifts in monetary policy expectations or intensifying market concerns about AI disruption risk – could trigger abrupt sentiment shifts, with spillovers across asset classes and regions.",
+            "block_id": "ECB_FSR_202605_B00025",
+            "document_id": "ECB_FSR_202605"
+          },
+          {
+            "excerpt_id": "ECB_FSR_202605_E03",
+            "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+            "quote_sha256": "d778fd20ba5d50f432e8ebec3dd7c9e24d714e0b489154d58b1add3635113344",
+            "score": 0,
+            "quote": "Rising energy prices and higher interest rates would exacerbate cost pressures, as would lingering tariff-related uncertainty and potential supply chain disruptions.",
+            "block_id": "ECB_FSR_202605_B00047",
+            "document_id": "ECB_FSR_202605"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+            "quote": "Rising energy prices and higher interest rates would exacerbate cost pressures, as would lingering tariff-related uncertainty and potential supply chain disruptions.",
+            "quote_is_exact": true,
+            "excerpt_id": "ECB_FSR_202605_E03",
+            "block_id": "ECB_FSR_202605_B00047",
+            "document_id": "ECB_FSR_202605"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202605|risk_appetite",
+        "document_id": "ECB_FSR_202605",
+        "field": "risk_appetite",
+        "baseline_label": "unclear",
+        "reference_label": "not_mentioned",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "abstention_state_mismatch",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The report warns about leverage and liquidity but states no portfolio risk-appetite preference.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202605_E02",
+            "locator": "html:div.section > Overview > Vulnerabilities among non-banks, including those active in private markets, could amplify financial market stress > Chart 3 > block 37",
+            "quote_sha256": "6c134dd54c066b97bf174a141297f2858a7f669d99aadcf33f46b5b889935e70",
+            "score": 0,
+            "quote": "Inadequate liquidity buffers in times of heightened volatility ( Chart 3 , panel c) and liquidity mismatch in open-ended investment funds, especially in corporate bond and private credit funds, could exacerbate market volatility in times of stress through procyclical selling.",
+            "block_id": "ECB_FSR_202605_B00037",
+            "document_id": "ECB_FSR_202605"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "full-document screening: portfolio risk appetite",
+            "quote": null,
+            "quote_is_exact": false,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "ECB_FSR_202605"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202611|horizon",
+        "document_id": "ECB_FSR_202611",
+        "field": "horizon",
+        "baseline_label": "unclear",
+        "reference_label": "mixed",
+        "baseline_confidence": "low",
+        "reference_confidence": "low",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The report combines a near-term profitability outlook with longer-term structural challenges.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202611_E02",
+            "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Risks of global spillovers are adding to fiscal challenges > Chart 1.3 > block 77",
+            "quote_sha256": "93f3efcd4e8f1485a5c8683afa5d5947d376f98b35a38ebca15128f0d857cdd2",
+            "score": 0,
+            "quote": "For some sovereigns, the higher yields may partly reflect a stronger macroeconomic outlook, while for others, they may stem more from fiscal sustainability concerns and the associated risk premia.",
+            "block_id": "ECB_FSR_202611_B00077",
+            "document_id": "ECB_FSR_202611"
+          },
+          {
+            "excerpt_id": "ECB_FSR_202611_E05",
+            "locator": "html:div.section > 3 Euro area banking sector > 3.1 The near-term outlook for bank profitability is still positive, but wide cross-country differences remain > Chart 3.2 > block 229",
+            "quote_sha256": "354c7ab2ce6ff468819ee41bc5e7f3dbeef0c7e17c861f373ce830e97698dc55",
+            "score": 0,
+            "quote": "Analyst projections suggest a positive outlook for near-term profitability, but some downside risks remain.",
+            "block_id": "ECB_FSR_202611_B00229",
+            "document_id": "ECB_FSR_202611"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:div.section > 3 Euro area banking sector > 3.1 The near-term outlook for bank profitability is still positive, but wide cross-country differences remain > Chart 3.2 > block 229",
+            "quote": "Analyst projections suggest a positive outlook for near-term profitability, but some downside risks remain.",
+            "quote_is_exact": true,
+            "excerpt_id": "ECB_FSR_202611_E05",
+            "block_id": "ECB_FSR_202611_B00229",
+            "document_id": "ECB_FSR_202611"
+          },
+          {
+            "locator": "html:div.section > Overview > Financial stability vulnerabilities remain high, with risks from AI valuations, sovereigns and geopolitics looming > block 53",
+            "quote": "In addition, several cross-cutting structural challenges remain critical for financial stability, with the potential to amplify existing cyclical vulnerabilities.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "ECB_FSR_202611"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202611|inflation_focus",
+        "document_id": "ECB_FSR_202611",
+        "field": "inflation_focus",
+        "baseline_label": "unclear",
+        "reference_label": "above_target",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Energy and food price surges are adding to inflationary pressures.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202611_E01",
+            "locator": "html:div.section > 2 Financial markets > Box 2 Unwinding of corporate spread compression: implications for euro area market repricing > block 165",
+            "quote_sha256": "7661bf8e04451814388e882508fda441317aadf91b0ac94dc0c2f91bd32d833a",
+            "score": 0,
+            "quote": "Spreads peaked in October 2022 when disruptions to the supply of energy following Russia’s invasion of Ukraine, high inflation and rapidly tightening monetary policy gave rise to fears of a recession.",
+            "block_id": "ECB_FSR_202611_B00165",
+            "document_id": "ECB_FSR_202611"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Euro area economy balances resilience and headwinds > Chart 1.1 > block 58",
+            "quote": "Geopolitical conflicts and extreme weather events are driving energy and food price surges, adding to inflationary pressures and dragging on euro area economic activity",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "ECB_FSR_202611"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202611|market_stance",
+        "document_id": "ECB_FSR_202611",
+        "field": "market_stance",
+        "baseline_label": "unclear",
+        "reference_label": "risk_off",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Financial-stability vulnerabilities remain high across AI valuations, sovereign risk and geopolitics.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202611_E01",
+            "locator": "html:div.section > 2 Financial markets > Box 2 Unwinding of corporate spread compression: implications for euro area market repricing > block 165",
+            "quote_sha256": "7661bf8e04451814388e882508fda441317aadf91b0ac94dc0c2f91bd32d833a",
+            "score": 0,
+            "quote": "Spreads peaked in October 2022 when disruptions to the supply of energy following Russia’s invasion of Ukraine, high inflation and rapidly tightening monetary policy gave rise to fears of a recession.",
+            "block_id": "ECB_FSR_202611_B00165",
+            "document_id": "ECB_FSR_202611"
+          },
+          {
+            "excerpt_id": "ECB_FSR_202611_E05",
+            "locator": "html:div.section > 3 Euro area banking sector > 3.1 The near-term outlook for bank profitability is still positive, but wide cross-country differences remain > Chart 3.2 > block 229",
+            "quote_sha256": "354c7ab2ce6ff468819ee41bc5e7f3dbeef0c7e17c861f373ce830e97698dc55",
+            "score": 0,
+            "quote": "Analyst projections suggest a positive outlook for near-term profitability, but some downside risks remain.",
+            "block_id": "ECB_FSR_202611_B00229",
+            "document_id": "ECB_FSR_202611"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:div.section > Overview > Financial stability vulnerabilities remain high, with risks from AI valuations, sovereigns and geopolitics looming > block 52",
+            "quote": "All in all, risks from AI valuations, sovereigns and geoeconomic tensions and are weighing on the outlook for euro area financial stability.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "ECB_FSR_202611"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202611|rate_direction",
+        "document_id": "ECB_FSR_202611",
+        "field": "rate_direction",
+        "baseline_label": "tightening",
+        "reference_label": "tightening",
+        "baseline_confidence": "medium",
+        "reference_confidence": "medium",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "only_label_with_rule_hits",
+        "reference_rationale": "The report states that major central banks have been tightening and market participants expect further hikes.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202611_E03",
+            "locator": "html:div.section > Overview > The financial stability outlook is clouded by risks from AI valuations, fiscal imbalances and geoeconomic tensions > block 11",
+            "quote_sha256": "27d82ba245e5ee325b1560be3dd05f18926d38e1bbe7d9d99d4d69667dd631b7",
+            "score": 2,
+            "quote": "In response, major central banks worldwide have been tightening their monetary policy stances, with market participants expecting further interest rate hikes ahead ( Chart 1 , panel b).",
+            "block_id": "ECB_FSR_202611_B00011",
+            "document_id": "ECB_FSR_202611"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:div.section > Overview > The financial stability outlook is clouded by risks from AI valuations, fiscal imbalances and geoeconomic tensions > block 11",
+            "quote": "In response, major central banks worldwide have been tightening their monetary policy stances, with market participants expecting further interest rate hikes ahead ( Chart 1 , panel b).",
+            "quote_is_exact": true,
+            "excerpt_id": "ECB_FSR_202611_E03",
+            "block_id": "ECB_FSR_202611_B00011",
+            "document_id": "ECB_FSR_202611"
+          }
+        ]
+      },
+      {
+        "comparison_id": "ECB_FSR_202611|risk_appetite",
+        "document_id": "ECB_FSR_202611",
+        "field": "risk_appetite",
+        "baseline_label": "unclear",
+        "reference_label": "not_mentioned",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "abstention_state_mismatch",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The report discusses risk premia and exposures but states no portfolio risk-appetite preference.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "ECB_FSR_202611_E02",
+            "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Risks of global spillovers are adding to fiscal challenges > Chart 1.3 > block 77",
+            "quote_sha256": "93f3efcd4e8f1485a5c8683afa5d5947d376f98b35a38ebca15128f0d857cdd2",
+            "score": 0,
+            "quote": "For some sovereigns, the higher yields may partly reflect a stronger macroeconomic outlook, while for others, they may stem more from fiscal sustainability concerns and the associated risk premia.",
+            "block_id": "ECB_FSR_202611_B00077",
+            "document_id": "ECB_FSR_202611"
+          },
+          {
+            "excerpt_id": "ECB_FSR_202611_E04",
+            "locator": "html:div.section > 4 Non-bank financial sector > 4.4 A macroprudential lens is needed across the NBFI policy framework to protect market liquidity in times of stress > block 375",
+            "quote_sha256": "abe5ddd6f6bfa1ef146c123454299801afaba2f8fee709dd30ffc3dbd4349737",
+            "score": 0,
+            "quote": "Crucially, they also require non-banks, as part of their liquidity risk management processes, to (i) consider whether they participate in crowded trading strategies or concentrated market segments, and are therefore more likely to liquidate the same assets at the same time as others; and (ii) incorporate estimates of how deteriorating market liquidity",
+            "block_id": "ECB_FSR_202611_B00375",
+            "document_id": "ECB_FSR_202611"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "full-document screening: portfolio risk appetite",
+            "quote": null,
+            "quote_is_exact": false,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "ECB_FSR_202611"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_FOMC_20250129|horizon",
+        "document_id": "FED_FOMC_20250129",
+        "field": "horizon",
+        "baseline_label": "unclear",
+        "reference_label": "unclear",
+        "baseline_confidence": "low",
+        "reference_confidence": "low",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The Committee discusses timing and the evolving outlook without a measurable horizon.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "FED_FOMC_20250129_E03",
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+            "quote_sha256": "677ef9a2f5190934b34f130f6069dfd69edf033942f8d15dae59107937d0608b",
+            "score": 0,
+            "quote": "In considering the extent and timing of additional adjustments to the target range for the federal funds rate, the Committee will carefully assess incoming data, the evolving outlook, and the balance of risks.",
+            "block_id": "FED_FOMC_20250129_B00006",
+            "document_id": "FED_FOMC_20250129"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+            "quote": "In considering the extent and timing of additional adjustments to the target range for the federal funds rate, the Committee will carefully assess incoming data, the evolving outlook, and the balance of risks.",
+            "quote_is_exact": true,
+            "excerpt_id": "FED_FOMC_20250129_E03",
+            "block_id": "FED_FOMC_20250129_B00006",
+            "document_id": "FED_FOMC_20250129"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_FOMC_20250129|inflation_focus",
+        "document_id": "FED_FOMC_20250129",
+        "field": "inflation_focus",
+        "baseline_label": "unclear",
+        "reference_label": "above_target",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The statement explicitly says inflation remains somewhat elevated.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "FED_FOMC_20250129_E01",
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 7",
+            "quote_sha256": "d68543d5f476ba5e6997bcfd5a3e7d21aa23735e1f05f7570c57e9e0693a40e8",
+            "score": 0,
+            "quote": "The Committee's assessments will take into account a wide range of information, including readings on labor market conditions, inflation pressures and inflation expectations, and financial and international developments.",
+            "block_id": "FED_FOMC_20250129_B00007",
+            "document_id": "FED_FOMC_20250129"
+          },
+          {
+            "excerpt_id": "FED_FOMC_20250129_E05",
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+            "quote_sha256": "de747518f7b13b0f593084e2543decfbc173253a4ac926cdf9a485f968f57688",
+            "score": 0,
+            "quote": "The Committee seeks to achieve maximum employment and inflation at the rate of 2 percent over the longer run.",
+            "block_id": "FED_FOMC_20250129_B00005",
+            "document_id": "FED_FOMC_20250129"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+            "quote": "Inflation remains somewhat elevated.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_FOMC_20250129"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_FOMC_20250129|market_stance",
+        "document_id": "FED_FOMC_20250129",
+        "field": "market_stance",
+        "baseline_label": "risk_on",
+        "reference_label": "risk_on",
+        "baseline_confidence": "medium",
+        "reference_confidence": "medium",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "only_label_with_rule_hits",
+        "reference_rationale": "Activity is expanding at a solid pace and labor-market conditions remain solid.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "FED_FOMC_20250129_E02",
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+            "quote_sha256": "48cacd16465e56e2e68286136b7295f601bdc52c3c1357beb2a12a8f6c7a6639",
+            "score": 3,
+            "quote": "Recent indicators suggest that economic activity has continued to expand at a solid pace.",
+            "block_id": "FED_FOMC_20250129_B00004",
+            "document_id": "FED_FOMC_20250129"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+            "quote": "Recent indicators suggest that economic activity has continued to expand at a solid pace.",
+            "quote_is_exact": true,
+            "excerpt_id": "FED_FOMC_20250129_E02",
+            "block_id": "FED_FOMC_20250129_B00004",
+            "document_id": "FED_FOMC_20250129"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_FOMC_20250129|rate_direction",
+        "document_id": "FED_FOMC_20250129",
+        "field": "rate_direction",
+        "baseline_label": "unclear",
+        "reference_label": "hold",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The Committee maintained the federal funds target range.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "FED_FOMC_20250129_E04",
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 8",
+            "quote_sha256": "70e8840c8fddcbaff56f2f5f103f0468fc6fe2924f077db50cf993f2440ace47",
+            "score": 0,
+            "quote": "Voting for the monetary policy action were Jerome H.",
+            "block_id": "FED_FOMC_20250129_B00008",
+            "document_id": "FED_FOMC_20250129"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+            "quote": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 4-1/4 to 4-1/2 percent.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_FOMC_20250129"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_FOMC_20250129|risk_appetite",
+        "document_id": "FED_FOMC_20250129",
+        "field": "risk_appetite",
+        "baseline_label": "not_mentioned",
+        "reference_label": "not_mentioned",
+        "baseline_confidence": "medium",
+        "reference_confidence": "medium",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+        "reference_rationale": "The statement describes economic and policy risks but does not state a portfolio risk-appetite preference.",
+        "baseline_evidence": [],
+        "reference_evidence": [
+          {
+            "locator": "full-document screening: portfolio risk appetite",
+            "quote": null,
+            "quote_is_exact": false,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_FOMC_20250129"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_FOMC_20260429|horizon",
+        "document_id": "FED_FOMC_20260429",
+        "field": "horizon",
+        "baseline_label": "unclear",
+        "reference_label": "unclear",
+        "baseline_confidence": "low",
+        "reference_confidence": "low",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Timing is discussed without a measurable horizon.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "FED_FOMC_20260429_E01",
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+            "quote_sha256": "1e627ea2b03fbb0db73d99f5e263aaf5b4a2a94c5f4911fedd6b8b224869c9d4",
+            "score": 0,
+            "quote": "Developments in the Middle East are contributing to a high level of uncertainty about the economic outlook.",
+            "block_id": "FED_FOMC_20260429_B00005",
+            "document_id": "FED_FOMC_20260429"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+            "quote": "In considering the extent and timing of additional adjustments to the target range for the federal funds rate, the Committee will carefully assess incoming data, the evolving outlook, and the balance of risks.",
+            "quote_is_exact": true,
+            "excerpt_id": "FED_FOMC_20250129_E03",
+            "block_id": "FED_FOMC_20250129_B00006",
+            "document_id": "FED_FOMC_20260429"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_FOMC_20260429|inflation_focus",
+        "document_id": "FED_FOMC_20260429",
+        "field": "inflation_focus",
+        "baseline_label": "not_mentioned",
+        "reference_label": "above_target",
+        "baseline_confidence": "medium",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+        "reference_rationale": "The statement explicitly says inflation is elevated.",
+        "baseline_evidence": [],
+        "reference_evidence": [
+          {
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+            "quote": "Inflation is elevated, in part reflecting the recent increase in global energy prices.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_FOMC_20260429"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_FOMC_20260429|market_stance",
+        "document_id": "FED_FOMC_20260429",
+        "field": "market_stance",
+        "baseline_label": "unclear",
+        "reference_label": "mixed",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Activity is expanding at a solid pace, but uncertainty is described as high.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "FED_FOMC_20260429_E01",
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+            "quote_sha256": "1e627ea2b03fbb0db73d99f5e263aaf5b4a2a94c5f4911fedd6b8b224869c9d4",
+            "score": 0,
+            "quote": "Developments in the Middle East are contributing to a high level of uncertainty about the economic outlook.",
+            "block_id": "FED_FOMC_20260429_B00005",
+            "document_id": "FED_FOMC_20260429"
+          },
+          {
+            "excerpt_id": "FED_FOMC_20260429_E02",
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+            "quote_sha256": "d194bc1e7a07cdd0bf7c303e9d353a420eec0bf5942f474f55864ab3dafe85b5",
+            "score": 0,
+            "quote": "Recent indicators suggest that economic activity has been expanding at a solid pace.",
+            "block_id": "FED_FOMC_20260429_B00004",
+            "document_id": "FED_FOMC_20260429"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+            "quote": "Recent indicators suggest that economic activity has been expanding at a solid pace.",
+            "quote_is_exact": true,
+            "excerpt_id": "FED_FOMC_20260429_E02",
+            "block_id": "FED_FOMC_20260429_B00004",
+            "document_id": "FED_FOMC_20260429"
+          },
+          {
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+            "quote": "Developments in the Middle East are contributing to a high level of uncertainty about the economic outlook.",
+            "quote_is_exact": true,
+            "excerpt_id": "FED_FOMC_20260429_E01",
+            "block_id": "FED_FOMC_20260429_B00005",
+            "document_id": "FED_FOMC_20260429"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_FOMC_20260429|rate_direction",
+        "document_id": "FED_FOMC_20260429",
+        "field": "rate_direction",
+        "baseline_label": "not_mentioned",
+        "reference_label": "hold",
+        "baseline_confidence": "medium",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+        "reference_rationale": "The Committee maintained the target range, despite dissents over timing and bias.",
+        "baseline_evidence": [],
+        "reference_evidence": [
+          {
+            "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+            "quote": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 3‑1/2 to 3‑3/4 percent.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_FOMC_20260429"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_FOMC_20260429|risk_appetite",
+        "document_id": "FED_FOMC_20260429",
+        "field": "risk_appetite",
+        "baseline_label": "not_mentioned",
+        "reference_label": "not_mentioned",
+        "baseline_confidence": "medium",
+        "reference_confidence": "medium",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+        "reference_rationale": "The statement contains no explicit portfolio risk-appetite preference.",
+        "baseline_evidence": [],
+        "reference_evidence": [
+          {
+            "locator": "full-document screening: portfolio risk appetite",
+            "quote": null,
+            "quote_is_exact": false,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_FOMC_20260429"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_MPR_20250620|horizon",
+        "document_id": "FED_MPR_20250620",
+        "field": "horizon",
+        "baseline_label": "unclear",
+        "reference_label": "3_12_months",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Policy decisions are explicitly tied to the medium-term outlook.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "FED_MPR_20250620_E01",
+            "locator": "pdf:page 68, block 1",
+            "quote_sha256": "aaa1c048ab6db131cefeb16d75f22a2068a1382c2f1924cd1d4450b1f188eef2",
+            "score": 0,
+            "quote": "Uncertainty and risks in projections of PCE inflation Medianp rojectiona nd conﬁdencei ntervalb ased on historical forecaste rrors 0 1 2 3 4 5 6 7 2020 2021 2022 2023 2024 2025 2026 2027 Median of projections 70% confidence interval Actual Percent PCE inflation FOMC participants’ assessments of uncertainty and risksa round their economic projections 2 4 6 8",
+            "block_id": "FED_MPR_20250620_B00064",
+            "document_id": "FED_MPR_20250620"
+          },
+          {
+            "excerpt_id": "FED_MPR_20250620_E02",
+            "locator": "pdf:page 66, block 1",
+            "quote_sha256": "9072a78323b10b9dd841ad4cbe79314d1db25f57cbfbeb28a8f4dc60fb5d8f02",
+            "score": 0,
+            "quote": "Uncertainty and risks in projections of GDP growth Medianp rojectiona nd conﬁdencei ntervalb ased on historical forecaste rrors −3 −2 −1 0 1 2 3 4 5 6 2020 2021 2022 2023 2024 2025 2026 2027 Median of projections 70% confidence interval Actual Percent Change in real GDP FOMC participants’ assessments of uncertainty and risksa round their economic",
+            "block_id": "FED_MPR_20250620_B00062",
+            "document_id": "FED_MPR_20250620"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "pdf:page 8, block 1",
+            "quote": "Therefore, the Committee’s policy decisions reflect its longer-run goals, its medium-term outlook, and its assessments of the balance of risks, including risks to the financial system that could impede the attainment of the Committee’s goals.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_MPR_20250620"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_MPR_20250620|inflation_focus",
+        "document_id": "FED_MPR_20250620",
+        "field": "inflation_focus",
+        "baseline_label": "unclear",
+        "reference_label": "above_target",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Inflation moderated but remained somewhat elevated.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "FED_MPR_20250620_E01",
+            "locator": "pdf:page 68, block 1",
+            "quote_sha256": "aaa1c048ab6db131cefeb16d75f22a2068a1382c2f1924cd1d4450b1f188eef2",
+            "score": 0,
+            "quote": "Uncertainty and risks in projections of PCE inflation Medianp rojectiona nd conﬁdencei ntervalb ased on historical forecaste rrors 0 1 2 3 4 5 6 7 2020 2021 2022 2023 2024 2025 2026 2027 Median of projections 70% confidence interval Actual Percent PCE inflation FOMC participants’ assessments of uncertainty and risksa round their economic projections 2 4 6 8",
+            "block_id": "FED_MPR_20250620_B00064",
+            "document_id": "FED_MPR_20250620"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "pdf:page 11, block 1",
+            "quote": "1 Inflation has continued to moderate this year, though it remains somewhat elevated.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_MPR_20250620"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_MPR_20250620|market_stance",
+        "document_id": "FED_MPR_20250620",
+        "field": "market_stance",
+        "baseline_label": "unclear",
+        "reference_label": "mixed",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Labor-market conditions are solid, but growth paused and household and business sentiment declined.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "FED_MPR_20250620_E01",
+            "locator": "pdf:page 68, block 1",
+            "quote_sha256": "aaa1c048ab6db131cefeb16d75f22a2068a1382c2f1924cd1d4450b1f188eef2",
+            "score": 0,
+            "quote": "Uncertainty and risks in projections of PCE inflation Medianp rojectiona nd conﬁdencei ntervalb ased on historical forecaste rrors 0 1 2 3 4 5 6 7 2020 2021 2022 2023 2024 2025 2026 2027 Median of projections 70% confidence interval Actual Percent PCE inflation FOMC participants’ assessments of uncertainty and risksa round their economic projections 2 4 6 8",
+            "block_id": "FED_MPR_20250620_B00064",
+            "document_id": "FED_MPR_20250620"
+          },
+          {
+            "excerpt_id": "FED_MPR_20250620_E02",
+            "locator": "pdf:page 66, block 1",
+            "quote_sha256": "9072a78323b10b9dd841ad4cbe79314d1db25f57cbfbeb28a8f4dc60fb5d8f02",
+            "score": 0,
+            "quote": "Uncertainty and risks in projections of GDP growth Medianp rojectiona nd conﬁdencei ntervalb ased on historical forecaste rrors −3 −2 −1 0 1 2 3 4 5 6 2020 2021 2022 2023 2024 2025 2026 2027 Median of projections 70% confidence interval Actual Percent Change in real GDP FOMC participants’ assessments of uncertainty and risksa round their economic",
+            "block_id": "FED_MPR_20250620_B00062",
+            "document_id": "FED_MPR_20250620"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "pdf:page 11, block 1",
+            "quote": "The labor market is in solid shape, with a moderate pace of job gains so far this year and the unemploy- ment rate at a low level.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_MPR_20250620"
+          },
+          {
+            "locator": "pdf:page 11, block 1",
+            "quote": "However, measures of household and business sentiment have declined this year amid concerns about the effects of higher tariffs on inflation and employment as well as heightened uncertainty about the economic outlook.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_MPR_20250620"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_MPR_20250620|rate_direction",
+        "document_id": "FED_MPR_20250620",
+        "field": "rate_direction",
+        "baseline_label": "unclear",
+        "reference_label": "hold",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The FOMC maintained the target range and described the stance as positioned to wait.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "FED_MPR_20250620_E04",
+            "locator": "pdf:page 71, block 1",
+            "quote_sha256": "2e99baf8293904edc47597b69c3466cfc18e6a00da0b5fdfc6256b1c3a41aa31",
+            "score": 0,
+            "quote": "The confidence interval is not strictly consistent with the projections for the federal funds rate, primarily because these projections are not forecasts of the likeliest outcomes for the federal funds rate, but rather projections of participants’ individual assessments of appropriate monetary policy.",
+            "block_id": "FED_MPR_20250620_B00067",
+            "document_id": "FED_MPR_20250620"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "pdf:page 11, block 1",
+            "quote": "With the labor market at or near maximum employment and inflation continuing to moderate, the Federal Open Market Committee (FOMC) has maintained the target range for the federal funds rate at 4¼ to 4½ percent.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_MPR_20250620"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_MPR_20250620|risk_appetite",
+        "document_id": "FED_MPR_20250620",
+        "field": "risk_appetite",
+        "baseline_label": "unclear",
+        "reference_label": "not_mentioned",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "abstention_state_mismatch",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The report discusses financial vulnerabilities but makes no stated portfolio risk-appetite choice.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "FED_MPR_20250620_E05",
+            "locator": "pdf:page 48, block 1",
+            "quote_sha256": "e1e69f48b1534618059624d5a88bd67fb9e43f704fd29769134325b33aacc950",
+            "score": 0,
+            "quote": ", and AIG; and other credit and liquidity facilities, including the Primary Dealer Credit Facility, the Asset-Backed Commercial Paper Money Market Mutual Fund Liquidity Facility, the Commercial Paper Funding Facility, the Term Asset-Backed Securities Loan Facility, the Primary and Secondary Market Corporate Credit Facilities, the Paycheck Protection Program",
+            "block_id": "FED_MPR_20250620_B00044",
+            "document_id": "FED_MPR_20250620"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "full-document screening: portfolio risk appetite",
+            "quote": null,
+            "quote_is_exact": false,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_MPR_20250620"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_MPR_20260710|horizon",
+        "document_id": "FED_MPR_20260710",
+        "field": "horizon",
+        "baseline_label": "unclear",
+        "reference_label": "3_12_months",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The policy decision is tied to the medium-term outlook.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "FED_MPR_20260710_E01",
+            "locator": "pdf:page 64, block 1",
+            "quote_sha256": "453a525d69b42c487b337bd10fcda66b6c54c68db0b3adfcc4cb519692df79e9",
+            "score": 0,
+            "quote": "Uncertainty and risks in projections of PCE inflation Median projection and conﬁdence intervalb ased on historicalf orecast errors Actual Percent PCE inflation 20212 0222 023 2024 2025 2026 2027 2028 Median of projections 70% confidence interval FOMCp articipants’ assessments of uncertainty andr isks around their economic projections Number of Participants",
+            "block_id": "FED_MPR_20260710_B00062",
+            "document_id": "FED_MPR_20260710"
+          },
+          {
+            "excerpt_id": "FED_MPR_20260710_E02",
+            "locator": "pdf:page 62, block 1",
+            "quote_sha256": "9d0fb2272317a13f47d842e183b26be3428ac17d0fd2dbbf3c64b7c96332155e",
+            "score": 0,
+            "quote": "Uncertainty and risks in projections of GDP growth Median projection and conﬁdence intervalb ased on historicalf orecast errors Actual Percent Change in real GDP −1 0 1 2 3 4 5 6 20212 022 2023 2024 20252 026 2027 2028 Median of projections 70% confidence interval FOMCp articipants’ assessments of uncertainty andr isks around their economic projections",
+            "block_id": "FED_MPR_20260710_B00060",
+            "document_id": "FED_MPR_20260710"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "pdf:page 6, block 1",
+            "quote": "T herefore, the Committee’s policy decisions reflect its longer-run goals, its medium-term outlook, and its assessments of the balance of risks, including risks to the financial system that could impede the attainment of the Committee’s goals .",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_MPR_20260710"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_MPR_20260710|inflation_focus",
+        "document_id": "FED_MPR_20260710",
+        "field": "inflation_focus",
+        "baseline_label": "unclear",
+        "reference_label": "above_target",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Inflation is described as elevated relative to the 2 percent objective.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "FED_MPR_20260710_E01",
+            "locator": "pdf:page 64, block 1",
+            "quote_sha256": "453a525d69b42c487b337bd10fcda66b6c54c68db0b3adfcc4cb519692df79e9",
+            "score": 0,
+            "quote": "Uncertainty and risks in projections of PCE inflation Median projection and conﬁdence intervalb ased on historicalf orecast errors Actual Percent PCE inflation 20212 0222 023 2024 2025 2026 2027 2028 Median of projections 70% confidence interval FOMCp articipants’ assessments of uncertainty andr isks around their economic projections Number of Participants",
+            "block_id": "FED_MPR_20260710_B00062",
+            "document_id": "FED_MPR_20260710"
+          },
+          {
+            "excerpt_id": "FED_MPR_20260710_E05",
+            "locator": "pdf:page 55, block 1",
+            "quote_sha256": "c48a5f3ff975e596dfd3684a477eb21116a163b679a844e216c1d9f8f89a2062",
+            "score": 0,
+            "quote": "Medians, central tendencies, and ranges of economic projections, 2026–28 and over the longer run Percent Change in real GDP Actual 0 1 2 3 4 5 6 20212 022 20232 024 2025 2026 2027 2028L onger run Median of projections Central tendency Range of projections Percent Unemployment rate 1 2 3 4 5 6 7 20212 022 20232 024 2025 2026 2027 2028L onger run Percent PCE",
+            "block_id": "FED_MPR_20260710_B00053",
+            "document_id": "FED_MPR_20260710"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "pdf:page 9, block 1",
+            "quote": "1 Inflation has risen this year and remains elevated relative to the Federal Open Market Commit- tee’s (FOMC) longer-run objective of 2 percent, in part reflecting supply shocks that have driven price increases in certain sectors, including energy .",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_MPR_20260710"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_MPR_20260710|market_stance",
+        "document_id": "FED_MPR_20260710",
+        "field": "market_stance",
+        "baseline_label": "unclear",
+        "reference_label": "mixed",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Activity is solid, but inflation is elevated and uncertainty remains material.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "FED_MPR_20260710_E01",
+            "locator": "pdf:page 64, block 1",
+            "quote_sha256": "453a525d69b42c487b337bd10fcda66b6c54c68db0b3adfcc4cb519692df79e9",
+            "score": 0,
+            "quote": "Uncertainty and risks in projections of PCE inflation Median projection and conﬁdence intervalb ased on historicalf orecast errors Actual Percent PCE inflation 20212 0222 023 2024 2025 2026 2027 2028 Median of projections 70% confidence interval FOMCp articipants’ assessments of uncertainty andr isks around their economic projections Number of Participants",
+            "block_id": "FED_MPR_20260710_B00062",
+            "document_id": "FED_MPR_20260710"
+          },
+          {
+            "excerpt_id": "FED_MPR_20260710_E02",
+            "locator": "pdf:page 62, block 1",
+            "quote_sha256": "9d0fb2272317a13f47d842e183b26be3428ac17d0fd2dbbf3c64b7c96332155e",
+            "score": 0,
+            "quote": "Uncertainty and risks in projections of GDP growth Median projection and conﬁdence intervalb ased on historicalf orecast errors Actual Percent Change in real GDP −1 0 1 2 3 4 5 6 20212 022 2023 2024 20252 026 2027 2028 Median of projections 70% confidence interval FOMCp articipants’ assessments of uncertainty andr isks around their economic projections",
+            "block_id": "FED_MPR_20260710_B00060",
+            "document_id": "FED_MPR_20260710"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "pdf:page 9, block 1",
+            "quote": "O verall, economic activity is expanding at a solid pace despite elevated uncer- tainty that owes, in part, to the conflict in the Middle East .",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_MPR_20260710"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_MPR_20260710|rate_direction",
+        "document_id": "FED_MPR_20260710",
+        "field": "rate_direction",
+        "baseline_label": "unclear",
+        "reference_label": "hold",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The FOMC maintained the target range through the report period.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "FED_MPR_20260710_E03",
+            "locator": "pdf:page 39, block 1",
+            "quote_sha256": "a4ac2345b30c32ba746b13cc1ca4f538468c28f26d171c588991fc53682f8a6c",
+            "score": 0,
+            "quote": "This leverage is associated with a broad range of strategies, including those involving Treasury securities, interest rate derivatives, and equities .",
+            "block_id": "FED_MPR_20260710_B00038",
+            "document_id": "FED_MPR_20260710"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "pdf:page 9, block 1",
+            "quote": "Ag ainst this backdrop and in support of the Federal Reserve’s dual mandate, the FOMC has main- tained the target range for the federal funds rate at 3½ to 3¾ percent since the beginning of the year .",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_MPR_20260710"
+          }
+        ]
+      },
+      {
+        "comparison_id": "FED_MPR_20260710|risk_appetite",
+        "document_id": "FED_MPR_20260710",
+        "field": "risk_appetite",
+        "baseline_label": "unclear",
+        "reference_label": "not_mentioned",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "abstention_state_mismatch",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Financial vulnerabilities are discussed without a stated portfolio risk-appetite choice.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "FED_MPR_20260710_E03",
+            "locator": "pdf:page 39, block 1",
+            "quote_sha256": "a4ac2345b30c32ba746b13cc1ca4f538468c28f26d171c588991fc53682f8a6c",
+            "score": 0,
+            "quote": "This leverage is associated with a broad range of strategies, including those involving Treasury securities, interest rate derivatives, and equities .",
+            "block_id": "FED_MPR_20260710_B00038",
+            "document_id": "FED_MPR_20260710"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "full-document screening: portfolio risk appetite",
+            "quote": null,
+            "quote_is_exact": false,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "FED_MPR_20260710"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20250708|horizon",
+        "document_id": "RBA_MPD_20250708",
+        "field": "horizon",
+        "baseline_label": "unclear",
+        "reference_label": "0_3_months",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The Board chose to wait for a little more information before its next assessment.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "RBA_MPD_20250708_E01",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The outlook remains uncertain. > block 9",
+            "quote_sha256": "e5cba8921d54b4fa019952a6cfc94cf7ee549a2ed81a3e8485b0da40cd99b39e",
+            "score": 0,
+            "quote": "There are uncertainties about the outlook for domestic economic activity and inflation stemming from both domestic and international developments.",
+            "block_id": "RBA_MPD_20250708_B00009",
+            "document_id": "RBA_MPD_20250708"
+          },
+          {
+            "excerpt_id": "RBA_MPD_20250708_E03",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The outlook remains uncertain. > block 6",
+            "quote_sha256": "7c74027260f0c0fcea759306ffdb7c51d067c8ded5875da741e16811aaf7d47b",
+            "score": 0,
+            "quote": "Trade policy developments are nevertheless still expected to have an adverse effect on global economic activity, and there remains a risk that households and firms delay expenditure pending greater clarity on the outlook.",
+            "block_id": "RBA_MPD_20250708_B00006",
+            "document_id": "RBA_MPD_20250708"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+            "quote": "ious about the outlook, particularly given the heightened level of uncertainty about both aggregate demand and supply. The Board judged that it could wait for a little more information to confirm that inflation remains on track to reach 2.5 per cent on a sustainable basis. It noted that monetary policy is well placed to respond decisively to international developments if they were to have material implications for activity and inflation in Austra",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20250708"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20250708|inflation_focus",
+        "document_id": "RBA_MPD_20250708",
+        "field": "inflation_focus",
+        "baseline_label": "unclear",
+        "reference_label": "near_target",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Headline inflation was at the target midpoint and underlying inflation was moderating.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "RBA_MPD_20250708_E01",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The outlook remains uncertain. > block 9",
+            "quote_sha256": "e5cba8921d54b4fa019952a6cfc94cf7ee549a2ed81a3e8485b0da40cd99b39e",
+            "score": 0,
+            "quote": "There are uncertainties about the outlook for domestic economic activity and inflation stemming from both domestic and international developments.",
+            "block_id": "RBA_MPD_20250708_B00009",
+            "document_id": "RBA_MPD_20250708"
+          },
+          {
+            "excerpt_id": "RBA_MPD_20250708_E02",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Inflation has continued to moderate. > block 4",
+            "quote_sha256": "c0b151e126a49973bd99d915abce8dbb56dec828fa820e031d73442331388018",
+            "score": 0,
+            "quote": "Inflation has fallen substantially since the peak in 2022, as higher interest rates have been working to bring aggregate demand and supply closer towards balance.",
+            "block_id": "RBA_MPD_20250708_B00004",
+            "document_id": "RBA_MPD_20250708"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Inflation has continued to moderate. > block 4",
+            "quote": "since the peak in 2022, as higher interest rates have been working to bring aggregate demand and supply closer towards balance. In the March quarter, headline inflation, which has partly been affected by temporary cost of living relief, was at the midpoint of the target range while trimmed mean inflation was at 2.9 per cent. The baseline forecast in May was for underlying inflation to continue to moderate to around the midpoint of the 2–3 per cen",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20250708"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20250708|market_stance",
+        "document_id": "RBA_MPD_20250708",
+        "field": "market_stance",
+        "baseline_label": "unclear",
+        "reference_label": "neutral",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The Board judges inflation risks more balanced and is waiting for more information.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "RBA_MPD_20250708_E01",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The outlook remains uncertain. > block 9",
+            "quote_sha256": "e5cba8921d54b4fa019952a6cfc94cf7ee549a2ed81a3e8485b0da40cd99b39e",
+            "score": 0,
+            "quote": "There are uncertainties about the outlook for domestic economic activity and inflation stemming from both domestic and international developments.",
+            "block_id": "RBA_MPD_20250708_B00009",
+            "document_id": "RBA_MPD_20250708"
+          },
+          {
+            "excerpt_id": "RBA_MPD_20250708_E03",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The outlook remains uncertain. > block 6",
+            "quote_sha256": "7c74027260f0c0fcea759306ffdb7c51d067c8ded5875da741e16811aaf7d47b",
+            "score": 0,
+            "quote": "Trade policy developments are nevertheless still expected to have an adverse effect on global economic activity, and there remains a risk that households and firms delay expenditure pending greater clarity on the outlook.",
+            "block_id": "RBA_MPD_20250708_B00006",
+            "document_id": "RBA_MPD_20250708"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+            "quote": "The Board continues to judge that the risks to inflation have become more balanced and the labour market remains strong.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20250708"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20250708|rate_direction",
+        "document_id": "RBA_MPD_20250708",
+        "field": "rate_direction",
+        "baseline_label": "unclear",
+        "reference_label": "hold",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The Board left the cash rate target unchanged.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "RBA_MPD_20250708_E02",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Inflation has continued to moderate. > block 4",
+            "quote_sha256": "c0b151e126a49973bd99d915abce8dbb56dec828fa820e031d73442331388018",
+            "score": 0,
+            "quote": "Inflation has fallen substantially since the peak in 2022, as higher interest rates have been working to bring aggregate demand and supply closer towards balance.",
+            "block_id": "RBA_MPD_20250708_B00004",
+            "document_id": "RBA_MPD_20250708"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 2",
+            "quote": "At its meeting today, the Board decided to leave the cash rate target unchanged at 3.85 per cent.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20250708"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20250708|risk_appetite",
+        "document_id": "RBA_MPD_20250708",
+        "field": "risk_appetite",
+        "baseline_label": "not_mentioned",
+        "reference_label": "not_mentioned",
+        "baseline_confidence": "medium",
+        "reference_confidence": "medium",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+        "reference_rationale": "No portfolio or market risk-appetite choice is stated.",
+        "baseline_evidence": [],
+        "reference_evidence": [
+          {
+            "locator": "full-document screening: portfolio risk appetite",
+            "quote": null,
+            "quote_is_exact": false,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20250708"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20250930|horizon",
+        "document_id": "RBA_MPD_20250930",
+        "field": "horizon",
+        "baseline_label": "unclear",
+        "reference_label": "0_3_months",
+        "baseline_confidence": "low",
+        "reference_confidence": "low",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The Board remains cautious and plans to update its view as incoming data evolve at upcoming meetings.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "RBA_MPD_20250930_E01",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Domestic economic activity is recovering but the outlook remains uncertain. > block 10",
+            "quote_sha256": "bef1ac604791a98c06f18c9cffc3da1eceee698ba6c16f4b0e3d3bf8278ead8b",
+            "score": 0,
+            "quote": "There are also uncertainties regarding the lags in the effect of recent monetary policy easing, the balance between aggregate demand and potential supply for goods and services, conditions in the labour market and the outlook for productivity.",
+            "block_id": "RBA_MPD_20250930_B00010",
+            "document_id": "RBA_MPD_20250930"
+          },
+          {
+            "excerpt_id": "RBA_MPD_20250930_E03",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+            "quote_sha256": "af0622639f214c1732e3d59f22834279f6830526736ed8058a90a3ea739370f7",
+            "score": 0,
+            "quote": "The Board remains alert to the heightened level of uncertainty about the outlook.",
+            "block_id": "RBA_MPD_20250930_B00012",
+            "document_id": "RBA_MPD_20250930"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+            "quote": "The Board judged that it was appropriate to remain cautious, updating its view of the outlook as the data evolve.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20250930"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20250930|inflation_focus",
+        "document_id": "RBA_MPD_20250930",
+        "field": "inflation_focus",
+        "baseline_label": "unclear",
+        "reference_label": "near_target",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Headline and trimmed mean inflation were within the 2-3 percent target range, though the decline in underlying inflation slowed.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "RBA_MPD_20250930_E02",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The decline in underlying inflation has slowed. > block 4",
+            "quote_sha256": "c1100c15e27228120b666e169c22ec3389d125a0daa890add60f807bf70627a4",
+            "score": 0,
+            "quote": "Inflation has fallen substantially since the peak in 2022, as higher interest rates have been working to bring aggregate demand and potential supply closer towards balance.",
+            "block_id": "RBA_MPD_20250930_B00004",
+            "document_id": "RBA_MPD_20250930"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The decline in underlying inflation has slowed. > block 4",
+            "quote": "Both headline and trimmed mean inflation were within the 2–3 per cent range in the June quarter.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20250930"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20250930|market_stance",
+        "document_id": "RBA_MPD_20250930",
+        "field": "market_stance",
+        "baseline_label": "unclear",
+        "reference_label": "mixed",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Private demand is recovering but the Board remains alert to heightened uncertainty.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "RBA_MPD_20250930_E03",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+            "quote_sha256": "af0622639f214c1732e3d59f22834279f6830526736ed8058a90a3ea739370f7",
+            "score": 0,
+            "quote": "The Board remains alert to the heightened level of uncertainty about the outlook.",
+            "block_id": "RBA_MPD_20250930_B00012",
+            "document_id": "RBA_MPD_20250930"
+          },
+          {
+            "excerpt_id": "RBA_MPD_20250930_E04",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Domestic economic activity is recovering but the outlook remains uncertain. > block 6",
+            "quote_sha256": "f94b27ecc67dad86485d5efcc9b93ec53da5c202bc089fdcf553ded338bae2e6",
+            "score": 0,
+            "quote": "In particular, private consumption is picking up as real household incomes rise and measures of financial conditions ease.",
+            "block_id": "RBA_MPD_20250930_B00006",
+            "document_id": "RBA_MPD_20250930"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Domestic economic activity is recovering but the outlook remains uncertain. > block 6",
+            "quote": "In particular, private consumption is picking up as real household incomes rise and measures of financial conditions ease.",
+            "quote_is_exact": true,
+            "excerpt_id": "RBA_MPD_20250930_E04",
+            "block_id": "RBA_MPD_20250930_B00006",
+            "document_id": "RBA_MPD_20250930"
+          },
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+            "quote": "The Board remains alert to the heightened level of uncertainty about the outlook.",
+            "quote_is_exact": true,
+            "excerpt_id": "RBA_MPD_20250930_E03",
+            "block_id": "RBA_MPD_20250930_B00012",
+            "document_id": "RBA_MPD_20250930"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20250930|rate_direction",
+        "document_id": "RBA_MPD_20250930",
+        "field": "rate_direction",
+        "baseline_label": "easing",
+        "reference_label": "hold",
+        "baseline_confidence": "medium",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "conflicting_specific_labels",
+        "baseline_rationale_code": "only_label_with_rule_hits",
+        "reference_rationale": "The Board left the cash rate unchanged.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "RBA_MPD_20250930_E01",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Domestic economic activity is recovering but the outlook remains uncertain. > block 10",
+            "quote_sha256": "bef1ac604791a98c06f18c9cffc3da1eceee698ba6c16f4b0e3d3bf8278ead8b",
+            "score": 2,
+            "quote": "There are also uncertainties regarding the lags in the effect of recent monetary policy easing, the balance between aggregate demand and potential supply for goods and services, conditions in the labour market and the outlook for productivity.",
+            "block_id": "RBA_MPD_20250930_B00010",
+            "document_id": "RBA_MPD_20250930"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 2",
+            "quote": "At its meeting today, the Board decided to leave the cash rate unchanged at 3.60 per cent.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20250930"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20250930|risk_appetite",
+        "document_id": "RBA_MPD_20250930",
+        "field": "risk_appetite",
+        "baseline_label": "not_mentioned",
+        "reference_label": "not_mentioned",
+        "baseline_confidence": "medium",
+        "reference_confidence": "medium",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+        "reference_rationale": "No portfolio or market risk-appetite choice is stated.",
+        "baseline_evidence": [],
+        "reference_evidence": [
+          {
+            "locator": "full-document screening: portfolio risk appetite",
+            "quote": null,
+            "quote_is_exact": false,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20250930"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20260203|horizon",
+        "document_id": "RBA_MPD_20260203",
+        "field": "horizon",
+        "baseline_label": "unclear",
+        "reference_label": "3_12_months",
+        "baseline_confidence": "low",
+        "reference_confidence": "low",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The Board expects inflation to remain above target for some time and monitors evolving data.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "RBA_MPD_20260203_E01",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 6",
+            "quote_sha256": "e5864ef74f7f2c4b2e661134ad2277e4a9bf5ad94e442ae6c0122aa8f1ac03e9",
+            "score": 0,
+            "quote": "There are uncertainties about the outlook for domestic economic activity and inflation and the extent to which monetary policy is restrictive.",
+            "block_id": "RBA_MPD_20260203_B00006",
+            "document_id": "RBA_MPD_20260203"
+          },
+          {
+            "excerpt_id": "RBA_MPD_20260203_E03",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 5",
+            "quote_sha256": "3cdaf71c3d34f0c68fc99f322438fa86c49cf6636b36e4be5e5e7c0f30edf9cf",
+            "score": 0,
+            "quote": "Various indicators suggest that labour market conditions remain a little tight and that they have stabilised in recent months, in line with the pick-up in momentum in economic activity.",
+            "block_id": "RBA_MPD_20260203_B00005",
+            "document_id": "RBA_MPD_20260203"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 9",
+            "quote": "The Board judged that inflation is likely to remain above target for some time and it was appropriate to increase the cash rate target.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20260203"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20260203|inflation_focus",
+        "document_id": "RBA_MPD_20260203",
+        "field": "inflation_focus",
+        "baseline_label": "unclear",
+        "reference_label": "above_target",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Inflation picked up materially and is expected to remain above target for some time.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "RBA_MPD_20260203_E01",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 6",
+            "quote_sha256": "e5864ef74f7f2c4b2e661134ad2277e4a9bf5ad94e442ae6c0122aa8f1ac03e9",
+            "score": 0,
+            "quote": "There are uncertainties about the outlook for domestic economic activity and inflation and the extent to which monetary policy is restrictive.",
+            "block_id": "RBA_MPD_20260203_B00006",
+            "document_id": "RBA_MPD_20260203"
+          },
+          {
+            "excerpt_id": "RBA_MPD_20260203_E04",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 8",
+            "quote_sha256": "d6fdc9cd0e926606a460ae899cf182e61a99db4f8029c071741099bd10ed9a79",
+            "score": 0,
+            "quote": "A wide range of data over recent months have confirmed that inflationary pressures picked up materially in the second half of 2025.",
+            "block_id": "RBA_MPD_20260203_B00008",
+            "document_id": "RBA_MPD_20260203"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 3",
+            "quote": "As a result, the Board considers that inflation is likely to remain above target for some time.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20260203"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20260203|market_stance",
+        "document_id": "RBA_MPD_20260203",
+        "field": "market_stance",
+        "baseline_label": "unclear",
+        "reference_label": "risk_on",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Private demand and activity strengthened more than expected, alongside stronger inflation and capacity pressures.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "RBA_MPD_20260203_E01",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 6",
+            "quote_sha256": "e5864ef74f7f2c4b2e661134ad2277e4a9bf5ad94e442ae6c0122aa8f1ac03e9",
+            "score": 0,
+            "quote": "There are uncertainties about the outlook for domestic economic activity and inflation and the extent to which monetary policy is restrictive.",
+            "block_id": "RBA_MPD_20260203_B00006",
+            "document_id": "RBA_MPD_20260203"
+          },
+          {
+            "excerpt_id": "RBA_MPD_20260203_E02",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+            "quote_sha256": "a9a79260aa9bd823fa992a576f2aeba57345c29796f30983838d1cba0d6a88a9",
+            "score": 0,
+            "quote": "Financial conditions eased over 2025 and it is uncertain whether they remain restrictive.",
+            "block_id": "RBA_MPD_20260203_B00004",
+            "document_id": "RBA_MPD_20260203"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+            "quote": "Growth in private demand has strengthened substantially more than expected, driven by both household spending and investment.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20260203"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20260203|rate_direction",
+        "document_id": "RBA_MPD_20260203",
+        "field": "rate_direction",
+        "baseline_label": "unclear",
+        "reference_label": "tightening",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The Board increased the cash rate target by 25 basis points.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "RBA_MPD_20260203_E01",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 6",
+            "quote_sha256": "e5864ef74f7f2c4b2e661134ad2277e4a9bf5ad94e442ae6c0122aa8f1ac03e9",
+            "score": 0,
+            "quote": "There are uncertainties about the outlook for domestic economic activity and inflation and the extent to which monetary policy is restrictive.",
+            "block_id": "RBA_MPD_20260203_B00006",
+            "document_id": "RBA_MPD_20260203"
+          },
+          {
+            "excerpt_id": "RBA_MPD_20260203_E02",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+            "quote_sha256": "a9a79260aa9bd823fa992a576f2aeba57345c29796f30983838d1cba0d6a88a9",
+            "score": 0,
+            "quote": "Financial conditions eased over 2025 and it is uncertain whether they remain restrictive.",
+            "block_id": "RBA_MPD_20260203_B00004",
+            "document_id": "RBA_MPD_20260203"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 2",
+            "quote": "At its meeting today, the Board decided to increase the cash rate target by 25 basis points to 3.85 per cent.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20260203"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20260203|risk_appetite",
+        "document_id": "RBA_MPD_20260203",
+        "field": "risk_appetite",
+        "baseline_label": "not_mentioned",
+        "reference_label": "not_mentioned",
+        "baseline_confidence": "medium",
+        "reference_confidence": "medium",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+        "reference_rationale": "No portfolio or market risk-appetite choice is stated.",
+        "baseline_evidence": [],
+        "reference_evidence": [
+          {
+            "locator": "full-document screening: portfolio risk appetite",
+            "quote": null,
+            "quote_is_exact": false,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20260203"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20260811|horizon",
+        "document_id": "RBA_MPD_20260811",
+        "field": "horizon",
+        "baseline_label": "unclear",
+        "reference_label": "over_12_months",
+        "baseline_confidence": "low",
+        "reference_confidence": "medium",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Inflation is not expected to return to the midpoint until late 2027.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "RBA_MPD_20260811_E01",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 5",
+            "quote_sha256": "f370c3770c45e6fde61ee626d0e3704bf578eee461a47802ed15bfe18362f94e",
+            "score": 0,
+            "quote": "There continue to be heightened uncertainties about the outlook for domestic economic activity and inflation.",
+            "block_id": "RBA_MPD_20260811_B00005",
+            "document_id": "RBA_MPD_20260811"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 8",
+            "quote": "It is not expected to return to around the midpoint of the target range until late 2027 and there are upside risks to this projection.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20260811"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20260811|inflation_focus",
+        "document_id": "RBA_MPD_20260811",
+        "field": "inflation_focus",
+        "baseline_label": "unclear",
+        "reference_label": "above_target",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "Headline inflation is still too high and is expected to remain high for some time.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "RBA_MPD_20260811_E01",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 5",
+            "quote_sha256": "f370c3770c45e6fde61ee626d0e3704bf578eee461a47802ed15bfe18362f94e",
+            "score": 0,
+            "quote": "There continue to be heightened uncertainties about the outlook for domestic economic activity and inflation.",
+            "block_id": "RBA_MPD_20260811_B00005",
+            "document_id": "RBA_MPD_20260811"
+          },
+          {
+            "excerpt_id": "RBA_MPD_20260811_E02",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 8",
+            "quote_sha256": "2575ab411b58343e1566abbe63883a6f2f0bc4b855e430853f8d6a48d04efdad",
+            "score": 0,
+            "quote": "The Board will continue to do what it considers necessary to bring inflation sustainably back to target, including increasing the cash rate target further if upside risks materialise.",
+            "block_id": "RBA_MPD_20260811_B00008",
+            "document_id": "RBA_MPD_20260811"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 3",
+            "quote": "While the impact of the Middle East conflict on inflation has so far been less than expected, headline inflation is still too high.",
+            "quote_is_exact": true,
+            "excerpt_id": "RBA_MPD_20260811_E03",
+            "block_id": "RBA_MPD_20260811_B00003",
+            "document_id": "RBA_MPD_20260811"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20260811|market_stance",
+        "document_id": "RBA_MPD_20260811",
+        "field": "market_stance",
+        "baseline_label": "risk_off",
+        "reference_label": "risk_off",
+        "baseline_confidence": "medium",
+        "reference_confidence": "high",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "only_label_with_rule_hits",
+        "reference_rationale": "Financial conditions tightened, growth is slowing and inflation remains too high.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "RBA_MPD_20260811_E05",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+            "quote_sha256": "a406ae8d85d311ce343ac4ebeeaefd2d7ce85ec8de1afd4db609d00c7880512f",
+            "score": 2,
+            "quote": "Financial conditions have tightened in response to three increases in the cash rate target this year.",
+            "block_id": "RBA_MPD_20260811_B00004",
+            "document_id": "RBA_MPD_20260811"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+            "quote": "Financial conditions have tightened in response to three increases in the cash rate target this year.",
+            "quote_is_exact": true,
+            "excerpt_id": "RBA_MPD_20260811_E05",
+            "block_id": "RBA_MPD_20260811_B00004",
+            "document_id": "RBA_MPD_20260811"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20260811|rate_direction",
+        "document_id": "RBA_MPD_20260811",
+        "field": "rate_direction",
+        "baseline_label": "unclear",
+        "reference_label": "hold",
+        "baseline_confidence": "low",
+        "reference_confidence": "high",
+        "label_matches": false,
+        "error_category": "baseline_abstention_missed_reference_label",
+        "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+        "reference_rationale": "The Board left the cash rate unchanged while retaining a tightening bias if upside inflation risks materialise.",
+        "baseline_evidence": [
+          {
+            "excerpt_id": "RBA_MPD_20260811_E02",
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 8",
+            "quote_sha256": "2575ab411b58343e1566abbe63883a6f2f0bc4b855e430853f8d6a48d04efdad",
+            "score": 0,
+            "quote": "The Board will continue to do what it considers necessary to bring inflation sustainably back to target, including increasing the cash rate target further if upside risks materialise.",
+            "block_id": "RBA_MPD_20260811_B00008",
+            "document_id": "RBA_MPD_20260811"
+          }
+        ],
+        "reference_evidence": [
+          {
+            "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 2",
+            "quote": "At its meeting today, the Board decided to leave the cash rate target unchanged at 4.35 per cent.",
+            "quote_is_exact": true,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20260811"
+          }
+        ]
+      },
+      {
+        "comparison_id": "RBA_MPD_20260811|risk_appetite",
+        "document_id": "RBA_MPD_20260811",
+        "field": "risk_appetite",
+        "baseline_label": "not_mentioned",
+        "reference_label": "not_mentioned",
+        "baseline_confidence": "medium",
+        "reference_confidence": "medium",
+        "label_matches": true,
+        "error_category": "agreement",
+        "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+        "reference_rationale": "No portfolio or market risk-appetite choice is stated.",
+        "baseline_evidence": [],
+        "reference_evidence": [
+          {
+            "locator": "full-document screening: portfolio risk appetite",
+            "quote": null,
+            "quote_is_exact": false,
+            "excerpt_id": null,
+            "block_id": null,
+            "document_id": "RBA_MPD_20260811"
+          }
+        ]
+      }
+    ],
+    "matrix": {
+      "fields": [
+        "market_stance",
+        "inflation_focus",
+        "rate_direction",
+        "risk_appetite",
+        "horizon"
+      ],
+      "rows": [
+        {
+          "document_id": "FED_FOMC_20250129",
+          "publisher": "Board of Governors of the Federal Reserve System",
+          "title": "Federal Reserve issues FOMC statement",
+          "publication_date": "2025-01-29",
+          "format": "html",
+          "text_route": "html",
+          "agreement_count": 3,
+          "comparison_count": 5,
+          "cells": [
+            {
+              "comparison_id": "FED_FOMC_20250129|market_stance",
+              "document_id": "FED_FOMC_20250129",
+              "field": "market_stance",
+              "baseline_label": "risk_on",
+              "reference_label": "risk_on",
+              "baseline_confidence": "medium",
+              "reference_confidence": "medium",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "only_label_with_rule_hits",
+              "reference_rationale": "Activity is expanding at a solid pace and labor-market conditions remain solid.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "FED_FOMC_20250129_E02",
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+                  "quote_sha256": "48cacd16465e56e2e68286136b7295f601bdc52c3c1357beb2a12a8f6c7a6639",
+                  "score": 3,
+                  "quote": "Recent indicators suggest that economic activity has continued to expand at a solid pace.",
+                  "block_id": "FED_FOMC_20250129_B00004",
+                  "document_id": "FED_FOMC_20250129"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+                  "quote": "Recent indicators suggest that economic activity has continued to expand at a solid pace.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "FED_FOMC_20250129_E02",
+                  "block_id": "FED_FOMC_20250129_B00004",
+                  "document_id": "FED_FOMC_20250129"
+                }
+              ]
+            },
+            {
+              "comparison_id": "FED_FOMC_20250129|inflation_focus",
+              "document_id": "FED_FOMC_20250129",
+              "field": "inflation_focus",
+              "baseline_label": "unclear",
+              "reference_label": "above_target",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The statement explicitly says inflation remains somewhat elevated.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "FED_FOMC_20250129_E01",
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 7",
+                  "quote_sha256": "d68543d5f476ba5e6997bcfd5a3e7d21aa23735e1f05f7570c57e9e0693a40e8",
+                  "score": 0,
+                  "quote": "The Committee's assessments will take into account a wide range of information, including readings on labor market conditions, inflation pressures and inflation expectations, and financial and international developments.",
+                  "block_id": "FED_FOMC_20250129_B00007",
+                  "document_id": "FED_FOMC_20250129"
+                },
+                {
+                  "excerpt_id": "FED_FOMC_20250129_E05",
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+                  "quote_sha256": "de747518f7b13b0f593084e2543decfbc173253a4ac926cdf9a485f968f57688",
+                  "score": 0,
+                  "quote": "The Committee seeks to achieve maximum employment and inflation at the rate of 2 percent over the longer run.",
+                  "block_id": "FED_FOMC_20250129_B00005",
+                  "document_id": "FED_FOMC_20250129"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+                  "quote": "Inflation remains somewhat elevated.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_FOMC_20250129"
+                }
+              ]
+            },
+            {
+              "comparison_id": "FED_FOMC_20250129|rate_direction",
+              "document_id": "FED_FOMC_20250129",
+              "field": "rate_direction",
+              "baseline_label": "unclear",
+              "reference_label": "hold",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The Committee maintained the federal funds target range.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "FED_FOMC_20250129_E04",
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 8",
+                  "quote_sha256": "70e8840c8fddcbaff56f2f5f103f0468fc6fe2924f077db50cf993f2440ace47",
+                  "score": 0,
+                  "quote": "Voting for the monetary policy action were Jerome H.",
+                  "block_id": "FED_FOMC_20250129_B00008",
+                  "document_id": "FED_FOMC_20250129"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+                  "quote": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 4-1/4 to 4-1/2 percent.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_FOMC_20250129"
+                }
+              ]
+            },
+            {
+              "comparison_id": "FED_FOMC_20250129|risk_appetite",
+              "document_id": "FED_FOMC_20250129",
+              "field": "risk_appetite",
+              "baseline_label": "not_mentioned",
+              "reference_label": "not_mentioned",
+              "baseline_confidence": "medium",
+              "reference_confidence": "medium",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+              "reference_rationale": "The statement describes economic and policy risks but does not state a portfolio risk-appetite preference.",
+              "baseline_evidence": [],
+              "reference_evidence": [
+                {
+                  "locator": "full-document screening: portfolio risk appetite",
+                  "quote": null,
+                  "quote_is_exact": false,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_FOMC_20250129"
+                }
+              ]
+            },
+            {
+              "comparison_id": "FED_FOMC_20250129|horizon",
+              "document_id": "FED_FOMC_20250129",
+              "field": "horizon",
+              "baseline_label": "unclear",
+              "reference_label": "unclear",
+              "baseline_confidence": "low",
+              "reference_confidence": "low",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The Committee discusses timing and the evolving outlook without a measurable horizon.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "FED_FOMC_20250129_E03",
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+                  "quote_sha256": "677ef9a2f5190934b34f130f6069dfd69edf033942f8d15dae59107937d0608b",
+                  "score": 0,
+                  "quote": "In considering the extent and timing of additional adjustments to the target range for the federal funds rate, the Committee will carefully assess incoming data, the evolving outlook, and the balance of risks.",
+                  "block_id": "FED_FOMC_20250129_B00006",
+                  "document_id": "FED_FOMC_20250129"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+                  "quote": "In considering the extent and timing of additional adjustments to the target range for the federal funds rate, the Committee will carefully assess incoming data, the evolving outlook, and the balance of risks.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "FED_FOMC_20250129_E03",
+                  "block_id": "FED_FOMC_20250129_B00006",
+                  "document_id": "FED_FOMC_20250129"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "document_id": "FED_MPR_20250620",
+          "publisher": "Board of Governors of the Federal Reserve System",
+          "title": "Monetary Policy Report, June 2025",
+          "publication_date": "2025-06-20",
+          "format": "pdf",
+          "text_route": "pdf_text_layer",
+          "agreement_count": 0,
+          "comparison_count": 5,
+          "cells": [
+            {
+              "comparison_id": "FED_MPR_20250620|market_stance",
+              "document_id": "FED_MPR_20250620",
+              "field": "market_stance",
+              "baseline_label": "unclear",
+              "reference_label": "mixed",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Labor-market conditions are solid, but growth paused and household and business sentiment declined.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "FED_MPR_20250620_E01",
+                  "locator": "pdf:page 68, block 1",
+                  "quote_sha256": "aaa1c048ab6db131cefeb16d75f22a2068a1382c2f1924cd1d4450b1f188eef2",
+                  "score": 0,
+                  "quote": "Uncertainty and risks in projections of PCE inflation Medianp rojectiona nd conﬁdencei ntervalb ased on historical forecaste rrors 0 1 2 3 4 5 6 7 2020 2021 2022 2023 2024 2025 2026 2027 Median of projections 70% confidence interval Actual Percent PCE inflation FOMC participants’ assessments of uncertainty and risksa round their economic projections 2 4 6 8",
+                  "block_id": "FED_MPR_20250620_B00064",
+                  "document_id": "FED_MPR_20250620"
+                },
+                {
+                  "excerpt_id": "FED_MPR_20250620_E02",
+                  "locator": "pdf:page 66, block 1",
+                  "quote_sha256": "9072a78323b10b9dd841ad4cbe79314d1db25f57cbfbeb28a8f4dc60fb5d8f02",
+                  "score": 0,
+                  "quote": "Uncertainty and risks in projections of GDP growth Medianp rojectiona nd conﬁdencei ntervalb ased on historical forecaste rrors −3 −2 −1 0 1 2 3 4 5 6 2020 2021 2022 2023 2024 2025 2026 2027 Median of projections 70% confidence interval Actual Percent Change in real GDP FOMC participants’ assessments of uncertainty and risksa round their economic",
+                  "block_id": "FED_MPR_20250620_B00062",
+                  "document_id": "FED_MPR_20250620"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "pdf:page 11, block 1",
+                  "quote": "The labor market is in solid shape, with a moderate pace of job gains so far this year and the unemploy- ment rate at a low level.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_MPR_20250620"
+                },
+                {
+                  "locator": "pdf:page 11, block 1",
+                  "quote": "However, measures of household and business sentiment have declined this year amid concerns about the effects of higher tariffs on inflation and employment as well as heightened uncertainty about the economic outlook.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_MPR_20250620"
+                }
+              ]
+            },
+            {
+              "comparison_id": "FED_MPR_20250620|inflation_focus",
+              "document_id": "FED_MPR_20250620",
+              "field": "inflation_focus",
+              "baseline_label": "unclear",
+              "reference_label": "above_target",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Inflation moderated but remained somewhat elevated.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "FED_MPR_20250620_E01",
+                  "locator": "pdf:page 68, block 1",
+                  "quote_sha256": "aaa1c048ab6db131cefeb16d75f22a2068a1382c2f1924cd1d4450b1f188eef2",
+                  "score": 0,
+                  "quote": "Uncertainty and risks in projections of PCE inflation Medianp rojectiona nd conﬁdencei ntervalb ased on historical forecaste rrors 0 1 2 3 4 5 6 7 2020 2021 2022 2023 2024 2025 2026 2027 Median of projections 70% confidence interval Actual Percent PCE inflation FOMC participants’ assessments of uncertainty and risksa round their economic projections 2 4 6 8",
+                  "block_id": "FED_MPR_20250620_B00064",
+                  "document_id": "FED_MPR_20250620"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "pdf:page 11, block 1",
+                  "quote": "1 Inflation has continued to moderate this year, though it remains somewhat elevated.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_MPR_20250620"
+                }
+              ]
+            },
+            {
+              "comparison_id": "FED_MPR_20250620|rate_direction",
+              "document_id": "FED_MPR_20250620",
+              "field": "rate_direction",
+              "baseline_label": "unclear",
+              "reference_label": "hold",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The FOMC maintained the target range and described the stance as positioned to wait.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "FED_MPR_20250620_E04",
+                  "locator": "pdf:page 71, block 1",
+                  "quote_sha256": "2e99baf8293904edc47597b69c3466cfc18e6a00da0b5fdfc6256b1c3a41aa31",
+                  "score": 0,
+                  "quote": "The confidence interval is not strictly consistent with the projections for the federal funds rate, primarily because these projections are not forecasts of the likeliest outcomes for the federal funds rate, but rather projections of participants’ individual assessments of appropriate monetary policy.",
+                  "block_id": "FED_MPR_20250620_B00067",
+                  "document_id": "FED_MPR_20250620"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "pdf:page 11, block 1",
+                  "quote": "With the labor market at or near maximum employment and inflation continuing to moderate, the Federal Open Market Committee (FOMC) has maintained the target range for the federal funds rate at 4¼ to 4½ percent.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_MPR_20250620"
+                }
+              ]
+            },
+            {
+              "comparison_id": "FED_MPR_20250620|risk_appetite",
+              "document_id": "FED_MPR_20250620",
+              "field": "risk_appetite",
+              "baseline_label": "unclear",
+              "reference_label": "not_mentioned",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "abstention_state_mismatch",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The report discusses financial vulnerabilities but makes no stated portfolio risk-appetite choice.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "FED_MPR_20250620_E05",
+                  "locator": "pdf:page 48, block 1",
+                  "quote_sha256": "e1e69f48b1534618059624d5a88bd67fb9e43f704fd29769134325b33aacc950",
+                  "score": 0,
+                  "quote": ", and AIG; and other credit and liquidity facilities, including the Primary Dealer Credit Facility, the Asset-Backed Commercial Paper Money Market Mutual Fund Liquidity Facility, the Commercial Paper Funding Facility, the Term Asset-Backed Securities Loan Facility, the Primary and Secondary Market Corporate Credit Facilities, the Paycheck Protection Program",
+                  "block_id": "FED_MPR_20250620_B00044",
+                  "document_id": "FED_MPR_20250620"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "full-document screening: portfolio risk appetite",
+                  "quote": null,
+                  "quote_is_exact": false,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_MPR_20250620"
+                }
+              ]
+            },
+            {
+              "comparison_id": "FED_MPR_20250620|horizon",
+              "document_id": "FED_MPR_20250620",
+              "field": "horizon",
+              "baseline_label": "unclear",
+              "reference_label": "3_12_months",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Policy decisions are explicitly tied to the medium-term outlook.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "FED_MPR_20250620_E01",
+                  "locator": "pdf:page 68, block 1",
+                  "quote_sha256": "aaa1c048ab6db131cefeb16d75f22a2068a1382c2f1924cd1d4450b1f188eef2",
+                  "score": 0,
+                  "quote": "Uncertainty and risks in projections of PCE inflation Medianp rojectiona nd conﬁdencei ntervalb ased on historical forecaste rrors 0 1 2 3 4 5 6 7 2020 2021 2022 2023 2024 2025 2026 2027 Median of projections 70% confidence interval Actual Percent PCE inflation FOMC participants’ assessments of uncertainty and risksa round their economic projections 2 4 6 8",
+                  "block_id": "FED_MPR_20250620_B00064",
+                  "document_id": "FED_MPR_20250620"
+                },
+                {
+                  "excerpt_id": "FED_MPR_20250620_E02",
+                  "locator": "pdf:page 66, block 1",
+                  "quote_sha256": "9072a78323b10b9dd841ad4cbe79314d1db25f57cbfbeb28a8f4dc60fb5d8f02",
+                  "score": 0,
+                  "quote": "Uncertainty and risks in projections of GDP growth Medianp rojectiona nd conﬁdencei ntervalb ased on historical forecaste rrors −3 −2 −1 0 1 2 3 4 5 6 2020 2021 2022 2023 2024 2025 2026 2027 Median of projections 70% confidence interval Actual Percent Change in real GDP FOMC participants’ assessments of uncertainty and risksa round their economic",
+                  "block_id": "FED_MPR_20250620_B00062",
+                  "document_id": "FED_MPR_20250620"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "pdf:page 8, block 1",
+                  "quote": "Therefore, the Committee’s policy decisions reflect its longer-run goals, its medium-term outlook, and its assessments of the balance of risks, including risks to the financial system that could impede the attainment of the Committee’s goals.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_MPR_20250620"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "document_id": "FED_FOMC_20260429",
+          "publisher": "Board of Governors of the Federal Reserve System",
+          "title": "Federal Reserve issues FOMC statement",
+          "publication_date": "2026-04-29",
+          "format": "html",
+          "text_route": "html",
+          "agreement_count": 2,
+          "comparison_count": 5,
+          "cells": [
+            {
+              "comparison_id": "FED_FOMC_20260429|market_stance",
+              "document_id": "FED_FOMC_20260429",
+              "field": "market_stance",
+              "baseline_label": "unclear",
+              "reference_label": "mixed",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Activity is expanding at a solid pace, but uncertainty is described as high.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "FED_FOMC_20260429_E01",
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+                  "quote_sha256": "1e627ea2b03fbb0db73d99f5e263aaf5b4a2a94c5f4911fedd6b8b224869c9d4",
+                  "score": 0,
+                  "quote": "Developments in the Middle East are contributing to a high level of uncertainty about the economic outlook.",
+                  "block_id": "FED_FOMC_20260429_B00005",
+                  "document_id": "FED_FOMC_20260429"
+                },
+                {
+                  "excerpt_id": "FED_FOMC_20260429_E02",
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+                  "quote_sha256": "d194bc1e7a07cdd0bf7c303e9d353a420eec0bf5942f474f55864ab3dafe85b5",
+                  "score": 0,
+                  "quote": "Recent indicators suggest that economic activity has been expanding at a solid pace.",
+                  "block_id": "FED_FOMC_20260429_B00004",
+                  "document_id": "FED_FOMC_20260429"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+                  "quote": "Recent indicators suggest that economic activity has been expanding at a solid pace.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "FED_FOMC_20260429_E02",
+                  "block_id": "FED_FOMC_20260429_B00004",
+                  "document_id": "FED_FOMC_20260429"
+                },
+                {
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+                  "quote": "Developments in the Middle East are contributing to a high level of uncertainty about the economic outlook.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "FED_FOMC_20260429_E01",
+                  "block_id": "FED_FOMC_20260429_B00005",
+                  "document_id": "FED_FOMC_20260429"
+                }
+              ]
+            },
+            {
+              "comparison_id": "FED_FOMC_20260429|inflation_focus",
+              "document_id": "FED_FOMC_20260429",
+              "field": "inflation_focus",
+              "baseline_label": "not_mentioned",
+              "reference_label": "above_target",
+              "baseline_confidence": "medium",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+              "reference_rationale": "The statement explicitly says inflation is elevated.",
+              "baseline_evidence": [],
+              "reference_evidence": [
+                {
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 4",
+                  "quote": "Inflation is elevated, in part reflecting the recent increase in global energy prices.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_FOMC_20260429"
+                }
+              ]
+            },
+            {
+              "comparison_id": "FED_FOMC_20260429|rate_direction",
+              "document_id": "FED_FOMC_20260429",
+              "field": "rate_direction",
+              "baseline_label": "not_mentioned",
+              "reference_label": "hold",
+              "baseline_confidence": "medium",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+              "reference_rationale": "The Committee maintained the target range, despite dissents over timing and bias.",
+              "baseline_evidence": [],
+              "reference_evidence": [
+                {
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+                  "quote": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 3‑1/2 to 3‑3/4 percent.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_FOMC_20260429"
+                }
+              ]
+            },
+            {
+              "comparison_id": "FED_FOMC_20260429|risk_appetite",
+              "document_id": "FED_FOMC_20260429",
+              "field": "risk_appetite",
+              "baseline_label": "not_mentioned",
+              "reference_label": "not_mentioned",
+              "baseline_confidence": "medium",
+              "reference_confidence": "medium",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+              "reference_rationale": "The statement contains no explicit portfolio risk-appetite preference.",
+              "baseline_evidence": [],
+              "reference_evidence": [
+                {
+                  "locator": "full-document screening: portfolio risk appetite",
+                  "quote": null,
+                  "quote_is_exact": false,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_FOMC_20260429"
+                }
+              ]
+            },
+            {
+              "comparison_id": "FED_FOMC_20260429|horizon",
+              "document_id": "FED_FOMC_20260429",
+              "field": "horizon",
+              "baseline_label": "unclear",
+              "reference_label": "unclear",
+              "baseline_confidence": "low",
+              "reference_confidence": "low",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Timing is discussed without a measurable horizon.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "FED_FOMC_20260429_E01",
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 5",
+                  "quote_sha256": "1e627ea2b03fbb0db73d99f5e263aaf5b4a2a94c5f4911fedd6b8b224869c9d4",
+                  "score": 0,
+                  "quote": "Developments in the Middle East are contributing to a high level of uncertainty about the economic outlook.",
+                  "block_id": "FED_FOMC_20260429_B00005",
+                  "document_id": "FED_FOMC_20260429"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#article > Federal Reserve issues FOMC statement > block 6",
+                  "quote": "In considering the extent and timing of additional adjustments to the target range for the federal funds rate, the Committee will carefully assess incoming data, the evolving outlook, and the balance of risks.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "FED_FOMC_20250129_E03",
+                  "block_id": "FED_FOMC_20250129_B00006",
+                  "document_id": "FED_FOMC_20260429"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "document_id": "FED_MPR_20260710",
+          "publisher": "Board of Governors of the Federal Reserve System",
+          "title": "Monetary Policy Report, July 2026",
+          "publication_date": "2026-07-10",
+          "format": "pdf",
+          "text_route": "pdf_text_layer",
+          "agreement_count": 0,
+          "comparison_count": 5,
+          "cells": [
+            {
+              "comparison_id": "FED_MPR_20260710|market_stance",
+              "document_id": "FED_MPR_20260710",
+              "field": "market_stance",
+              "baseline_label": "unclear",
+              "reference_label": "mixed",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Activity is solid, but inflation is elevated and uncertainty remains material.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "FED_MPR_20260710_E01",
+                  "locator": "pdf:page 64, block 1",
+                  "quote_sha256": "453a525d69b42c487b337bd10fcda66b6c54c68db0b3adfcc4cb519692df79e9",
+                  "score": 0,
+                  "quote": "Uncertainty and risks in projections of PCE inflation Median projection and conﬁdence intervalb ased on historicalf orecast errors Actual Percent PCE inflation 20212 0222 023 2024 2025 2026 2027 2028 Median of projections 70% confidence interval FOMCp articipants’ assessments of uncertainty andr isks around their economic projections Number of Participants",
+                  "block_id": "FED_MPR_20260710_B00062",
+                  "document_id": "FED_MPR_20260710"
+                },
+                {
+                  "excerpt_id": "FED_MPR_20260710_E02",
+                  "locator": "pdf:page 62, block 1",
+                  "quote_sha256": "9d0fb2272317a13f47d842e183b26be3428ac17d0fd2dbbf3c64b7c96332155e",
+                  "score": 0,
+                  "quote": "Uncertainty and risks in projections of GDP growth Median projection and conﬁdence intervalb ased on historicalf orecast errors Actual Percent Change in real GDP −1 0 1 2 3 4 5 6 20212 022 2023 2024 20252 026 2027 2028 Median of projections 70% confidence interval FOMCp articipants’ assessments of uncertainty andr isks around their economic projections",
+                  "block_id": "FED_MPR_20260710_B00060",
+                  "document_id": "FED_MPR_20260710"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "pdf:page 9, block 1",
+                  "quote": "O verall, economic activity is expanding at a solid pace despite elevated uncer- tainty that owes, in part, to the conflict in the Middle East .",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_MPR_20260710"
+                }
+              ]
+            },
+            {
+              "comparison_id": "FED_MPR_20260710|inflation_focus",
+              "document_id": "FED_MPR_20260710",
+              "field": "inflation_focus",
+              "baseline_label": "unclear",
+              "reference_label": "above_target",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Inflation is described as elevated relative to the 2 percent objective.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "FED_MPR_20260710_E01",
+                  "locator": "pdf:page 64, block 1",
+                  "quote_sha256": "453a525d69b42c487b337bd10fcda66b6c54c68db0b3adfcc4cb519692df79e9",
+                  "score": 0,
+                  "quote": "Uncertainty and risks in projections of PCE inflation Median projection and conﬁdence intervalb ased on historicalf orecast errors Actual Percent PCE inflation 20212 0222 023 2024 2025 2026 2027 2028 Median of projections 70% confidence interval FOMCp articipants’ assessments of uncertainty andr isks around their economic projections Number of Participants",
+                  "block_id": "FED_MPR_20260710_B00062",
+                  "document_id": "FED_MPR_20260710"
+                },
+                {
+                  "excerpt_id": "FED_MPR_20260710_E05",
+                  "locator": "pdf:page 55, block 1",
+                  "quote_sha256": "c48a5f3ff975e596dfd3684a477eb21116a163b679a844e216c1d9f8f89a2062",
+                  "score": 0,
+                  "quote": "Medians, central tendencies, and ranges of economic projections, 2026–28 and over the longer run Percent Change in real GDP Actual 0 1 2 3 4 5 6 20212 022 20232 024 2025 2026 2027 2028L onger run Median of projections Central tendency Range of projections Percent Unemployment rate 1 2 3 4 5 6 7 20212 022 20232 024 2025 2026 2027 2028L onger run Percent PCE",
+                  "block_id": "FED_MPR_20260710_B00053",
+                  "document_id": "FED_MPR_20260710"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "pdf:page 9, block 1",
+                  "quote": "1 Inflation has risen this year and remains elevated relative to the Federal Open Market Commit- tee’s (FOMC) longer-run objective of 2 percent, in part reflecting supply shocks that have driven price increases in certain sectors, including energy .",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_MPR_20260710"
+                }
+              ]
+            },
+            {
+              "comparison_id": "FED_MPR_20260710|rate_direction",
+              "document_id": "FED_MPR_20260710",
+              "field": "rate_direction",
+              "baseline_label": "unclear",
+              "reference_label": "hold",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The FOMC maintained the target range through the report period.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "FED_MPR_20260710_E03",
+                  "locator": "pdf:page 39, block 1",
+                  "quote_sha256": "a4ac2345b30c32ba746b13cc1ca4f538468c28f26d171c588991fc53682f8a6c",
+                  "score": 0,
+                  "quote": "This leverage is associated with a broad range of strategies, including those involving Treasury securities, interest rate derivatives, and equities .",
+                  "block_id": "FED_MPR_20260710_B00038",
+                  "document_id": "FED_MPR_20260710"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "pdf:page 9, block 1",
+                  "quote": "Ag ainst this backdrop and in support of the Federal Reserve’s dual mandate, the FOMC has main- tained the target range for the federal funds rate at 3½ to 3¾ percent since the beginning of the year .",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_MPR_20260710"
+                }
+              ]
+            },
+            {
+              "comparison_id": "FED_MPR_20260710|risk_appetite",
+              "document_id": "FED_MPR_20260710",
+              "field": "risk_appetite",
+              "baseline_label": "unclear",
+              "reference_label": "not_mentioned",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "abstention_state_mismatch",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Financial vulnerabilities are discussed without a stated portfolio risk-appetite choice.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "FED_MPR_20260710_E03",
+                  "locator": "pdf:page 39, block 1",
+                  "quote_sha256": "a4ac2345b30c32ba746b13cc1ca4f538468c28f26d171c588991fc53682f8a6c",
+                  "score": 0,
+                  "quote": "This leverage is associated with a broad range of strategies, including those involving Treasury securities, interest rate derivatives, and equities .",
+                  "block_id": "FED_MPR_20260710_B00038",
+                  "document_id": "FED_MPR_20260710"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "full-document screening: portfolio risk appetite",
+                  "quote": null,
+                  "quote_is_exact": false,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_MPR_20260710"
+                }
+              ]
+            },
+            {
+              "comparison_id": "FED_MPR_20260710|horizon",
+              "document_id": "FED_MPR_20260710",
+              "field": "horizon",
+              "baseline_label": "unclear",
+              "reference_label": "3_12_months",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The policy decision is tied to the medium-term outlook.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "FED_MPR_20260710_E01",
+                  "locator": "pdf:page 64, block 1",
+                  "quote_sha256": "453a525d69b42c487b337bd10fcda66b6c54c68db0b3adfcc4cb519692df79e9",
+                  "score": 0,
+                  "quote": "Uncertainty and risks in projections of PCE inflation Median projection and conﬁdence intervalb ased on historicalf orecast errors Actual Percent PCE inflation 20212 0222 023 2024 2025 2026 2027 2028 Median of projections 70% confidence interval FOMCp articipants’ assessments of uncertainty andr isks around their economic projections Number of Participants",
+                  "block_id": "FED_MPR_20260710_B00062",
+                  "document_id": "FED_MPR_20260710"
+                },
+                {
+                  "excerpt_id": "FED_MPR_20260710_E02",
+                  "locator": "pdf:page 62, block 1",
+                  "quote_sha256": "9d0fb2272317a13f47d842e183b26be3428ac17d0fd2dbbf3c64b7c96332155e",
+                  "score": 0,
+                  "quote": "Uncertainty and risks in projections of GDP growth Median projection and conﬁdence intervalb ased on historicalf orecast errors Actual Percent Change in real GDP −1 0 1 2 3 4 5 6 20212 022 2023 2024 20252 026 2027 2028 Median of projections 70% confidence interval FOMCp articipants’ assessments of uncertainty andr isks around their economic projections",
+                  "block_id": "FED_MPR_20260710_B00060",
+                  "document_id": "FED_MPR_20260710"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "pdf:page 6, block 1",
+                  "quote": "T herefore, the Committee’s policy decisions reflect its longer-run goals, its medium-term outlook, and its assessments of the balance of risks, including risks to the financial system that could impede the attainment of the Committee’s goals .",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "FED_MPR_20260710"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "document_id": "ECB_FSR_202505",
+          "publisher": "European Central Bank",
+          "title": "Financial Stability Review, May 2025",
+          "publication_date": "2025-05-21",
+          "format": "html",
+          "text_route": "html",
+          "agreement_count": 2,
+          "comparison_count": 5,
+          "cells": [
+            {
+              "comparison_id": "ECB_FSR_202505|market_stance",
+              "document_id": "ECB_FSR_202505",
+              "field": "market_stance",
+              "baseline_label": "unclear",
+              "reference_label": "risk_off",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The report highlights weak conditions, deteriorating credit risk and downside risks after a major uncertainty shock.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202505_E01",
+                  "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+                  "quote_sha256": "c3c295093104a6b6f20e80ce7744627495bbf5752a92dca1bba97188924fa04f",
+                  "score": 0,
+                  "quote": "Although the announcements of trade agreements between the United States and some of its trading partners point towards an easing of trade tensions, concerns remain that these tensions could escalate into a trade war with the potential for significant adverse impacts on global growth, inflation and asset prices.",
+                  "block_id": "ECB_FSR_202505_B00011",
+                  "document_id": "ECB_FSR_202505"
+                },
+                {
+                  "excerpt_id": "ECB_FSR_202505_E02",
+                  "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+                  "quote_sha256": "819c05bcaed69e05491a7e73e7ce88a8f63a12792875c9a03f9d05ac710ae24b",
+                  "score": 0,
+                  "quote": "That said, the credit risk outlook for corporate and household portfolios remains tilted to the downside, given weak macro-financial conditions, the lagged impact of high interest rates on borrowers and escalating trade tensions.",
+                  "block_id": "ECB_FSR_202505_B00036",
+                  "document_id": "ECB_FSR_202505"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+                  "quote": "That said, the credit risk outlook for corporate and household portfolios remains tilted to the downside, given weak macro-financial conditions, the lagged impact of high interest rates on borrowers and escalating trade tensions.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "ECB_FSR_202505_E02",
+                  "block_id": "ECB_FSR_202505_B00036",
+                  "document_id": "ECB_FSR_202505"
+                },
+                {
+                  "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > Chart 4 > block 43",
+                  "quote": "However, weak economic conditions, coupled with rising protectionism and trade policy uncertainty, have led to a deteriorating credit risk outlook, exposing the NBFI sector to revaluation losses from unexpected downgrades and increasing default risk.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "ECB_FSR_202505_E04",
+                  "block_id": "ECB_FSR_202505_B00043",
+                  "document_id": "ECB_FSR_202505"
+                }
+              ]
+            },
+            {
+              "comparison_id": "ECB_FSR_202505|inflation_focus",
+              "document_id": "ECB_FSR_202505",
+              "field": "inflation_focus",
+              "baseline_label": "unclear",
+              "reference_label": "unclear",
+              "baseline_confidence": "low",
+              "reference_confidence": "low",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The report says trade tensions could affect inflation but does not establish a directional inflation regime.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202505_E01",
+                  "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+                  "quote_sha256": "c3c295093104a6b6f20e80ce7744627495bbf5752a92dca1bba97188924fa04f",
+                  "score": 0,
+                  "quote": "Although the announcements of trade agreements between the United States and some of its trading partners point towards an easing of trade tensions, concerns remain that these tensions could escalate into a trade war with the potential for significant adverse impacts on global growth, inflation and asset prices.",
+                  "block_id": "ECB_FSR_202505_B00011",
+                  "document_id": "ECB_FSR_202505"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+                  "quote": "Although the announcements of trade agreements between the United States and some of its trading partners point towards an easing of trade tensions, concerns remain that these tensions could escalate into a trade war with the potential for significant adverse impacts on global growth, inflation and asset prices.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "ECB_FSR_202505_E01",
+                  "block_id": "ECB_FSR_202505_B00011",
+                  "document_id": "ECB_FSR_202505"
+                }
+              ]
+            },
+            {
+              "comparison_id": "ECB_FSR_202505|rate_direction",
+              "document_id": "ECB_FSR_202505",
+              "field": "rate_direction",
+              "baseline_label": "unclear",
+              "reference_label": "easing",
+              "baseline_confidence": "low",
+              "reference_confidence": "low",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The report refers to easing monetary policy supporting commercial real estate, without specifying a future policy path.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202505_E01",
+                  "locator": "html:div.section > Overview > Soaring policy uncertainty leads to major shifts in market sentiment > block 11",
+                  "quote_sha256": "c3c295093104a6b6f20e80ce7744627495bbf5752a92dca1bba97188924fa04f",
+                  "score": 0,
+                  "quote": "Although the announcements of trade agreements between the United States and some of its trading partners point towards an easing of trade tensions, concerns remain that these tensions could escalate into a trade war with the potential for significant adverse impacts on global growth, inflation and asset prices.",
+                  "block_id": "ECB_FSR_202505_B00011",
+                  "document_id": "ECB_FSR_202505"
+                },
+                {
+                  "excerpt_id": "ECB_FSR_202505_E02",
+                  "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+                  "quote_sha256": "819c05bcaed69e05491a7e73e7ce88a8f63a12792875c9a03f9d05ac710ae24b",
+                  "score": 0,
+                  "quote": "That said, the credit risk outlook for corporate and household portfolios remains tilted to the downside, given weak macro-financial conditions, the lagged impact of high interest rates on borrowers and escalating trade tensions.",
+                  "block_id": "ECB_FSR_202505_B00036",
+                  "document_id": "ECB_FSR_202505"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:div.section > Overview > Stretched valuations and declining non-bank liquidity make markets prone to further outsized reactions > block 26",
+                  "quote": "n in euro area commercial real estate (CRE) markets appears to be bottoming out as recent price corrections have reduced broader overvaluation, while easing monetary policy has strengthened confidence in CRE markets to some extent ( Section 1.5 ). That said, downside risks prevail, as the sector continues to be challenged by structural factors such as lower demand for office space and for non-prime and non-energy efficient properties – which is a",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "ECB_FSR_202505"
+                }
+              ]
+            },
+            {
+              "comparison_id": "ECB_FSR_202505|risk_appetite",
+              "document_id": "ECB_FSR_202505",
+              "field": "risk_appetite",
+              "baseline_label": "unclear",
+              "reference_label": "not_mentioned",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "abstention_state_mismatch",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The report discusses risk sentiment and vulnerabilities but states no portfolio risk-appetite choice.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202505_E03",
+                  "locator": "html:div.section > 4 Non-bank financial sector > 4.2 Liquidity mismatches and increasing leverage in parts of the investment fund sector > Chart 4.4 > block 326",
+                  "quote_sha256": "8d6f94bd738692744e583b742766d168ac348c11406cd2359810d9edf611b8ba",
+                  "score": 0,
+                  "quote": "They make significant use of synthetic leverage in the form of derivative exposures, which may give rise to margin calls during spikes of market volatility and re-enforce liquidity vulnerabilities in the sector.",
+                  "block_id": "ECB_FSR_202505_B00326",
+                  "document_id": "ECB_FSR_202505"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "full-document screening: portfolio risk appetite",
+                  "quote": null,
+                  "quote_is_exact": false,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "ECB_FSR_202505"
+                }
+              ]
+            },
+            {
+              "comparison_id": "ECB_FSR_202505|horizon",
+              "document_id": "ECB_FSR_202505",
+              "field": "horizon",
+              "baseline_label": "unclear",
+              "reference_label": "unclear",
+              "baseline_confidence": "low",
+              "reference_confidence": "low",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The report discusses current vulnerabilities and tail events without a single signal-validity horizon.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202505_E02",
+                  "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > block 36",
+                  "quote_sha256": "819c05bcaed69e05491a7e73e7ce88a8f63a12792875c9a03f9d05ac710ae24b",
+                  "score": 0,
+                  "quote": "That said, the credit risk outlook for corporate and household portfolios remains tilted to the downside, given weak macro-financial conditions, the lagged impact of high interest rates on borrowers and escalating trade tensions.",
+                  "block_id": "ECB_FSR_202505_B00036",
+                  "document_id": "ECB_FSR_202505"
+                },
+                {
+                  "excerpt_id": "ECB_FSR_202505_E04",
+                  "locator": "html:div.section > Overview > Escalating trade tensions could affect euro area firms and households, implying credit risks for banks and non-banks > Chart 4 > block 43",
+                  "quote_sha256": "b0f2c3c4ae747638ed7e3ea82474078b9e1981129d92018ad3a5206b27b2dd75",
+                  "score": 0,
+                  "quote": "However, weak economic conditions, coupled with rising protectionism and trade policy uncertainty, have led to a deteriorating credit risk outlook, exposing the NBFI sector to revaluation losses from unexpected downgrades and increasing default risk.",
+                  "block_id": "ECB_FSR_202505_B00043",
+                  "document_id": "ECB_FSR_202505"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:div.section > Overview > Stretched valuations and declining non-bank liquidity make markets prone to further outsized reactions > block 26",
+                  "quote": "In fact, real estate markets are highly sensitive to fluctuations in long-term interest rates and business cycle developments, which implies notable downside risks against the current backdrop of high macroeconomic uncertainty and geopolitical risks.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "ECB_FSR_202505_E05",
+                  "block_id": "ECB_FSR_202505_B00026",
+                  "document_id": "ECB_FSR_202505"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "document_id": "ECB_FSR_202511",
+          "publisher": "European Central Bank",
+          "title": "Financial Stability Review, November 2025",
+          "publication_date": "2025-11-26",
+          "format": "html",
+          "text_route": "html",
+          "agreement_count": 2,
+          "comparison_count": 5,
+          "cells": [
+            {
+              "comparison_id": "ECB_FSR_202511|market_stance",
+              "document_id": "ECB_FSR_202511",
+              "field": "market_stance",
+              "baseline_label": "risk_on",
+              "reference_label": "risk_off",
+              "baseline_confidence": "medium",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "conflicting_specific_labels",
+              "baseline_rationale_code": "only_label_with_rule_hits",
+              "reference_rationale": "Vulnerabilities remain elevated and risk sentiment could deteriorate again.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202511_E05",
+                  "locator": "html:div.section > 2 Financial markets > 2.2 Compressed risk pricing in equity and corporate bond markets > block 171",
+                  "quote_sha256": "14699e20442583edb20599f9c4c5ba9966c542af86f3e146c8ac812aa04d0327",
+                  "score": 3,
+                  "quote": "In the United States, policy rates are expected to fall sharply and the end of quantitative tightening has been announced, while the probability of recession has recently declined.",
+                  "block_id": "ECB_FSR_202511_B00171",
+                  "document_id": "ECB_FSR_202511"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > block 54",
+                  "quote": "Additionally, it is possible that risk sentiment could deteriorate again as some risky asset valuations remain high, with relatively benign pricing seemingly at odds with prevailing uncertainties about macro-financial and geoeconomic conditions.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "ECB_FSR_202511"
+                }
+              ]
+            },
+            {
+              "comparison_id": "ECB_FSR_202511|inflation_focus",
+              "document_id": "ECB_FSR_202511",
+              "field": "inflation_focus",
+              "baseline_label": "near_target",
+              "reference_label": "near_target",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "only_label_with_rule_hits",
+              "reference_rationale": "Inflation is described as stabilising around the ECB's 2 percent target.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202511_E03",
+                  "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Some fiscal paths may raise debt sustainability concerns > Chart 1.4 > block 87",
+                  "quote_sha256": "c6465cb7307095fa4bec93b8f2c1fba81992bcbd2b8d639dc87e373fcbf0a1c2",
+                  "score": 1,
+                  "quote": "Higher interest rates, coupled with inflation stabilising around the ECB’s 2% target and subdued real economic growth, imply that the favourable impact of the interest rate-growth differential on debt levels will fade.",
+                  "block_id": "ECB_FSR_202511_B00087",
+                  "document_id": "ECB_FSR_202511"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Some fiscal paths may raise debt sustainability concerns > Chart 1.4 > block 87",
+                  "quote": "Higher interest rates, coupled with inflation stabilising around the ECB’s 2% target and subdued real economic growth, imply that the favourable impact of the interest rate-growth differential on debt levels will fade.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "ECB_FSR_202511_E03",
+                  "block_id": "ECB_FSR_202511_B00087",
+                  "document_id": "ECB_FSR_202511"
+                }
+              ]
+            },
+            {
+              "comparison_id": "ECB_FSR_202511|rate_direction",
+              "document_id": "ECB_FSR_202511",
+              "field": "rate_direction",
+              "baseline_label": "unclear",
+              "reference_label": "easing",
+              "baseline_confidence": "low",
+              "reference_confidence": "low",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The report cites expectations that US policy rates will fall sharply; the directional signal is market-based rather than an ECB decision.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202511_E01",
+                  "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > block 10",
+                  "quote_sha256": "99c766bfc2cd88378c781efc4edaca8c39ebf02ceb6196be4bf30cf44326b756",
+                  "score": 0,
+                  "quote": "Despite the easing of trade tensions, the current environment remains one of elevated uncertainty and, if history is any guide, renewed spikes in trade policy uncertainty cannot be ruled out down the road ( Chart 1 , panel a).",
+                  "block_id": "ECB_FSR_202511_B00010",
+                  "document_id": "ECB_FSR_202511"
+                },
+                {
+                  "excerpt_id": "ECB_FSR_202511_E02",
+                  "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > Chart 1 > block 17",
+                  "quote_sha256": "58b1effb91acfb80aa7a67d7097f928dde5e33c25c00fd4c58a7f2ffb011b8f7",
+                  "score": 0,
+                  "quote": "Should they occur, such sudden market drawdowns could pose balance sheet challenges for euro area non-banks, given their persistent liquidity and leverage vulnerabilities, increasing the risk of fire sales which could amplify market stress.",
+                  "block_id": "ECB_FSR_202511_B00017",
+                  "document_id": "ECB_FSR_202511"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:div.section > 2 Financial markets > 2.2 Compressed risk pricing in equity and corporate bond markets > block 171",
+                  "quote": "In the United States, policy rates are expected to fall sharply and the end of quantitative tightening has been announced, while the probability of recession has recently declined.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "ECB_FSR_202511_E05",
+                  "block_id": "ECB_FSR_202511_B00171",
+                  "document_id": "ECB_FSR_202511"
+                }
+              ]
+            },
+            {
+              "comparison_id": "ECB_FSR_202511|risk_appetite",
+              "document_id": "ECB_FSR_202511",
+              "field": "risk_appetite",
+              "baseline_label": "unclear",
+              "reference_label": "not_mentioned",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "abstention_state_mismatch",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The report identifies leverage and liquidity vulnerabilities but states no portfolio risk-appetite preference.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202511_E02",
+                  "locator": "html:div.section > Overview > Financial stability vulnerabilities remain elevated, given uncertainty over geoeconomic trends and tariff impacts > Chart 1 > block 17",
+                  "quote_sha256": "58b1effb91acfb80aa7a67d7097f928dde5e33c25c00fd4c58a7f2ffb011b8f7",
+                  "score": 0,
+                  "quote": "Should they occur, such sudden market drawdowns could pose balance sheet challenges for euro area non-banks, given their persistent liquidity and leverage vulnerabilities, increasing the risk of fire sales which could amplify market stress.",
+                  "block_id": "ECB_FSR_202511_B00017",
+                  "document_id": "ECB_FSR_202511"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "full-document screening: portfolio risk appetite",
+                  "quote": null,
+                  "quote_is_exact": false,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "ECB_FSR_202511"
+                }
+              ]
+            },
+            {
+              "comparison_id": "ECB_FSR_202511|horizon",
+              "document_id": "ECB_FSR_202511",
+              "field": "horizon",
+              "baseline_label": "unclear",
+              "reference_label": "unclear",
+              "baseline_confidence": "low",
+              "reference_confidence": "low",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Near- and longer-term risks are discussed without one document-level validity horizon.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202511_E04",
+                  "locator": "html:div.section > 3 Euro area banking sector > 3.1 An improving near-term outlook for banking sector profitability, although some downside risks remain > Chart 3.3 > block 232",
+                  "quote_sha256": "273a201847140be487d08b37ad75e071535164ede4ab55548928285f4d795432",
+                  "score": 0,
+                  "quote": "That said, these benign profitability projections remain subject to downside risks.",
+                  "block_id": "ECB_FSR_202511_B00232",
+                  "document_id": "ECB_FSR_202511"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:div.section > 3 Euro area banking sector > 3.1 An improving near-term outlook for banking sector profitability, although some downside risks remain > Chart 3.3 > block 232",
+                  "quote": "That said, these benign profitability projections remain subject to downside risks.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "ECB_FSR_202511_E04",
+                  "block_id": "ECB_FSR_202511_B00232",
+                  "document_id": "ECB_FSR_202511"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "document_id": "ECB_FSR_202605",
+          "publisher": "European Central Bank",
+          "title": "Financial Stability Review, May 2026",
+          "publication_date": "2026-05-27",
+          "format": "html",
+          "text_route": "html",
+          "agreement_count": 2,
+          "comparison_count": 5,
+          "cells": [
+            {
+              "comparison_id": "ECB_FSR_202605|market_stance",
+              "document_id": "ECB_FSR_202605",
+              "field": "market_stance",
+              "baseline_label": "unclear",
+              "reference_label": "risk_off",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The report is shaped by acute geopolitical stress, downside growth risks and possible abrupt market sell-offs.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202605_E02",
+                  "locator": "html:div.section > Overview > Vulnerabilities among non-banks, including those active in private markets, could amplify financial market stress > Chart 3 > block 37",
+                  "quote_sha256": "6c134dd54c066b97bf174a141297f2858a7f669d99aadcf33f46b5b889935e70",
+                  "score": 0,
+                  "quote": "Inadequate liquidity buffers in times of heightened volatility ( Chart 3 , panel c) and liquidity mismatch in open-ended investment funds, especially in corporate bond and private credit funds, could exacerbate market volatility in times of stress through procyclical selling.",
+                  "block_id": "ECB_FSR_202605_B00037",
+                  "document_id": "ECB_FSR_202605"
+                },
+                {
+                  "excerpt_id": "ECB_FSR_202605_E03",
+                  "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+                  "quote_sha256": "d778fd20ba5d50f432e8ebec3dd7c9e24d714e0b489154d58b1add3635113344",
+                  "score": 0,
+                  "quote": "Rising energy prices and higher interest rates would exacerbate cost pressures, as would lingering tariff-related uncertainty and potential supply chain disruptions.",
+                  "block_id": "ECB_FSR_202605_B00047",
+                  "document_id": "ECB_FSR_202605"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:div.section > Overview > Vulnerabilities among non-banks, including those active in private markets, could amplify financial market stress > Chart 3 > block 37",
+                  "quote": "Inadequate liquidity buffers in times of heightened volatility ( Chart 3 , panel c) and liquidity mismatch in open-ended investment funds, especially in corporate bond and private credit funds, could exacerbate market volatility in times of stress through procyclical selling.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "ECB_FSR_202605_E02",
+                  "block_id": "ECB_FSR_202605_B00037",
+                  "document_id": "ECB_FSR_202605"
+                },
+                {
+                  "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Trade fragmentation and energy supply disruptions are clouding the outlook for the euro area > Chart 1.1 > block 62",
+                  "quote": "This baseline projection now appears increasingly benign, however, with risks tilted to the upside for inflation and to the downside for growth.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "ECB_FSR_202605_E04",
+                  "block_id": "ECB_FSR_202605_B00062",
+                  "document_id": "ECB_FSR_202605"
+                }
+              ]
+            },
+            {
+              "comparison_id": "ECB_FSR_202605|inflation_focus",
+              "document_id": "ECB_FSR_202605",
+              "field": "inflation_focus",
+              "baseline_label": "unclear",
+              "reference_label": "above_target",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Risks are described as tilted to the upside for inflation after the energy shock.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202605_E01",
+                  "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+                  "quote_sha256": "45573a53b694223975e59a7892cbf7757fc528246597799789d8d15dbef71a1b",
+                  "score": 0,
+                  "quote": "Negative surprises – including sharply deteriorating outlooks for energy markets, inflation and growth, a re-escalation of trade tensions, sudden shifts in monetary policy expectations or intensifying market concerns about AI disruption risk – could trigger abrupt sentiment shifts, with spillovers across asset classes and regions.",
+                  "block_id": "ECB_FSR_202605_B00025",
+                  "document_id": "ECB_FSR_202605"
+                },
+                {
+                  "excerpt_id": "ECB_FSR_202605_E03",
+                  "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+                  "quote_sha256": "d778fd20ba5d50f432e8ebec3dd7c9e24d714e0b489154d58b1add3635113344",
+                  "score": 0,
+                  "quote": "Rising energy prices and higher interest rates would exacerbate cost pressures, as would lingering tariff-related uncertainty and potential supply chain disruptions.",
+                  "block_id": "ECB_FSR_202605_B00047",
+                  "document_id": "ECB_FSR_202605"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Trade fragmentation and energy supply disruptions are clouding the outlook for the euro area > Chart 1.1 > block 62",
+                  "quote": "This baseline projection now appears increasingly benign, however, with risks tilted to the upside for inflation and to the downside for growth.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "ECB_FSR_202605_E04",
+                  "block_id": "ECB_FSR_202605_B00062",
+                  "document_id": "ECB_FSR_202605"
+                }
+              ]
+            },
+            {
+              "comparison_id": "ECB_FSR_202605|rate_direction",
+              "document_id": "ECB_FSR_202605",
+              "field": "rate_direction",
+              "baseline_label": "unclear",
+              "reference_label": "unclear",
+              "baseline_confidence": "low",
+              "reference_confidence": "low",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The report discusses consequences of higher rates but does not state one expected policy direction.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202605_E01",
+                  "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+                  "quote_sha256": "45573a53b694223975e59a7892cbf7757fc528246597799789d8d15dbef71a1b",
+                  "score": 0,
+                  "quote": "Negative surprises – including sharply deteriorating outlooks for energy markets, inflation and growth, a re-escalation of trade tensions, sudden shifts in monetary policy expectations or intensifying market concerns about AI disruption risk – could trigger abrupt sentiment shifts, with spillovers across asset classes and regions.",
+                  "block_id": "ECB_FSR_202605_B00025",
+                  "document_id": "ECB_FSR_202605"
+                },
+                {
+                  "excerpt_id": "ECB_FSR_202605_E03",
+                  "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+                  "quote_sha256": "d778fd20ba5d50f432e8ebec3dd7c9e24d714e0b489154d58b1add3635113344",
+                  "score": 0,
+                  "quote": "Rising energy prices and higher interest rates would exacerbate cost pressures, as would lingering tariff-related uncertainty and potential supply chain disruptions.",
+                  "block_id": "ECB_FSR_202605_B00047",
+                  "document_id": "ECB_FSR_202605"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:div.section > Overview > Banks’ exposures to non-banks and vulnerable firms could expose credit, liquidity and funding vulnerabilities > Chart 4 > block 47",
+                  "quote": "Rising energy prices and higher interest rates would exacerbate cost pressures, as would lingering tariff-related uncertainty and potential supply chain disruptions.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "ECB_FSR_202605_E03",
+                  "block_id": "ECB_FSR_202605_B00047",
+                  "document_id": "ECB_FSR_202605"
+                }
+              ]
+            },
+            {
+              "comparison_id": "ECB_FSR_202605|risk_appetite",
+              "document_id": "ECB_FSR_202605",
+              "field": "risk_appetite",
+              "baseline_label": "unclear",
+              "reference_label": "not_mentioned",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "abstention_state_mismatch",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The report warns about leverage and liquidity but states no portfolio risk-appetite preference.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202605_E02",
+                  "locator": "html:div.section > Overview > Vulnerabilities among non-banks, including those active in private markets, could amplify financial market stress > Chart 3 > block 37",
+                  "quote_sha256": "6c134dd54c066b97bf174a141297f2858a7f669d99aadcf33f46b5b889935e70",
+                  "score": 0,
+                  "quote": "Inadequate liquidity buffers in times of heightened volatility ( Chart 3 , panel c) and liquidity mismatch in open-ended investment funds, especially in corporate bond and private credit funds, could exacerbate market volatility in times of stress through procyclical selling.",
+                  "block_id": "ECB_FSR_202605_B00037",
+                  "document_id": "ECB_FSR_202605"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "full-document screening: portfolio risk appetite",
+                  "quote": null,
+                  "quote_is_exact": false,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "ECB_FSR_202605"
+                }
+              ]
+            },
+            {
+              "comparison_id": "ECB_FSR_202605|horizon",
+              "document_id": "ECB_FSR_202605",
+              "field": "horizon",
+              "baseline_label": "unclear",
+              "reference_label": "unclear",
+              "baseline_confidence": "low",
+              "reference_confidence": "low",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The severity and duration of the fallout are explicitly uncertain.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202605_E01",
+                  "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+                  "quote_sha256": "45573a53b694223975e59a7892cbf7757fc528246597799789d8d15dbef71a1b",
+                  "score": 0,
+                  "quote": "Negative surprises – including sharply deteriorating outlooks for energy markets, inflation and growth, a re-escalation of trade tensions, sudden shifts in monetary policy expectations or intensifying market concerns about AI disruption risk – could trigger abrupt sentiment shifts, with spillovers across asset classes and regions.",
+                  "block_id": "ECB_FSR_202605_B00025",
+                  "document_id": "ECB_FSR_202605"
+                },
+                {
+                  "excerpt_id": "ECB_FSR_202605_E04",
+                  "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Trade fragmentation and energy supply disruptions are clouding the outlook for the euro area > Chart 1.1 > block 62",
+                  "quote_sha256": "76f0c245931f83933cff6f6e31d47391157e19a514ff0edc2253214d3ddca778",
+                  "score": 0,
+                  "quote": "This baseline projection now appears increasingly benign, however, with risks tilted to the upside for inflation and to the downside for growth.",
+                  "block_id": "ECB_FSR_202605_B00062",
+                  "document_id": "ECB_FSR_202605"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:div.section > Overview > Prolonged geopolitical tensions and lingering fiscal challenges could test financial market sentiment > Chart 2 > block 25",
+                  "quote": "Negative surprises – including sharply deteriorating outlooks for energy markets, inflation and growth, a re-escalation of trade tensions, sudden shifts in monetary policy expectations or intensifying market concerns about AI disruption risk – could trigger abrupt sentiment shifts, with spillovers across asset classes and regions.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "ECB_FSR_202605_E01",
+                  "block_id": "ECB_FSR_202605_B00025",
+                  "document_id": "ECB_FSR_202605"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "document_id": "ECB_FSR_202611",
+          "publisher": "European Central Bank",
+          "title": "Financial Stability Review, November 2026",
+          "publication_date": "2026-11-18",
+          "format": "html",
+          "text_route": "html",
+          "agreement_count": 1,
+          "comparison_count": 5,
+          "cells": [
+            {
+              "comparison_id": "ECB_FSR_202611|market_stance",
+              "document_id": "ECB_FSR_202611",
+              "field": "market_stance",
+              "baseline_label": "unclear",
+              "reference_label": "risk_off",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Financial-stability vulnerabilities remain high across AI valuations, sovereign risk and geopolitics.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202611_E01",
+                  "locator": "html:div.section > 2 Financial markets > Box 2 Unwinding of corporate spread compression: implications for euro area market repricing > block 165",
+                  "quote_sha256": "7661bf8e04451814388e882508fda441317aadf91b0ac94dc0c2f91bd32d833a",
+                  "score": 0,
+                  "quote": "Spreads peaked in October 2022 when disruptions to the supply of energy following Russia’s invasion of Ukraine, high inflation and rapidly tightening monetary policy gave rise to fears of a recession.",
+                  "block_id": "ECB_FSR_202611_B00165",
+                  "document_id": "ECB_FSR_202611"
+                },
+                {
+                  "excerpt_id": "ECB_FSR_202611_E05",
+                  "locator": "html:div.section > 3 Euro area banking sector > 3.1 The near-term outlook for bank profitability is still positive, but wide cross-country differences remain > Chart 3.2 > block 229",
+                  "quote_sha256": "354c7ab2ce6ff468819ee41bc5e7f3dbeef0c7e17c861f373ce830e97698dc55",
+                  "score": 0,
+                  "quote": "Analyst projections suggest a positive outlook for near-term profitability, but some downside risks remain.",
+                  "block_id": "ECB_FSR_202611_B00229",
+                  "document_id": "ECB_FSR_202611"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:div.section > Overview > Financial stability vulnerabilities remain high, with risks from AI valuations, sovereigns and geopolitics looming > block 52",
+                  "quote": "All in all, risks from AI valuations, sovereigns and geoeconomic tensions and are weighing on the outlook for euro area financial stability.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "ECB_FSR_202611"
+                }
+              ]
+            },
+            {
+              "comparison_id": "ECB_FSR_202611|inflation_focus",
+              "document_id": "ECB_FSR_202611",
+              "field": "inflation_focus",
+              "baseline_label": "unclear",
+              "reference_label": "above_target",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Energy and food price surges are adding to inflationary pressures.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202611_E01",
+                  "locator": "html:div.section > 2 Financial markets > Box 2 Unwinding of corporate spread compression: implications for euro area market repricing > block 165",
+                  "quote_sha256": "7661bf8e04451814388e882508fda441317aadf91b0ac94dc0c2f91bd32d833a",
+                  "score": 0,
+                  "quote": "Spreads peaked in October 2022 when disruptions to the supply of energy following Russia’s invasion of Ukraine, high inflation and rapidly tightening monetary policy gave rise to fears of a recession.",
+                  "block_id": "ECB_FSR_202611_B00165",
+                  "document_id": "ECB_FSR_202611"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:div.section > 1 Macro-financial and credit environment > 1.1 Euro area economy balances resilience and headwinds > Chart 1.1 > block 58",
+                  "quote": "Geopolitical conflicts and extreme weather events are driving energy and food price surges, adding to inflationary pressures and dragging on euro area economic activity",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "ECB_FSR_202611"
+                }
+              ]
+            },
+            {
+              "comparison_id": "ECB_FSR_202611|rate_direction",
+              "document_id": "ECB_FSR_202611",
+              "field": "rate_direction",
+              "baseline_label": "tightening",
+              "reference_label": "tightening",
+              "baseline_confidence": "medium",
+              "reference_confidence": "medium",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "only_label_with_rule_hits",
+              "reference_rationale": "The report states that major central banks have been tightening and market participants expect further hikes.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202611_E03",
+                  "locator": "html:div.section > Overview > The financial stability outlook is clouded by risks from AI valuations, fiscal imbalances and geoeconomic tensions > block 11",
+                  "quote_sha256": "27d82ba245e5ee325b1560be3dd05f18926d38e1bbe7d9d99d4d69667dd631b7",
+                  "score": 2,
+                  "quote": "In response, major central banks worldwide have been tightening their monetary policy stances, with market participants expecting further interest rate hikes ahead ( Chart 1 , panel b).",
+                  "block_id": "ECB_FSR_202611_B00011",
+                  "document_id": "ECB_FSR_202611"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:div.section > Overview > The financial stability outlook is clouded by risks from AI valuations, fiscal imbalances and geoeconomic tensions > block 11",
+                  "quote": "In response, major central banks worldwide have been tightening their monetary policy stances, with market participants expecting further interest rate hikes ahead ( Chart 1 , panel b).",
+                  "quote_is_exact": true,
+                  "excerpt_id": "ECB_FSR_202611_E03",
+                  "block_id": "ECB_FSR_202611_B00011",
+                  "document_id": "ECB_FSR_202611"
+                }
+              ]
+            },
+            {
+              "comparison_id": "ECB_FSR_202611|risk_appetite",
+              "document_id": "ECB_FSR_202611",
+              "field": "risk_appetite",
+              "baseline_label": "unclear",
+              "reference_label": "not_mentioned",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "abstention_state_mismatch",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The report discusses risk premia and exposures but states no portfolio risk-appetite preference.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202611_E02",
+                  "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Risks of global spillovers are adding to fiscal challenges > Chart 1.3 > block 77",
+                  "quote_sha256": "93f3efcd4e8f1485a5c8683afa5d5947d376f98b35a38ebca15128f0d857cdd2",
+                  "score": 0,
+                  "quote": "For some sovereigns, the higher yields may partly reflect a stronger macroeconomic outlook, while for others, they may stem more from fiscal sustainability concerns and the associated risk premia.",
+                  "block_id": "ECB_FSR_202611_B00077",
+                  "document_id": "ECB_FSR_202611"
+                },
+                {
+                  "excerpt_id": "ECB_FSR_202611_E04",
+                  "locator": "html:div.section > 4 Non-bank financial sector > 4.4 A macroprudential lens is needed across the NBFI policy framework to protect market liquidity in times of stress > block 375",
+                  "quote_sha256": "abe5ddd6f6bfa1ef146c123454299801afaba2f8fee709dd30ffc3dbd4349737",
+                  "score": 0,
+                  "quote": "Crucially, they also require non-banks, as part of their liquidity risk management processes, to (i) consider whether they participate in crowded trading strategies or concentrated market segments, and are therefore more likely to liquidate the same assets at the same time as others; and (ii) incorporate estimates of how deteriorating market liquidity",
+                  "block_id": "ECB_FSR_202611_B00375",
+                  "document_id": "ECB_FSR_202611"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "full-document screening: portfolio risk appetite",
+                  "quote": null,
+                  "quote_is_exact": false,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "ECB_FSR_202611"
+                }
+              ]
+            },
+            {
+              "comparison_id": "ECB_FSR_202611|horizon",
+              "document_id": "ECB_FSR_202611",
+              "field": "horizon",
+              "baseline_label": "unclear",
+              "reference_label": "mixed",
+              "baseline_confidence": "low",
+              "reference_confidence": "low",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The report combines a near-term profitability outlook with longer-term structural challenges.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "ECB_FSR_202611_E02",
+                  "locator": "html:div.section > 1 Macro-financial and credit environment > 1.2 Risks of global spillovers are adding to fiscal challenges > Chart 1.3 > block 77",
+                  "quote_sha256": "93f3efcd4e8f1485a5c8683afa5d5947d376f98b35a38ebca15128f0d857cdd2",
+                  "score": 0,
+                  "quote": "For some sovereigns, the higher yields may partly reflect a stronger macroeconomic outlook, while for others, they may stem more from fiscal sustainability concerns and the associated risk premia.",
+                  "block_id": "ECB_FSR_202611_B00077",
+                  "document_id": "ECB_FSR_202611"
+                },
+                {
+                  "excerpt_id": "ECB_FSR_202611_E05",
+                  "locator": "html:div.section > 3 Euro area banking sector > 3.1 The near-term outlook for bank profitability is still positive, but wide cross-country differences remain > Chart 3.2 > block 229",
+                  "quote_sha256": "354c7ab2ce6ff468819ee41bc5e7f3dbeef0c7e17c861f373ce830e97698dc55",
+                  "score": 0,
+                  "quote": "Analyst projections suggest a positive outlook for near-term profitability, but some downside risks remain.",
+                  "block_id": "ECB_FSR_202611_B00229",
+                  "document_id": "ECB_FSR_202611"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:div.section > 3 Euro area banking sector > 3.1 The near-term outlook for bank profitability is still positive, but wide cross-country differences remain > Chart 3.2 > block 229",
+                  "quote": "Analyst projections suggest a positive outlook for near-term profitability, but some downside risks remain.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "ECB_FSR_202611_E05",
+                  "block_id": "ECB_FSR_202611_B00229",
+                  "document_id": "ECB_FSR_202611"
+                },
+                {
+                  "locator": "html:div.section > Overview > Financial stability vulnerabilities remain high, with risks from AI valuations, sovereigns and geopolitics looming > block 53",
+                  "quote": "In addition, several cross-cutting structural challenges remain critical for financial stability, with the potential to amplify existing cyclical vulnerabilities.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "ECB_FSR_202611"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "document_id": "BOC_MPR_20250129",
+          "publisher": "Bank of Canada",
+          "title": "Monetary Policy Report—January 2025",
+          "publication_date": "2025-01-29",
+          "format": "html",
+          "text_route": "html",
+          "agreement_count": 2,
+          "comparison_count": 5,
+          "cells": [
+            {
+              "comparison_id": "BOC_MPR_20250129|market_stance",
+              "document_id": "BOC_MPR_20250129",
+              "field": "market_stance",
+              "baseline_label": "unclear",
+              "reference_label": "mixed",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Growth is expected to strengthen without new tariffs, but tariff threats are a major source of uncertainty.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "BOC_MPR_20250129_E01",
+                  "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 16",
+                  "quote_sha256": "4f4a8d7634d13ea55c1d224fd6b9a3a144d2de91c63db0c1d8e278911004f70a",
+                  "score": 0,
+                  "quote": "Both upside and downside risks surround the outlook, and the Bank is equally concerned with inflation rising above the 2% target or falling below it.",
+                  "block_id": "BOC_MPR_20250129_B00016",
+                  "document_id": "BOC_MPR_20250129"
+                },
+                {
+                  "excerpt_id": "BOC_MPR_20250129_E04",
+                  "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 15",
+                  "quote_sha256": "fc1a3344596a98cd1bd5a90ce91f85fbdfb2dac227b0fc2b33f66263dc362e3b",
+                  "score": 0,
+                  "quote": "In China, policy measures are fuelling economic activity in the near term, with a slowdown expected later in the projection.",
+                  "block_id": "BOC_MPR_20250129_B00015",
+                  "document_id": "BOC_MPR_20250129"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—January 2025 > block 4",
+                  "quote": "In the absence of new tariffs, growth is forecast to strengthen, and inflation remains close to 2%.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "BOC_MPR_20250129"
+                },
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 16",
+                  "quote": "Both upside and downside risks surround the outlook, and the Bank is equally concerned with inflation rising above the 2% target or falling below it.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "BOC_MPR_20250129_E01",
+                  "block_id": "BOC_MPR_20250129_B00016",
+                  "document_id": "BOC_MPR_20250129"
+                }
+              ]
+            },
+            {
+              "comparison_id": "BOC_MPR_20250129|inflation_focus",
+              "document_id": "BOC_MPR_20250129",
+              "field": "inflation_focus",
+              "baseline_label": "near_target",
+              "reference_label": "near_target",
+              "baseline_confidence": "medium",
+              "reference_confidence": "high",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "only_label_with_rule_hits",
+              "reference_rationale": "Inflation is expected to remain near the 2 percent target over the projection horizon.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "BOC_MPR_20250129_E01",
+                  "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 16",
+                  "quote_sha256": "4f4a8d7634d13ea55c1d224fd6b9a3a144d2de91c63db0c1d8e278911004f70a",
+                  "score": 1,
+                  "quote": "Both upside and downside risks surround the outlook, and the Bank is equally concerned with inflation rising above the 2% target or falling below it.",
+                  "block_id": "BOC_MPR_20250129_B00016",
+                  "document_id": "BOC_MPR_20250129"
+                },
+                {
+                  "excerpt_id": "BOC_MPR_20250129_E03",
+                  "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 12",
+                  "quote_sha256": "d2fa63934239dfa46690d51f8fc29eee59bcdbc32f23024b6d386589d089d618",
+                  "score": 1,
+                  "quote": "Inflation is expected to remain near the 2% target over the projection horizon .",
+                  "block_id": "BOC_MPR_20250129_B00012",
+                  "document_id": "BOC_MPR_20250129"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 12",
+                  "quote": "Inflation is expected to remain near the 2% target over the projection horizon .",
+                  "quote_is_exact": true,
+                  "excerpt_id": "BOC_MPR_20250129_E03",
+                  "block_id": "BOC_MPR_20250129_B00012",
+                  "document_id": "BOC_MPR_20250129"
+                }
+              ]
+            },
+            {
+              "comparison_id": "BOC_MPR_20250129|rate_direction",
+              "document_id": "BOC_MPR_20250129",
+              "field": "rate_direction",
+              "baseline_label": "unclear",
+              "reference_label": "easing",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The Bank reduced the overnight rate target by 25 basis points.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "BOC_MPR_20250129_E02",
+                  "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 11",
+                  "quote_sha256": "7659e4f10059c5547d88a633f1724d5128f5099531258c3a2b8d6d0c2bda2035",
+                  "score": 0,
+                  "quote": "Inflation rates for most major components of the consumer price index are below their historical averages, but inflation in shelter prices is elevated and is easing slowly.",
+                  "block_id": "BOC_MPR_20250129_B00011",
+                  "document_id": "BOC_MPR_20250129"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Bank of Canada reduces policy rate by 25 basis points to 3%, announces end of quantitative tightening > block 7",
+                  "quote": "The Bank of Canada today reduced its target for the overnight rate to 3%, with the Bank Rate at 3.25% and the deposit rate at 2.95%.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "BOC_MPR_20250129"
+                }
+              ]
+            },
+            {
+              "comparison_id": "BOC_MPR_20250129|risk_appetite",
+              "document_id": "BOC_MPR_20250129",
+              "field": "risk_appetite",
+              "baseline_label": "not_mentioned",
+              "reference_label": "not_mentioned",
+              "baseline_confidence": "medium",
+              "reference_confidence": "medium",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+              "reference_rationale": "The report states no portfolio or market risk-appetite preference.",
+              "baseline_evidence": [],
+              "reference_evidence": [
+                {
+                  "locator": "full-document screening: portfolio risk appetite",
+                  "quote": null,
+                  "quote_is_exact": false,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "BOC_MPR_20250129"
+                }
+              ]
+            },
+            {
+              "comparison_id": "BOC_MPR_20250129|horizon",
+              "document_id": "BOC_MPR_20250129",
+              "field": "horizon",
+              "baseline_label": "0_3_months",
+              "reference_label": "over_12_months",
+              "baseline_confidence": "medium",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "conflicting_specific_labels",
+              "baseline_rationale_code": "only_label_with_rule_hits",
+              "reference_rationale": "The projection covers growth in both 2025 and 2026.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "BOC_MPR_20250129_E04",
+                  "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 15",
+                  "quote_sha256": "fc1a3344596a98cd1bd5a90ce91f85fbdfb2dac227b0fc2b33f66263dc362e3b",
+                  "score": 2,
+                  "quote": "In China, policy measures are fuelling economic activity in the near term, with a slowdown expected later in the projection.",
+                  "block_id": "BOC_MPR_20250129_B00015",
+                  "document_id": "BOC_MPR_20250129"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—January 2025 > Overview > block 14",
+                  "quote": "Canadian economic growth is forecast to average 1.8% in 2025 and 2026. Household spending strengthens and is anticipated to remain robust, supported by past cuts to interest rates. Excess supply is expected to gradually dissipate over the projection.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "BOC_MPR_20250129"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "document_id": "BOC_MPR_20250416",
+          "publisher": "Bank of Canada",
+          "title": "Monetary Policy Report—April 2025",
+          "publication_date": "2025-04-16",
+          "format": "html",
+          "text_route": "html",
+          "agreement_count": 2,
+          "comparison_count": 5,
+          "cells": [
+            {
+              "comparison_id": "BOC_MPR_20250416|market_stance",
+              "document_id": "BOC_MPR_20250416",
+              "field": "market_stance",
+              "baseline_label": "unclear",
+              "reference_label": "mixed",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Prior growth was strong, but tariffs and trade uncertainty are expected to weaken activity while affecting prices.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "BOC_MPR_20250416_E03",
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Risks > block 15",
+                  "quote_sha256": "0ed8306ece6c79a42118907db82f418ca830580e0992bd56b2a854a9f5ced2ab",
+                  "score": 0,
+                  "quote": "Given the unprecedented shift in the direction of US trade policy, there is considerable uncertainty about how tariffs could impact the economy.",
+                  "block_id": "BOC_MPR_20250416_B00015",
+                  "document_id": "BOC_MPR_20250416"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Overview > block 5",
+                  "quote": "However, the escalating trade conflict is diminishing growth prospects.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "BOC_MPR_20250416"
+                }
+              ]
+            },
+            {
+              "comparison_id": "BOC_MPR_20250416|inflation_focus",
+              "document_id": "BOC_MPR_20250416",
+              "field": "inflation_focus",
+              "baseline_label": "near_target",
+              "reference_label": "mixed",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "conflicting_specific_labels",
+              "baseline_rationale_code": "only_label_with_rule_hits",
+              "reference_rationale": "Tariffs add price pressures while removal of the carbon tax lowers energy prices.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "BOC_MPR_20250416_E01",
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Current conditions > block 7",
+                  "quote_sha256": "95a74726c5e78f7fe0be9950f8c8ac9ef2c87cb5ce81645dea703066b5ff9d3b",
+                  "score": 1,
+                  "quote": "Inflation was near the 2% target in the fourth quarter of 2024, and interest rate cuts had bolstered economic growth.",
+                  "block_id": "BOC_MPR_20250416_B00007",
+                  "document_id": "BOC_MPR_20250416"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Overview > block 5",
+                  "quote": "While tariffs are expected to increase price pressures, removing the consumer carbon tax has lowered energy prices.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "BOC_MPR_20250416_E05",
+                  "block_id": "BOC_MPR_20250416_B00005",
+                  "document_id": "BOC_MPR_20250416"
+                }
+              ]
+            },
+            {
+              "comparison_id": "BOC_MPR_20250416|rate_direction",
+              "document_id": "BOC_MPR_20250416",
+              "field": "rate_direction",
+              "baseline_label": "easing",
+              "reference_label": "hold",
+              "baseline_confidence": "medium",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "conflicting_specific_labels",
+              "baseline_rationale_code": "only_label_with_rule_hits",
+              "reference_rationale": "The Bank held the policy rate at 2.75 percent.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "BOC_MPR_20250416_E01",
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Current conditions > block 7",
+                  "quote_sha256": "95a74726c5e78f7fe0be9950f8c8ac9ef2c87cb5ce81645dea703066b5ff9d3b",
+                  "score": 2,
+                  "quote": "Inflation was near the 2% target in the fourth quarter of 2024, and interest rate cuts had bolstered economic growth.",
+                  "block_id": "BOC_MPR_20250416_B00007",
+                  "document_id": "BOC_MPR_20250416"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2025 > block 23",
+                  "quote": "Bank of Canada holds policy rate at 2¾%",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "BOC_MPR_20250416"
+                }
+              ]
+            },
+            {
+              "comparison_id": "BOC_MPR_20250416|risk_appetite",
+              "document_id": "BOC_MPR_20250416",
+              "field": "risk_appetite",
+              "baseline_label": "not_mentioned",
+              "reference_label": "not_mentioned",
+              "baseline_confidence": "medium",
+              "reference_confidence": "medium",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+              "reference_rationale": "No portfolio or market risk-appetite choice is stated.",
+              "baseline_evidence": [],
+              "reference_evidence": [
+                {
+                  "locator": "full-document screening: portfolio risk appetite",
+                  "quote": null,
+                  "quote_is_exact": false,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "BOC_MPR_20250416"
+                }
+              ]
+            },
+            {
+              "comparison_id": "BOC_MPR_20250416|horizon",
+              "document_id": "BOC_MPR_20250416",
+              "field": "horizon",
+              "baseline_label": "unclear",
+              "reference_label": "unclear",
+              "baseline_confidence": "low",
+              "reference_confidence": "low",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The report presents a wide range of scenarios without one signal-validity horizon.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "BOC_MPR_20250416_E02",
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Outlook > block 11",
+                  "quote_sha256": "3fcd0b1ffc1a067b6c19dc18e55133cf620748b83638085977e0f6e59cf17b6f",
+                  "score": 0,
+                  "quote": "The trade conflict has made the outlook for the Canadian economy highly uncertain.",
+                  "block_id": "BOC_MPR_20250416_B00011",
+                  "document_id": "BOC_MPR_20250416"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2025 > Outlook > block 11",
+                  "quote": "The trade conflict has made the outlook for the Canadian economy highly uncertain.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "BOC_MPR_20250416_E02",
+                  "block_id": "BOC_MPR_20250416_B00011",
+                  "document_id": "BOC_MPR_20250416"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "document_id": "BOC_MPR_20251029",
+          "publisher": "Bank of Canada",
+          "title": "Monetary Policy Report—October 2025",
+          "publication_date": "2025-10-29",
+          "format": "html",
+          "text_route": "html",
+          "agreement_count": 2,
+          "comparison_count": 5,
+          "cells": [
+            {
+              "comparison_id": "BOC_MPR_20251029|market_stance",
+              "document_id": "BOC_MPR_20251029",
+              "field": "market_stance",
+              "baseline_label": "not_mentioned",
+              "reference_label": "risk_off",
+              "baseline_confidence": "medium",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+              "reference_rationale": "Tariffs reduce demand and the report describes a lasting negative impact on activity.",
+              "baseline_evidence": [],
+              "reference_evidence": [
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Outlook > block 11",
+                  "quote": "The ongoing trade conflict is fundamentally reshaping Canada’s economy and will have a lasting negative impact on economic activity.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "BOC_MPR_20251029"
+                }
+              ]
+            },
+            {
+              "comparison_id": "BOC_MPR_20251029|inflation_focus",
+              "document_id": "BOC_MPR_20251029",
+              "field": "inflation_focus",
+              "baseline_label": "near_target",
+              "reference_label": "near_target",
+              "baseline_confidence": "medium",
+              "reference_confidence": "medium",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "only_label_with_rule_hits",
+              "reference_rationale": "Total inflation is near 2 percent and projected to remain around target, although underlying inflation is somewhat higher.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "BOC_MPR_20251029_E01",
+                  "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Outlook > block 11",
+                  "quote_sha256": "b6d9bbc081c2d7885566d0783b25b44efe73558222ff0bee3d701f05004588e9",
+                  "score": 1,
+                  "quote": "Reflecting these two competing forces, inflation remains near the 2% target over the projection horizon.",
+                  "block_id": "BOC_MPR_20251029_B00011",
+                  "document_id": "BOC_MPR_20251029"
+                },
+                {
+                  "excerpt_id": "BOC_MPR_20251029_E02",
+                  "locator": "html:main#main-content > Monetary Policy Report—October 2025 > In focus > Assessing underlying inflation > block 20",
+                  "quote_sha256": "bee21f2c5e858babe1e4223cd417ef331b55df10f8708d32dba1fd6495bfe879",
+                  "score": 1,
+                  "quote": "The goal of monetary policy is to keep total inflation close to the 2% target.",
+                  "block_id": "BOC_MPR_20251029_B00020",
+                  "document_id": "BOC_MPR_20251029"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Projections > block 15",
+                  "quote": "Inflation is expected to remain around 2% over the projection horizon.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "BOC_MPR_20251029_E03",
+                  "block_id": "BOC_MPR_20251029_B00015",
+                  "document_id": "BOC_MPR_20251029"
+                },
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Overview > block 5",
+                  "quote": "Total inflation has been around 2%, while underlying inflation has continued to be about 2½%.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "BOC_MPR_20251029_E04",
+                  "block_id": "BOC_MPR_20251029_B00005",
+                  "document_id": "BOC_MPR_20251029"
+                }
+              ]
+            },
+            {
+              "comparison_id": "BOC_MPR_20251029|rate_direction",
+              "document_id": "BOC_MPR_20251029",
+              "field": "rate_direction",
+              "baseline_label": "unclear",
+              "reference_label": "easing",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The Bank lowered the policy rate to 2.25 percent.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "BOC_MPR_20251029_E02",
+                  "locator": "html:main#main-content > Monetary Policy Report—October 2025 > In focus > Assessing underlying inflation > block 20",
+                  "quote_sha256": "bee21f2c5e858babe1e4223cd417ef331b55df10f8708d32dba1fd6495bfe879",
+                  "score": 0,
+                  "quote": "The goal of monetary policy is to keep total inflation close to the 2% target.",
+                  "block_id": "BOC_MPR_20251029_B00020",
+                  "document_id": "BOC_MPR_20251029"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—October 2025 > block 24",
+                  "quote": "Bank of Canada lowers policy rate to 2¼%",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "BOC_MPR_20251029"
+                }
+              ]
+            },
+            {
+              "comparison_id": "BOC_MPR_20251029|risk_appetite",
+              "document_id": "BOC_MPR_20251029",
+              "field": "risk_appetite",
+              "baseline_label": "not_mentioned",
+              "reference_label": "not_mentioned",
+              "baseline_confidence": "medium",
+              "reference_confidence": "medium",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+              "reference_rationale": "No portfolio or market risk-appetite choice is stated.",
+              "baseline_evidence": [],
+              "reference_evidence": [
+                {
+                  "locator": "full-document screening: portfolio risk appetite",
+                  "quote": null,
+                  "quote_is_exact": false,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "BOC_MPR_20251029"
+                }
+              ]
+            },
+            {
+              "comparison_id": "BOC_MPR_20251029|horizon",
+              "document_id": "BOC_MPR_20251029",
+              "field": "horizon",
+              "baseline_label": "unclear",
+              "reference_label": "over_12_months",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Projections extend through 2026 and 2027.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "BOC_MPR_20251029_E01",
+                  "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Outlook > block 11",
+                  "quote_sha256": "b6d9bbc081c2d7885566d0783b25b44efe73558222ff0bee3d701f05004588e9",
+                  "score": 0,
+                  "quote": "Reflecting these two competing forces, inflation remains near the 2% target over the projection horizon.",
+                  "block_id": "BOC_MPR_20251029_B00011",
+                  "document_id": "BOC_MPR_20251029"
+                },
+                {
+                  "excerpt_id": "BOC_MPR_20251029_E03",
+                  "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Projections > block 15",
+                  "quote_sha256": "fd340d6e35d577f8158ea8be332822e8e4729c37b05df0c3cd39f6c85a9dbe6f",
+                  "score": 0,
+                  "quote": "Inflation is expected to remain around 2% over the projection horizon.",
+                  "block_id": "BOC_MPR_20251029_B00015",
+                  "document_id": "BOC_MPR_20251029"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—October 2025 > Projections > block 15",
+                  "quote": "Economic growth in Canada is projected to strengthen from around 0.75% in the second half of 2025, with annual growth averaging 1.4% over 2026 and 2027. Inflation is expected to remain around 2% over the projection horizon.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "BOC_MPR_20251029"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "document_id": "BOC_MPR_20260429",
+          "publisher": "Bank of Canada",
+          "title": "Monetary Policy Report—April 2026",
+          "publication_date": "2026-04-29",
+          "format": "html",
+          "text_route": "html",
+          "agreement_count": 1,
+          "comparison_count": 5,
+          "cells": [
+            {
+              "comparison_id": "BOC_MPR_20260429|market_stance",
+              "document_id": "BOC_MPR_20260429",
+              "field": "market_stance",
+              "baseline_label": "unclear",
+              "reference_label": "risk_off",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Activity is on a lower path and inflation is higher after the energy shock.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "BOC_MPR_20260429_E02",
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Outlook > block 11",
+                  "quote_sha256": "2d6e60c5b83ea252961195f42933e6372d9521afe4741422138d86501764a2ee",
+                  "score": 0,
+                  "quote": "The Canadian economy continues to adjust to US tariffs and trade uncertainty, with economic activity on a lower path than before tariffs were imposed.",
+                  "block_id": "BOC_MPR_20260429_B00011",
+                  "document_id": "BOC_MPR_20260429"
+                },
+                {
+                  "excerpt_id": "BOC_MPR_20260429_E04",
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Tariff and other assumptions > block 9",
+                  "quote_sha256": "b27364d0215f7a162501a285b81f20f330e7eb48c33bc1da9f6d9e63f47cac41",
+                  "score": 0,
+                  "quote": "But the future of trade in North America remains a key source of uncertainty.",
+                  "block_id": "BOC_MPR_20260429_B00009",
+                  "document_id": "BOC_MPR_20260429"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Outlook > block 11",
+                  "quote": "The Canadian economy continues to adjust to US tariffs and trade uncertainty, with economic activity on a lower path than before tariffs were imposed.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "BOC_MPR_20260429_E02",
+                  "block_id": "BOC_MPR_20260429_B00011",
+                  "document_id": "BOC_MPR_20260429"
+                }
+              ]
+            },
+            {
+              "comparison_id": "BOC_MPR_20260429|inflation_focus",
+              "document_id": "BOC_MPR_20260429",
+              "field": "inflation_focus",
+              "baseline_label": "unclear",
+              "reference_label": "above_target",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Inflation rose and is expected to rise further before easing toward target.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "BOC_MPR_20260429_E01",
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Overview > block 5",
+                  "quote_sha256": "ff7f3da595724e64c023bf6acb1c4d64d9a6d192670d9c5b52221609d0c48748",
+                  "score": 0,
+                  "quote": "Since the war began, oil prices have risen, pushing inflation up, and the outlook has become more uncertain.",
+                  "block_id": "BOC_MPR_20260429_B00005",
+                  "document_id": "BOC_MPR_20260429"
+                },
+                {
+                  "excerpt_id": "BOC_MPR_20260429_E03",
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Current conditions > block 7",
+                  "quote_sha256": "32944d9a6c2015a50e8c23d144ec4675b4b794a3600c1404cb94039f8ef30db9",
+                  "score": 0,
+                  "quote": "After being close to 2% for more than a year, inflation increased in March as the war in the Middle East pushed up oil prices.",
+                  "block_id": "BOC_MPR_20260429_B00007",
+                  "document_id": "BOC_MPR_20260429"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Current conditions > block 7",
+                  "quote": "After being close to 2% for more than a year, inflation increased in March as the war in the Middle East pushed up oil prices.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "BOC_MPR_20260429_E03",
+                  "block_id": "BOC_MPR_20260429_B00007",
+                  "document_id": "BOC_MPR_20260429"
+                }
+              ]
+            },
+            {
+              "comparison_id": "BOC_MPR_20260429|rate_direction",
+              "document_id": "BOC_MPR_20260429",
+              "field": "rate_direction",
+              "baseline_label": "not_mentioned",
+              "reference_label": "hold",
+              "baseline_confidence": "medium",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+              "reference_rationale": "The Bank maintained the policy rate at 2.25 percent.",
+              "baseline_evidence": [],
+              "reference_evidence": [
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2026 > block 27",
+                  "quote": "Bank of Canada maintains policy rate at 2¼%",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "BOC_MPR_20260429"
+                }
+              ]
+            },
+            {
+              "comparison_id": "BOC_MPR_20260429|risk_appetite",
+              "document_id": "BOC_MPR_20260429",
+              "field": "risk_appetite",
+              "baseline_label": "not_mentioned",
+              "reference_label": "not_mentioned",
+              "baseline_confidence": "medium",
+              "reference_confidence": "medium",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+              "reference_rationale": "No portfolio or market risk-appetite choice is stated.",
+              "baseline_evidence": [],
+              "reference_evidence": [
+                {
+                  "locator": "full-document screening: portfolio risk appetite",
+                  "quote": null,
+                  "quote_is_exact": false,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "BOC_MPR_20260429"
+                }
+              ]
+            },
+            {
+              "comparison_id": "BOC_MPR_20260429|horizon",
+              "document_id": "BOC_MPR_20260429",
+              "field": "horizon",
+              "baseline_label": "unclear",
+              "reference_label": "3_12_months",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Inflation is projected to rise in the near term before easing toward 2 percent in early 2027.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "BOC_MPR_20260429_E01",
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Overview > block 5",
+                  "quote_sha256": "ff7f3da595724e64c023bf6acb1c4d64d9a6d192670d9c5b52221609d0c48748",
+                  "score": 0,
+                  "quote": "Since the war began, oil prices have risen, pushing inflation up, and the outlook has become more uncertain.",
+                  "block_id": "BOC_MPR_20260429_B00005",
+                  "document_id": "BOC_MPR_20260429"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:main#main-content > Monetary Policy Report—April 2026 > Outlook > block 11",
+                  "quote": "Inflation is projected to rise in the near term before easing toward 2% in early 2027, while economic growth remains modest.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "BOC_MPR_20260429"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "document_id": "RBA_MPD_20250708",
+          "publisher": "Reserve Bank of Australia",
+          "title": "Statement by the Monetary Policy Board: Monetary Policy Decision—8 July 2025",
+          "publication_date": "2025-07-08",
+          "format": "html",
+          "text_route": "html",
+          "agreement_count": 1,
+          "comparison_count": 5,
+          "cells": [
+            {
+              "comparison_id": "RBA_MPD_20250708|market_stance",
+              "document_id": "RBA_MPD_20250708",
+              "field": "market_stance",
+              "baseline_label": "unclear",
+              "reference_label": "neutral",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The Board judges inflation risks more balanced and is waiting for more information.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "RBA_MPD_20250708_E01",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The outlook remains uncertain. > block 9",
+                  "quote_sha256": "e5cba8921d54b4fa019952a6cfc94cf7ee549a2ed81a3e8485b0da40cd99b39e",
+                  "score": 0,
+                  "quote": "There are uncertainties about the outlook for domestic economic activity and inflation stemming from both domestic and international developments.",
+                  "block_id": "RBA_MPD_20250708_B00009",
+                  "document_id": "RBA_MPD_20250708"
+                },
+                {
+                  "excerpt_id": "RBA_MPD_20250708_E03",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The outlook remains uncertain. > block 6",
+                  "quote_sha256": "7c74027260f0c0fcea759306ffdb7c51d067c8ded5875da741e16811aaf7d47b",
+                  "score": 0,
+                  "quote": "Trade policy developments are nevertheless still expected to have an adverse effect on global economic activity, and there remains a risk that households and firms delay expenditure pending greater clarity on the outlook.",
+                  "block_id": "RBA_MPD_20250708_B00006",
+                  "document_id": "RBA_MPD_20250708"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+                  "quote": "The Board continues to judge that the risks to inflation have become more balanced and the labour market remains strong.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20250708"
+                }
+              ]
+            },
+            {
+              "comparison_id": "RBA_MPD_20250708|inflation_focus",
+              "document_id": "RBA_MPD_20250708",
+              "field": "inflation_focus",
+              "baseline_label": "unclear",
+              "reference_label": "near_target",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Headline inflation was at the target midpoint and underlying inflation was moderating.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "RBA_MPD_20250708_E01",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The outlook remains uncertain. > block 9",
+                  "quote_sha256": "e5cba8921d54b4fa019952a6cfc94cf7ee549a2ed81a3e8485b0da40cd99b39e",
+                  "score": 0,
+                  "quote": "There are uncertainties about the outlook for domestic economic activity and inflation stemming from both domestic and international developments.",
+                  "block_id": "RBA_MPD_20250708_B00009",
+                  "document_id": "RBA_MPD_20250708"
+                },
+                {
+                  "excerpt_id": "RBA_MPD_20250708_E02",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Inflation has continued to moderate. > block 4",
+                  "quote_sha256": "c0b151e126a49973bd99d915abce8dbb56dec828fa820e031d73442331388018",
+                  "score": 0,
+                  "quote": "Inflation has fallen substantially since the peak in 2022, as higher interest rates have been working to bring aggregate demand and supply closer towards balance.",
+                  "block_id": "RBA_MPD_20250708_B00004",
+                  "document_id": "RBA_MPD_20250708"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Inflation has continued to moderate. > block 4",
+                  "quote": "since the peak in 2022, as higher interest rates have been working to bring aggregate demand and supply closer towards balance. In the March quarter, headline inflation, which has partly been affected by temporary cost of living relief, was at the midpoint of the target range while trimmed mean inflation was at 2.9 per cent. The baseline forecast in May was for underlying inflation to continue to moderate to around the midpoint of the 2–3 per cen",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20250708"
+                }
+              ]
+            },
+            {
+              "comparison_id": "RBA_MPD_20250708|rate_direction",
+              "document_id": "RBA_MPD_20250708",
+              "field": "rate_direction",
+              "baseline_label": "unclear",
+              "reference_label": "hold",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The Board left the cash rate target unchanged.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "RBA_MPD_20250708_E02",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Inflation has continued to moderate. > block 4",
+                  "quote_sha256": "c0b151e126a49973bd99d915abce8dbb56dec828fa820e031d73442331388018",
+                  "score": 0,
+                  "quote": "Inflation has fallen substantially since the peak in 2022, as higher interest rates have been working to bring aggregate demand and supply closer towards balance.",
+                  "block_id": "RBA_MPD_20250708_B00004",
+                  "document_id": "RBA_MPD_20250708"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 2",
+                  "quote": "At its meeting today, the Board decided to leave the cash rate target unchanged at 3.85 per cent.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20250708"
+                }
+              ]
+            },
+            {
+              "comparison_id": "RBA_MPD_20250708|risk_appetite",
+              "document_id": "RBA_MPD_20250708",
+              "field": "risk_appetite",
+              "baseline_label": "not_mentioned",
+              "reference_label": "not_mentioned",
+              "baseline_confidence": "medium",
+              "reference_confidence": "medium",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+              "reference_rationale": "No portfolio or market risk-appetite choice is stated.",
+              "baseline_evidence": [],
+              "reference_evidence": [
+                {
+                  "locator": "full-document screening: portfolio risk appetite",
+                  "quote": null,
+                  "quote_is_exact": false,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20250708"
+                }
+              ]
+            },
+            {
+              "comparison_id": "RBA_MPD_20250708|horizon",
+              "document_id": "RBA_MPD_20250708",
+              "field": "horizon",
+              "baseline_label": "unclear",
+              "reference_label": "0_3_months",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The Board chose to wait for a little more information before its next assessment.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "RBA_MPD_20250708_E01",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The outlook remains uncertain. > block 9",
+                  "quote_sha256": "e5cba8921d54b4fa019952a6cfc94cf7ee549a2ed81a3e8485b0da40cd99b39e",
+                  "score": 0,
+                  "quote": "There are uncertainties about the outlook for domestic economic activity and inflation stemming from both domestic and international developments.",
+                  "block_id": "RBA_MPD_20250708_B00009",
+                  "document_id": "RBA_MPD_20250708"
+                },
+                {
+                  "excerpt_id": "RBA_MPD_20250708_E03",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The outlook remains uncertain. > block 6",
+                  "quote_sha256": "7c74027260f0c0fcea759306ffdb7c51d067c8ded5875da741e16811aaf7d47b",
+                  "score": 0,
+                  "quote": "Trade policy developments are nevertheless still expected to have an adverse effect on global economic activity, and there remains a risk that households and firms delay expenditure pending greater clarity on the outlook.",
+                  "block_id": "RBA_MPD_20250708_B00006",
+                  "document_id": "RBA_MPD_20250708"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+                  "quote": "ious about the outlook, particularly given the heightened level of uncertainty about both aggregate demand and supply. The Board judged that it could wait for a little more information to confirm that inflation remains on track to reach 2.5 per cent on a sustainable basis. It noted that monetary policy is well placed to respond decisively to international developments if they were to have material implications for activity and inflation in Austra",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20250708"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "document_id": "RBA_MPD_20250930",
+          "publisher": "Reserve Bank of Australia",
+          "title": "Statement by the Monetary Policy Board: Monetary Policy Decision—30 September 2025",
+          "publication_date": "2025-09-30",
+          "format": "html",
+          "text_route": "html",
+          "agreement_count": 1,
+          "comparison_count": 5,
+          "cells": [
+            {
+              "comparison_id": "RBA_MPD_20250930|market_stance",
+              "document_id": "RBA_MPD_20250930",
+              "field": "market_stance",
+              "baseline_label": "unclear",
+              "reference_label": "mixed",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Private demand is recovering but the Board remains alert to heightened uncertainty.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "RBA_MPD_20250930_E03",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+                  "quote_sha256": "af0622639f214c1732e3d59f22834279f6830526736ed8058a90a3ea739370f7",
+                  "score": 0,
+                  "quote": "The Board remains alert to the heightened level of uncertainty about the outlook.",
+                  "block_id": "RBA_MPD_20250930_B00012",
+                  "document_id": "RBA_MPD_20250930"
+                },
+                {
+                  "excerpt_id": "RBA_MPD_20250930_E04",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Domestic economic activity is recovering but the outlook remains uncertain. > block 6",
+                  "quote_sha256": "f94b27ecc67dad86485d5efcc9b93ec53da5c202bc089fdcf553ded338bae2e6",
+                  "score": 0,
+                  "quote": "In particular, private consumption is picking up as real household incomes rise and measures of financial conditions ease.",
+                  "block_id": "RBA_MPD_20250930_B00006",
+                  "document_id": "RBA_MPD_20250930"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Domestic economic activity is recovering but the outlook remains uncertain. > block 6",
+                  "quote": "In particular, private consumption is picking up as real household incomes rise and measures of financial conditions ease.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "RBA_MPD_20250930_E04",
+                  "block_id": "RBA_MPD_20250930_B00006",
+                  "document_id": "RBA_MPD_20250930"
+                },
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+                  "quote": "The Board remains alert to the heightened level of uncertainty about the outlook.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "RBA_MPD_20250930_E03",
+                  "block_id": "RBA_MPD_20250930_B00012",
+                  "document_id": "RBA_MPD_20250930"
+                }
+              ]
+            },
+            {
+              "comparison_id": "RBA_MPD_20250930|inflation_focus",
+              "document_id": "RBA_MPD_20250930",
+              "field": "inflation_focus",
+              "baseline_label": "unclear",
+              "reference_label": "near_target",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Headline and trimmed mean inflation were within the 2-3 percent target range, though the decline in underlying inflation slowed.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "RBA_MPD_20250930_E02",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The decline in underlying inflation has slowed. > block 4",
+                  "quote_sha256": "c1100c15e27228120b666e169c22ec3389d125a0daa890add60f807bf70627a4",
+                  "score": 0,
+                  "quote": "Inflation has fallen substantially since the peak in 2022, as higher interest rates have been working to bring aggregate demand and potential supply closer towards balance.",
+                  "block_id": "RBA_MPD_20250930_B00004",
+                  "document_id": "RBA_MPD_20250930"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > The decline in underlying inflation has slowed. > block 4",
+                  "quote": "Both headline and trimmed mean inflation were within the 2–3 per cent range in the June quarter.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20250930"
+                }
+              ]
+            },
+            {
+              "comparison_id": "RBA_MPD_20250930|rate_direction",
+              "document_id": "RBA_MPD_20250930",
+              "field": "rate_direction",
+              "baseline_label": "easing",
+              "reference_label": "hold",
+              "baseline_confidence": "medium",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "conflicting_specific_labels",
+              "baseline_rationale_code": "only_label_with_rule_hits",
+              "reference_rationale": "The Board left the cash rate unchanged.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "RBA_MPD_20250930_E01",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Domestic economic activity is recovering but the outlook remains uncertain. > block 10",
+                  "quote_sha256": "bef1ac604791a98c06f18c9cffc3da1eceee698ba6c16f4b0e3d3bf8278ead8b",
+                  "score": 2,
+                  "quote": "There are also uncertainties regarding the lags in the effect of recent monetary policy easing, the balance between aggregate demand and potential supply for goods and services, conditions in the labour market and the outlook for productivity.",
+                  "block_id": "RBA_MPD_20250930_B00010",
+                  "document_id": "RBA_MPD_20250930"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 2",
+                  "quote": "At its meeting today, the Board decided to leave the cash rate unchanged at 3.60 per cent.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20250930"
+                }
+              ]
+            },
+            {
+              "comparison_id": "RBA_MPD_20250930|risk_appetite",
+              "document_id": "RBA_MPD_20250930",
+              "field": "risk_appetite",
+              "baseline_label": "not_mentioned",
+              "reference_label": "not_mentioned",
+              "baseline_confidence": "medium",
+              "reference_confidence": "medium",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+              "reference_rationale": "No portfolio or market risk-appetite choice is stated.",
+              "baseline_evidence": [],
+              "reference_evidence": [
+                {
+                  "locator": "full-document screening: portfolio risk appetite",
+                  "quote": null,
+                  "quote_is_exact": false,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20250930"
+                }
+              ]
+            },
+            {
+              "comparison_id": "RBA_MPD_20250930|horizon",
+              "document_id": "RBA_MPD_20250930",
+              "field": "horizon",
+              "baseline_label": "unclear",
+              "reference_label": "0_3_months",
+              "baseline_confidence": "low",
+              "reference_confidence": "low",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The Board remains cautious and plans to update its view as incoming data evolve at upcoming meetings.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "RBA_MPD_20250930_E01",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Domestic economic activity is recovering but the outlook remains uncertain. > block 10",
+                  "quote_sha256": "bef1ac604791a98c06f18c9cffc3da1eceee698ba6c16f4b0e3d3bf8278ead8b",
+                  "score": 0,
+                  "quote": "There are also uncertainties regarding the lags in the effect of recent monetary policy easing, the balance between aggregate demand and potential supply for goods and services, conditions in the labour market and the outlook for productivity.",
+                  "block_id": "RBA_MPD_20250930_B00010",
+                  "document_id": "RBA_MPD_20250930"
+                },
+                {
+                  "excerpt_id": "RBA_MPD_20250930_E03",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+                  "quote_sha256": "af0622639f214c1732e3d59f22834279f6830526736ed8058a90a3ea739370f7",
+                  "score": 0,
+                  "quote": "The Board remains alert to the heightened level of uncertainty about the outlook.",
+                  "block_id": "RBA_MPD_20250930_B00012",
+                  "document_id": "RBA_MPD_20250930"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Maintaining price stability and full employment is the priority. > block 12",
+                  "quote": "The Board judged that it was appropriate to remain cautious, updating its view of the outlook as the data evolve.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20250930"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "document_id": "RBA_MPD_20260203",
+          "publisher": "Reserve Bank of Australia",
+          "title": "Statement by the Monetary Policy Board: Monetary Policy Decision—3 February 2026",
+          "publication_date": "2026-02-03",
+          "format": "html",
+          "text_route": "html",
+          "agreement_count": 1,
+          "comparison_count": 5,
+          "cells": [
+            {
+              "comparison_id": "RBA_MPD_20260203|market_stance",
+              "document_id": "RBA_MPD_20260203",
+              "field": "market_stance",
+              "baseline_label": "unclear",
+              "reference_label": "risk_on",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Private demand and activity strengthened more than expected, alongside stronger inflation and capacity pressures.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "RBA_MPD_20260203_E01",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 6",
+                  "quote_sha256": "e5864ef74f7f2c4b2e661134ad2277e4a9bf5ad94e442ae6c0122aa8f1ac03e9",
+                  "score": 0,
+                  "quote": "There are uncertainties about the outlook for domestic economic activity and inflation and the extent to which monetary policy is restrictive.",
+                  "block_id": "RBA_MPD_20260203_B00006",
+                  "document_id": "RBA_MPD_20260203"
+                },
+                {
+                  "excerpt_id": "RBA_MPD_20260203_E02",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+                  "quote_sha256": "a9a79260aa9bd823fa992a576f2aeba57345c29796f30983838d1cba0d6a88a9",
+                  "score": 0,
+                  "quote": "Financial conditions eased over 2025 and it is uncertain whether they remain restrictive.",
+                  "block_id": "RBA_MPD_20260203_B00004",
+                  "document_id": "RBA_MPD_20260203"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+                  "quote": "Growth in private demand has strengthened substantially more than expected, driven by both household spending and investment.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20260203"
+                }
+              ]
+            },
+            {
+              "comparison_id": "RBA_MPD_20260203|inflation_focus",
+              "document_id": "RBA_MPD_20260203",
+              "field": "inflation_focus",
+              "baseline_label": "unclear",
+              "reference_label": "above_target",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Inflation picked up materially and is expected to remain above target for some time.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "RBA_MPD_20260203_E01",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 6",
+                  "quote_sha256": "e5864ef74f7f2c4b2e661134ad2277e4a9bf5ad94e442ae6c0122aa8f1ac03e9",
+                  "score": 0,
+                  "quote": "There are uncertainties about the outlook for domestic economic activity and inflation and the extent to which monetary policy is restrictive.",
+                  "block_id": "RBA_MPD_20260203_B00006",
+                  "document_id": "RBA_MPD_20260203"
+                },
+                {
+                  "excerpt_id": "RBA_MPD_20260203_E04",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 8",
+                  "quote_sha256": "d6fdc9cd0e926606a460ae899cf182e61a99db4f8029c071741099bd10ed9a79",
+                  "score": 0,
+                  "quote": "A wide range of data over recent months have confirmed that inflationary pressures picked up materially in the second half of 2025.",
+                  "block_id": "RBA_MPD_20260203_B00008",
+                  "document_id": "RBA_MPD_20260203"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 3",
+                  "quote": "As a result, the Board considers that inflation is likely to remain above target for some time.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20260203"
+                }
+              ]
+            },
+            {
+              "comparison_id": "RBA_MPD_20260203|rate_direction",
+              "document_id": "RBA_MPD_20260203",
+              "field": "rate_direction",
+              "baseline_label": "unclear",
+              "reference_label": "tightening",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The Board increased the cash rate target by 25 basis points.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "RBA_MPD_20260203_E01",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 6",
+                  "quote_sha256": "e5864ef74f7f2c4b2e661134ad2277e4a9bf5ad94e442ae6c0122aa8f1ac03e9",
+                  "score": 0,
+                  "quote": "There are uncertainties about the outlook for domestic economic activity and inflation and the extent to which monetary policy is restrictive.",
+                  "block_id": "RBA_MPD_20260203_B00006",
+                  "document_id": "RBA_MPD_20260203"
+                },
+                {
+                  "excerpt_id": "RBA_MPD_20260203_E02",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+                  "quote_sha256": "a9a79260aa9bd823fa992a576f2aeba57345c29796f30983838d1cba0d6a88a9",
+                  "score": 0,
+                  "quote": "Financial conditions eased over 2025 and it is uncertain whether they remain restrictive.",
+                  "block_id": "RBA_MPD_20260203_B00004",
+                  "document_id": "RBA_MPD_20260203"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 2",
+                  "quote": "At its meeting today, the Board decided to increase the cash rate target by 25 basis points to 3.85 per cent.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20260203"
+                }
+              ]
+            },
+            {
+              "comparison_id": "RBA_MPD_20260203|risk_appetite",
+              "document_id": "RBA_MPD_20260203",
+              "field": "risk_appetite",
+              "baseline_label": "not_mentioned",
+              "reference_label": "not_mentioned",
+              "baseline_confidence": "medium",
+              "reference_confidence": "medium",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+              "reference_rationale": "No portfolio or market risk-appetite choice is stated.",
+              "baseline_evidence": [],
+              "reference_evidence": [
+                {
+                  "locator": "full-document screening: portfolio risk appetite",
+                  "quote": null,
+                  "quote_is_exact": false,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20260203"
+                }
+              ]
+            },
+            {
+              "comparison_id": "RBA_MPD_20260203|horizon",
+              "document_id": "RBA_MPD_20260203",
+              "field": "horizon",
+              "baseline_label": "unclear",
+              "reference_label": "3_12_months",
+              "baseline_confidence": "low",
+              "reference_confidence": "low",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The Board expects inflation to remain above target for some time and monitors evolving data.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "RBA_MPD_20260203_E01",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 6",
+                  "quote_sha256": "e5864ef74f7f2c4b2e661134ad2277e4a9bf5ad94e442ae6c0122aa8f1ac03e9",
+                  "score": 0,
+                  "quote": "There are uncertainties about the outlook for domestic economic activity and inflation and the extent to which monetary policy is restrictive.",
+                  "block_id": "RBA_MPD_20260203_B00006",
+                  "document_id": "RBA_MPD_20260203"
+                },
+                {
+                  "excerpt_id": "RBA_MPD_20260203_E03",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 5",
+                  "quote_sha256": "3cdaf71c3d34f0c68fc99f322438fa86c49cf6636b36e4be5e5e7c0f30edf9cf",
+                  "score": 0,
+                  "quote": "Various indicators suggest that labour market conditions remain a little tight and that they have stabilised in recent months, in line with the pick-up in momentum in economic activity.",
+                  "block_id": "RBA_MPD_20260203_B00005",
+                  "document_id": "RBA_MPD_20260203"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 9",
+                  "quote": "The Board judged that inflation is likely to remain above target for some time and it was appropriate to increase the cash rate target.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20260203"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "document_id": "RBA_MPD_20260811",
+          "publisher": "Reserve Bank of Australia",
+          "title": "Statement by the Monetary Policy Board: Monetary Policy Decision—11 August 2026",
+          "publication_date": "2026-08-11",
+          "format": "html",
+          "text_route": "html",
+          "agreement_count": 2,
+          "comparison_count": 5,
+          "cells": [
+            {
+              "comparison_id": "RBA_MPD_20260811|market_stance",
+              "document_id": "RBA_MPD_20260811",
+              "field": "market_stance",
+              "baseline_label": "risk_off",
+              "reference_label": "risk_off",
+              "baseline_confidence": "medium",
+              "reference_confidence": "high",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "only_label_with_rule_hits",
+              "reference_rationale": "Financial conditions tightened, growth is slowing and inflation remains too high.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "RBA_MPD_20260811_E05",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+                  "quote_sha256": "a406ae8d85d311ce343ac4ebeeaefd2d7ce85ec8de1afd4db609d00c7880512f",
+                  "score": 2,
+                  "quote": "Financial conditions have tightened in response to three increases in the cash rate target this year.",
+                  "block_id": "RBA_MPD_20260811_B00004",
+                  "document_id": "RBA_MPD_20260811"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 4",
+                  "quote": "Financial conditions have tightened in response to three increases in the cash rate target this year.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "RBA_MPD_20260811_E05",
+                  "block_id": "RBA_MPD_20260811_B00004",
+                  "document_id": "RBA_MPD_20260811"
+                }
+              ]
+            },
+            {
+              "comparison_id": "RBA_MPD_20260811|inflation_focus",
+              "document_id": "RBA_MPD_20260811",
+              "field": "inflation_focus",
+              "baseline_label": "unclear",
+              "reference_label": "above_target",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Headline inflation is still too high and is expected to remain high for some time.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "RBA_MPD_20260811_E01",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 5",
+                  "quote_sha256": "f370c3770c45e6fde61ee626d0e3704bf578eee461a47802ed15bfe18362f94e",
+                  "score": 0,
+                  "quote": "There continue to be heightened uncertainties about the outlook for domestic economic activity and inflation.",
+                  "block_id": "RBA_MPD_20260811_B00005",
+                  "document_id": "RBA_MPD_20260811"
+                },
+                {
+                  "excerpt_id": "RBA_MPD_20260811_E02",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 8",
+                  "quote_sha256": "2575ab411b58343e1566abbe63883a6f2f0bc4b855e430853f8d6a48d04efdad",
+                  "score": 0,
+                  "quote": "The Board will continue to do what it considers necessary to bring inflation sustainably back to target, including increasing the cash rate target further if upside risks materialise.",
+                  "block_id": "RBA_MPD_20260811_B00008",
+                  "document_id": "RBA_MPD_20260811"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 3",
+                  "quote": "While the impact of the Middle East conflict on inflation has so far been less than expected, headline inflation is still too high.",
+                  "quote_is_exact": true,
+                  "excerpt_id": "RBA_MPD_20260811_E03",
+                  "block_id": "RBA_MPD_20260811_B00003",
+                  "document_id": "RBA_MPD_20260811"
+                }
+              ]
+            },
+            {
+              "comparison_id": "RBA_MPD_20260811|rate_direction",
+              "document_id": "RBA_MPD_20260811",
+              "field": "rate_direction",
+              "baseline_label": "unclear",
+              "reference_label": "hold",
+              "baseline_confidence": "low",
+              "reference_confidence": "high",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "The Board left the cash rate unchanged while retaining a tightening bias if upside inflation risks materialise.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "RBA_MPD_20260811_E02",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 8",
+                  "quote_sha256": "2575ab411b58343e1566abbe63883a6f2f0bc4b855e430853f8d6a48d04efdad",
+                  "score": 0,
+                  "quote": "The Board will continue to do what it considers necessary to bring inflation sustainably back to target, including increasing the cash rate target further if upside risks materialise.",
+                  "block_id": "RBA_MPD_20260811_B00008",
+                  "document_id": "RBA_MPD_20260811"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 2",
+                  "quote": "At its meeting today, the Board decided to leave the cash rate target unchanged at 4.35 per cent.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20260811"
+                }
+              ]
+            },
+            {
+              "comparison_id": "RBA_MPD_20260811|risk_appetite",
+              "document_id": "RBA_MPD_20260811",
+              "field": "risk_appetite",
+              "baseline_label": "not_mentioned",
+              "reference_label": "not_mentioned",
+              "baseline_confidence": "medium",
+              "reference_confidence": "medium",
+              "label_matches": true,
+              "error_category": "agreement",
+              "baseline_rationale_code": "no_candidate_excerpts_for_topic",
+              "reference_rationale": "No portfolio or market risk-appetite choice is stated.",
+              "baseline_evidence": [],
+              "reference_evidence": [
+                {
+                  "locator": "full-document screening: portfolio risk appetite",
+                  "quote": null,
+                  "quote_is_exact": false,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20260811"
+                }
+              ]
+            },
+            {
+              "comparison_id": "RBA_MPD_20260811|horizon",
+              "document_id": "RBA_MPD_20260811",
+              "field": "horizon",
+              "baseline_label": "unclear",
+              "reference_label": "over_12_months",
+              "baseline_confidence": "low",
+              "reference_confidence": "medium",
+              "label_matches": false,
+              "error_category": "baseline_abstention_missed_reference_label",
+              "baseline_rationale_code": "topic_present_without_specific_label_rule_hit",
+              "reference_rationale": "Inflation is not expected to return to the midpoint until late 2027.",
+              "baseline_evidence": [
+                {
+                  "excerpt_id": "RBA_MPD_20260811_E01",
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > block 5",
+                  "quote_sha256": "f370c3770c45e6fde61ee626d0e3704bf578eee461a47802ed15bfe18362f94e",
+                  "score": 0,
+                  "quote": "There continue to be heightened uncertainties about the outlook for domestic economic activity and inflation.",
+                  "block_id": "RBA_MPD_20260811_B00005",
+                  "document_id": "RBA_MPD_20260811"
+                }
+              ],
+              "reference_evidence": [
+                {
+                  "locator": "html:#content > Media Release Statement by the Monetary Policy Board: Monetary Policy Decision > Decision > block 8",
+                  "quote": "It is not expected to return to around the midpoint of the target range until late 2027 and there are upside risks to this projection.",
+                  "quote_is_exact": true,
+                  "excerpt_id": null,
+                  "block_id": null,
+                  "document_id": "RBA_MPD_20260811"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reconciliation": {
+        "documents": 16,
+        "fields": 5,
+        "comparisons": 80,
+        "agreements": 24,
+        "expectedAgreements": 24,
+        "delta": 0
+      }
     }
   },
   "signals": {

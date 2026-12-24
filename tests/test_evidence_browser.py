@@ -213,6 +213,6 @@ def test_day3_github_reference_records_anti_rag_boundary_and_zero_cost():
         encoding="utf-8"
     )
     log = (PROJECT_ROOT / "logs" / "PROJECT_LOG.md").read_text(encoding="utf-8")
-    assert "**Progress:** 3 / 15" in plan
+    assert "### Day 3 — Evidence explorer" in plan
     assert "## v1.1 Day 3 — 2026-12-23" in log
     assert "v1.1 progress: **3 / 15**" in log
