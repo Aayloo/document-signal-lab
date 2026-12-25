@@ -15,7 +15,7 @@ Portfolio weights are computed later by deterministic code.
 ## Current status
 
 - **v1.0:** complete — 15 / 15 accepted milestones
-- **v1.1 productization:** approved; **4 / 15** complete
+- **v1.1 productization:** approved; **5 / 15** complete
 
 Document Signal Lab is a public-data paper-research product prototype. It is not
 a production trading system:
@@ -67,6 +67,7 @@ extraction-accuracy, live PnL or real-money evidence.
 - [v1.1 Day 2 document library](reports/v11_day02_document_library.md)
 - [v1.1 Day 3 evidence browser](reports/v11_day03_evidence_browser.md)
 - [v1.1 Day 4 signal quality matrix](reports/v11_day04_signal_quality_matrix.md)
+- [v1.1 Day 5 manual review workspace](reports/v11_day05_manual_review.md)
 
 ## Decision question
 
@@ -176,7 +177,10 @@ keyboard selection, URL deep links, copy-link and a document → excerpt → blo
 inspector. Day 4 added the 16×5 baseline/reference quality matrix with 24/80
 exact-agreement reconciliation, state/error/confidence filters, text-plus-icon
 states and a read-only inspector showing both evidence sets. The original v1.0
-report remains available as `site/legacy-v1.html`.
+report remains available as `site/legacy-v1.html`. Day 5 added a local draft
+manual-review form with reviewer identity, controlled labels, evidence
+selection, abstention, validation, explicit human-review gate, local
+persistence and schema-validated JSON export.
 
 - [GitHub product benchmark and current-UI audit](reports/github_product_benchmark_20261218.md)
 - [v1.1 15-working-day productization plan](docs/PRODUCT_V2_15D_PLAN.md)
@@ -184,4 +188,5 @@ report remains available as `site/legacy-v1.html`.
 - [Day 2 GitHub reference review](reports/v11_day02_github_reference.md)
 - [Day 3 GitHub reference review](reports/v11_day03_github_reference.md)
 - [Day 4 GitHub reference review](reports/v11_day04_github_reference.md)
+- [Day 5 GitHub reference review](reports/v11_day05_github_reference.md)
 

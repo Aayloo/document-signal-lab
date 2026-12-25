@@ -1032,3 +1032,114 @@ validation and JSON export. Never mark a provisional record as human gold
 automatically; require an explicit independent-review flag. Do not add LLM
 calls or move into Day 6.
 
+## v1.1 Day 5 — 2026-12-25
+
+**Status:** accepted. v1.1 progress: **5 / 15**.
+
+### GitHub-first review
+
+- Inspected GitHub snapshots for `dagster-io/dagster` (Apache-2.0),
+  `HumanSignal/label-studio` (Apache-2.0), `doccano/doccano` (MIT) and
+  `argilla-io/argilla` (Apache-2.0).
+- Recorded queries, stars/update dates/licenses, adopted and rejected patterns
+  in `reports/v11_day05_github_reference.md` before UI edits.
+- Adopted validation artifacts separate from frozen sources, task-focused
+  review, controlled labels, explicit human response versus suggestions, local
+  persistence and standardized JSON export.
+- Rejected accounts, Cloud/Starter services, collaboration, ML backends,
+  online learning, AI feedback/semantic search, automatic provisional-label
+  prefill and automatic human-gold promotion.
+- Third-party code/assets copied: **none**. Paid APIs/services/data: **0**.
+- No LLM call, annotation model, external storage or background job was added.
+
+### 已完成
+
+- Added the third URL-addressable Evidence mode:
+  - `#/evidence` remains the excerpt browser;
+  - `#/evidence?mode=matrix` remains the quality matrix;
+  - `#/evidence?mode=review&task=DOCUMENT%7CFIELD` opens the manual draft.
+- Built the blank-start manual-review form with:
+  - explicit reviewer identity;
+  - document/field task selection across all 80 tasks;
+  - schema-controlled per-field label enums;
+  - reviewer confidence, rationale and optional notes;
+  - explicit abstention mode restricted to `unclear`/`not_mentioned` plus a
+    required reason;
+  - document-scoped evidence selection from the frozen 77-excerpt catalog,
+    requiring 1–3 excerpts for a specific label and allowing 0–3 for
+    abstention;
+  - a 3-excerpt selector cap with immediate feedback.
+- Added auto-save to the namespaced browser-local storage key
+  `documentSignalLab.manualReview.v1` with reload restoration and a warning
+  fallback when storage is unavailable.
+- Added `schemas/manual_review_export.schema.json` (`manual-review-export-v1`)
+  enforcing controlled labels, field-specific values, evidence requirements,
+  abstention requirements, reviewer identity, provenance hashes, no direct
+  trade instruction and human-review consistency.
+- Added validation and truthful JSON export:
+  - incomplete exports are blocked with an itemized error summary;
+  - valid draft exports contain `review_status=draft`,
+    `human_reviewed=false` and null review timestamp;
+  - valid human-reviewed exports require the explicit independent-review flag
+    and contain a review timestamp;
+  - abstention exports preserve the reason and empty evidence set.
+- Added a separate `Mark human reviewed` action. Without the explicit
+  independent-review confirmation it is blocked, validation alone leaves the
+  draft unmarked, and any later edit resets human-reviewed status/timestamp.
+- Added a Review Context inspector showing source provenance, draft state,
+  reviewer identity, selected evidence, review rules and boundaries. Frozen
+  baseline/provisional labels are not prefilled into the form.
+- Added Day 5 contract/browser tests without modifying frozen v1.0 sources,
+  baseline/reference, signals, overlay or backtest artifacts.
+
+### 验证结果
+
+- `python scripts/build_research_page_data.py`: passed.
+- `python -m pytest -q`: **127 tests passed**.
+- `python scripts/qa_product_shell.py`: passed.
+- Browser checks cover **1440, 1024, 768, 390, 375 and 812×375**.
+- Controlled market-stance and inflation-focus label option sets switch
+  correctly by field; abstention exposes only `unclear`/`not_mentioned`.
+- Evidence selection permits 3 excerpts and rejects a 4th; deleting two leaves
+  1 selected excerpt.
+- Invalid export is blocked with reviewer/label/rationale/evidence errors.
+- Reviewer, label, confidence, rationale, evidence and declaration survive a
+  full page reload from localStorage.
+- Marking without independent confirmation is blocked; validation alone leaves
+  human count at **0**; the explicit Mark action changes it to **1**.
+- Playwright downloads three JSON artifacts:
+  - human-reviewed export;
+  - post-edit draft export after human status reset;
+  - zero-evidence abstention draft export.
+- All three downloads pass Draft 2020-12 JSON Schema validation; the edited
+  human-reviewed draft exports as `draft` with `reviewed_at_utc=null`.
+- Page horizontal overflow: **0**; browser/console errors: **0**.
+- Minimum review control/evidence label height: **44px** at every viewport.
+- Documents, Evidence, Matrix and Review screenshots are non-blank and match
+  all six viewport sizes.
+- Existing Day 1–4 routes, Day 2 document library, Day 3 evidence browser,
+  Day 4 quality matrix, clipboard and reduced-motion checks still pass.
+
+### 未完成风险
+
+- Local drafts are not global human gold, not multi-user review evidence and
+  not an audited independent annotation study. Reviewer identity is
+  self-declared.
+- No authentication, approval role, backend, collaboration, merge, conflict
+  resolution or central audit-log service is present.
+- The independent-review flag is an attestation, not proof of independence.
+- JSON Schema validates structure and controlled values, not rationale quality.
+- QA is automated DOM/data/interaction/geometry/schema/screenshot verification,
+  not a claimed human visual-design review or real analyst annotation study.
+- Timeline, overlay studio, interactive backtest, attribution, lineage, command
+  search and presentation mode remain Days 6–14.
+
+### 下一工作日唯一动作
+
+On the next approved working day, execute v1.1 Day 6 only: after recording a
+new GitHub-first reference review, build the 23-month point-in-time signal
+timeline with cutoff, 120-day staleness, candidate documents, five aggregated
+fields, support and disagreement details. Re-derive every row and visibly
+distinguish stale and low-support months. Do not add overlay editing or Day 7
+features.
+

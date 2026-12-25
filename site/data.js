@@ -510,6 +510,11 @@ window.DSL_DATA = {
     "minimum_locator_coverage": 1.0
   },
   "evidence": {
+    "schemaVersion": "evidence-catalog-v1",
+    "generatedFor": "2026-12-02",
+    "status": "candidate_excerpts_unlabelled",
+    "sourceManifestSha256": "1e2d8d4d4789e13cb26a1e3c75ea2eaf794fdaa793b62e4cb3ce71c3e694d871",
+    "extractionManifestSha256": "b0bfa293c1cf728820fc06a82948871cb8df54db8d05917377dbec93197333c0",
     "summary": {
       "documents": 16,
       "documents_with_candidates": 16,

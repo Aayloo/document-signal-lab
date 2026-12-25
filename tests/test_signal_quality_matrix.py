@@ -155,6 +155,7 @@ def test_quality_matrix_workspace_has_text_icon_states_filters_and_inspector():
     assert [(tab["data-evidence-mode"], tab["href"]) for tab in tabs] == [
         ("excerpts", "#/evidence"),
         ("matrix", "#/evidence?mode=matrix"),
+        ("review", "#/evidence?mode=review"),
     ]
     assert soup.select_one("#evidence-browser-pane") is not None
     pane = soup.select_one("#quality-matrix-pane[hidden]")
@@ -259,6 +260,6 @@ def test_day4_github_reference_records_comparison_boundary_and_zero_cost():
         encoding="utf-8"
     )
     log = (PROJECT_ROOT / "logs" / "PROJECT_LOG.md").read_text(encoding="utf-8")
-    assert "**Progress:** 4 / 15" in plan
+    assert "### Day 4 — Signal quality matrix" in plan
     assert "## v1.1 Day 4 — 2026-12-24" in log
     assert "v1.1 progress: **4 / 15**" in log

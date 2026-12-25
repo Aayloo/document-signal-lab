@@ -146,7 +146,9 @@ def test_evidence_workspace_is_a_working_read_only_browser_without_chat():
     assert "Read-only evidence, not an answer generator" in str(view)
     assert "不代表 excerpt 分类准确率" in str(view)
     assert soup.select_one("#evidenceInspector[hidden]") is not None
-    assert not view.select("textarea")
+    browser_pane = view.select_one("#evidence-browser-pane")
+    assert browser_pane is not None
+    assert not browser_pane.select("textarea")
     assert "FinRAG" not in str(view)
 
 

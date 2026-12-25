@@ -228,6 +228,11 @@ def main() -> None:
         },
         "extraction": extraction["summary"],
         "evidence": {
+            "schemaVersion": evidence["schema_version"],
+            "generatedFor": evidence["generated_for"],
+            "status": evidence["status"],
+            "sourceManifestSha256": evidence["source_manifest_sha256"],
+            "extractionManifestSha256": evidence["extraction_manifest_sha256"],
             "summary": evidence["summary"],
             "selection": evidence["selection"],
             "confidenceBasis": (

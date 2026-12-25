@@ -252,6 +252,60 @@
     .compare-locator{display:block;color:var(--muted);font:600 8px/1.45 var(--mono);overflow-wrap:anywhere}
     .compare-empty{margin:7px 0 0;color:var(--muted);font-size:10px;font-style:italic}
     .compare-link{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;color:var(--blue);font-size:10px;font-weight:700}
+    .review-storage-note{margin:0;padding:10px 15px;border-bottom:1px solid var(--line);background:#fbfcfb;color:var(--muted);font-size:10px;line-height:1.5}
+    .review-storage-note.warning{background:var(--red-soft);color:#6f2c27}
+    .review-form{display:block}
+    .review-form-section{padding:14px 15px;border-bottom:1px solid var(--line)}
+    .review-form-section:last-child{border-bottom:0}
+    .review-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .review-section-head h3{margin:0;font:720 14px var(--sans);letter-spacing:-.015em}
+    .review-section-head p{margin:2px 0 0;color:var(--muted);font-size:10px}
+    .review-draft-badge{display:inline-flex;align-items:center;min-height:28px;padding:0 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--copy);font:700 9px var(--mono);white-space:nowrap}
+    .review-draft-badge.reviewed{background:var(--brand-soft);border-color:#b8d5cb;color:var(--brand)}
+    .review-draft-badge.valid{background:var(--blue-soft);border-color:#bdd6e2;color:var(--blue)}
+    .review-draft-badge.draft{background:var(--amber-soft);border-color:#e2cda9;color:var(--amber)}
+    .review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .review-field{display:grid;gap:5px;min-width:0}
+    .review-field[hidden]{display:none}
+    .review-field.full{grid-column:1/-1}
+    .review-field label{color:var(--muted);font:700 9px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+    .review-field input,.review-field select,.review-field textarea{width:100%;border:1px solid var(--line-strong);border-radius:6px;background:#fff;color:var(--ink);font-size:12px}
+    .review-field input,.review-field select{height:44px;padding:0 10px}
+    .review-field textarea{min-height:92px;padding:10px 11px;resize:vertical;line-height:1.5}
+    .review-field textarea.short{min-height:64px}
+    .review-help{margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+    .review-checkline{display:flex;align-items:flex-start;gap:9px;min-height:44px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);color:var(--copy);font-size:11px;line-height:1.45;cursor:pointer}
+    .review-checkline:hover{border-color:var(--line-strong);background:#fff}
+    .review-checkline input[type="checkbox"]{flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;accent-color:var(--brand)}
+    .review-checkline strong{display:block;color:var(--ink);font-size:11px}
+    .review-checkline small{display:block;margin-top:2px;color:var(--muted);font-size:10px}
+    .review-evidence-list{display:grid;gap:8px;margin-top:10px}
+    .review-evidence-option{display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;align-items:start;min-height:72px;padding:10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--copy);cursor:pointer;transition:background 140ms ease,border-color 140ms ease}
+    .review-evidence-option:hover{border-color:var(--line-strong);background:#f8faf9}
+    .review-evidence-option.selected{border-color:#8bb8aa;background:#edf6f2;box-shadow:inset 3px 0 0 var(--brand)}
+    .review-evidence-option input[type="checkbox"]{width:20px;height:20px;margin:1px 0 0;accent-color:var(--brand)}
+    .review-evidence-text{min-width:0}
+    .review-evidence-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .review-evidence-top b{color:var(--ink);font:700 10px var(--mono)}
+    .review-evidence-quote-inline{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:5px 0;color:var(--ink);font:500 12px/1.48 var(--serif);overflow-wrap:anywhere}
+    .review-evidence-meta{display:block;color:var(--muted);font:600 8px/1.45 var(--mono);overflow-wrap:anywhere}
+    .review-evidence-feedback{min-height:18px;margin:7px 0 0;color:var(--muted);font-size:10px;font-weight:700}
+    .review-evidence-feedback.error{color:var(--red)}
+    .review-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .review-actions .btn{flex:1 1 160px;min-height:44px}
+    .review-validation[hidden]{display:none}
+    .review-validation{margin-top:12px;padding:10px 11px;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:6px;background:var(--brand-soft);color:#24473d}
+    .review-validation.error{border-color:#dfbbb7;border-left-color:var(--red);background:var(--red-soft);color:#70302b}
+    .review-validation h4{margin:0;font-size:11px}
+    .review-validation ul{margin:6px 0 0;padding-left:18px;font:600 10px/1.5 var(--sans)}
+    .review-action-status{min-height:18px;margin:8px 0 0;color:var(--brand);font-size:10px;font-weight:700}
+    .review-action-status.error{color:var(--red)}
+    .review-progress-copy{margin:0 0 9px;color:var(--copy);font-size:11px;line-height:1.55}
+    .review-context-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border-radius:4px;background:var(--surface-3);color:var(--copy);font:700 9px var(--mono)}
+    .review-context-list{display:grid;gap:7px;margin-top:8px}
+    .review-context-item{padding:8px;border:1px solid var(--line);border-radius:5px;background:#fff}
+    .review-context-item b{display:block;color:var(--ink);font:700 9px var(--mono)}
+    .review-context-item span{display:block;margin-top:3px;color:var(--muted);font-size:10px;line-height:1.45}
     .two-col{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:12px;margin-top:12px}
     .decision-band{padding:18px;border:1px solid #b9d1c7;border-radius:8px;background:linear-gradient(110deg,#eff7f3,#fff)}
     .decision-band .eyebrow{color:var(--brand);font:700 9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
@@ -363,6 +417,10 @@
       .result-status{white-space:normal;line-height:1.35;padding:6px 9px}
       .matrix-field-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
       .matrix-table tbody tr{grid-template-columns:1fr}
+      .mode-tab{padding:0 8px;font-size:11px}
+      .review-grid{grid-template-columns:1fr}
+      .review-section-head{align-items:flex-start;flex-direction:column}
+      .review-actions .btn{flex-basis:100%}
     }
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
@@ -450,10 +508,10 @@
           </div>
           <div class="two-col">
             <article class="panel">
-              <div class="panel-head"><div><h2>Workspace map</h2><p>从当前 Shell 进入各研究工作区</p></div><span class="status-pill">v1.1 Day 4</span></div>
+              <div class="panel-head"><div><h2>Workspace map</h2><p>从当前 Shell 进入各研究工作区</p></div><span class="status-pill">v1.1 Day 5</span></div>
               <div class="panel-body workspace-map">
                 <a class="workspace-card" href="#/documents"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4"/></svg></span><span><strong>Documents</strong><small>Search, filter and inspect 16 frozen sources</small></span><span class="build-tag done">Live</span></a>
-                <a class="workspace-card" href="#/evidence"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5"/></svg></span><span><strong>Evidence & Review</strong><small>77 excerpts · 80-cell quality matrix</small></span><span class="build-tag done">Live</span></a>
+                <a class="workspace-card" href="#/evidence"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5"/></svg></span><span><strong>Evidence & Review</strong><small>Excerpts · quality matrix · manual review drafts</small></span><span class="build-tag done">Live</span></a>
                 <a class="workspace-card" href="#/signals"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 18V6M4 18h16M8 14l3-4 3 2 4-6"/></svg></span><span><strong>Signals</strong><small>23-month availability-aware timeline</small></span><span class="build-tag">Day 6</span></a>
                 <a class="workspace-card" href="#/overlay"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 17h14M8 4v6M16 14v6"/></svg></span><span><strong>Overlay</strong><small>9 active and 4 no-change requests</small></span><span class="build-tag">Day 7</span></a>
                 <a class="workspace-card" href="#/backtest"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-5 3 2 3-6"/></svg></span><span><strong>Backtest & Attribution</strong><small>Costed SAA comparison and contribution bridges</small></span><span class="build-tag">Day 8</span></a>
@@ -553,6 +611,7 @@
           <nav class="mode-tabs" aria-label="Evidence workspace views">
             <a class="mode-tab" href="#/evidence" data-evidence-mode="excerpts" aria-current="page">Excerpts <b>77</b></a>
             <a class="mode-tab" href="#/evidence?mode=matrix" data-evidence-mode="matrix">Quality matrix <b>80</b></a>
+            <a class="mode-tab" href="#/evidence?mode=review" data-evidence-mode="review">Review draft <b>80</b></a>
           </nav>
           <div id="evidence-browser-pane">
           <div class="grid metrics library-summary">
@@ -663,6 +722,105 @@
               </div>
             </article>
           </div>
+          <div id="review-draft-pane" hidden>
+            <div class="grid metrics library-summary">
+              <article class="metric"><span>Review tasks</span><strong>80</strong><small>16 documents × 5 fields</small></article>
+              <article class="metric"><span>Saved local drafts</span><strong id="reviewSavedCount">0</strong><small>This browser only</small></article>
+              <article class="metric positive"><span>Human reviewed</span><strong id="reviewHumanCount">0</strong><small>Explicit gate required</small></article>
+              <article class="metric warning"><span>Auto-added human gold</span><strong>0</strong><small>Provisional reference never auto-promoted</small></article>
+            </div>
+            <div class="evidence-note-band" role="note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3zM12 9v5M12 17.5v.1"/></svg>
+              <div><strong>Draft manual review, not automatic ground truth.</strong> 表单不会从 provisional reference 预填答案。只有完整草稿通过校验、reviewer 勾选独立复核声明并单独执行“Mark human reviewed”后，才会在本地草稿中标记为 human reviewed；任何后续编辑都会撤销该状态。</div>
+            </div>
+            <article class="panel library-panel">
+              <div class="panel-head library-head">
+                <div><h2>Manual review draft</h2><p>受控标签、原文证据选择、本地草稿、校验、显式人工复核门槛与 JSON 导出。</p></div>
+                <span class="result-status" id="reviewTaskStatus" role="status" aria-live="polite" aria-atomic="true">Task 1 of 80</span>
+              </div>
+              <div class="library-toolbar" role="search" aria-label="选择人工复核任务">
+                <div class="filter-field search">
+                  <label for="reviewReviewer">Reviewer identity</label>
+                  <input id="reviewReviewer" type="text" maxlength="64" autocomplete="off" placeholder="例如：analyst-01 或姓名缩写">
+                </div>
+                <div class="filter-field">
+                  <label for="reviewDocument">Document</label>
+                  <select id="reviewDocument"></select>
+                </div>
+                <div class="filter-field">
+                  <label for="reviewField">Field</label>
+                  <select id="reviewField"></select>
+                </div>
+                <button class="btn" id="reviewPrevious" type="button">上一任务</button>
+                <button class="btn" id="reviewNext" type="button">下一任务</button>
+              </div>
+              <p class="review-storage-note" id="reviewStorageNote" role="status">本地草稿仅保存在当前浏览器 localStorage；不会修改冻结研究文件，也不会上传到服务器。</p>
+              <form class="review-form" id="reviewForm" novalidate>
+                <section class="review-form-section">
+                  <div class="review-section-head">
+                    <div><h3>Decision</h3><p>从 schema 受控枚举选择；不要粘贴或自动生成买卖结论。</p></div>
+                    <span class="review-draft-badge" id="reviewDraftBadge">Blank draft</span>
+                  </div>
+                  <div class="review-grid">
+                    <div class="review-field">
+                      <label for="reviewLabel">Controlled label</label>
+                      <select id="reviewLabel"></select>
+                    </div>
+                    <div class="review-field">
+                      <label for="reviewConfidence">Reviewer confidence</label>
+                      <select id="reviewConfidence">
+                        <option value="">Select confidence…</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                      </select>
+                    </div>
+                    <label class="review-checkline review-field full" for="reviewAbstention">
+                      <input id="reviewAbstention" type="checkbox">
+                      <span><strong>Use an abstention label</strong><small>启用后仅允许 <code>unclear</code> 或 <code>not_mentioned</code>，并必须填写弃权理由。</small></span>
+                    </label>
+                    <div class="review-field full" id="reviewAbstentionField" hidden>
+                      <label for="reviewAbstentionReason">Abstention reason</label>
+                      <textarea class="short" id="reviewAbstentionReason" maxlength="400" placeholder="说明为何不能给出具体标签，例如全文未陈述目标资产风险偏好。"></textarea>
+                    </div>
+                    <div class="review-field full">
+                      <label for="reviewRationale">Reviewer rationale</label>
+                      <textarea id="reviewRationale" maxlength="800" placeholder="写出你基于原文的判断理由，至少 8 个字符。"></textarea>
+                      <p class="review-help">理由必须来自所选证据与原文，不得直接声称模型准确率、实盘结果或 Alpha。</p>
+                    </div>
+                    <div class="review-field full">
+                      <label for="reviewNotes">Reviewer notes (optional)</label>
+                      <textarea class="short" id="reviewNotes" maxlength="1000" placeholder="可记录边界情况、后续复核问题或与 provisional reference 的差异。"></textarea>
+                    </div>
+                  </div>
+                </section>
+                <section class="review-form-section">
+                  <div class="review-section-head">
+                    <div><h3>Evidence selection</h3><p>仅可从当前文档的冻结候选摘录中选择；具体标签需 1–3 条，弃权可选 0–3 条。</p></div>
+                    <span class="review-draft-badge" id="reviewEvidenceCount">0 / 3 selected</span>
+                  </div>
+                  <div class="review-evidence-list" id="reviewEvidenceList"></div>
+                  <p class="review-evidence-feedback" id="reviewEvidenceFeedback" role="status" aria-live="polite"></p>
+                </section>
+                <section class="review-form-section">
+                  <div class="review-section-head">
+                    <div><h3>Reviewer declaration &amp; export</h3><p>声明不会自动勾选；编辑已复核草稿会撤销 human-reviewed 状态。</p></div>
+                  </div>
+                  <label class="review-checkline" for="reviewIndependentFlag">
+                    <input id="reviewIndependentFlag" type="checkbox">
+                    <span><strong>Independent review confirmation</strong><small>我基于冻结原文和所选证据独立完成本次复核，未把 provisional reference 当作人工答案，也未依赖未展示的内部数据。</small></span>
+                  </label>
+                  <div class="review-actions">
+                    <button class="btn" id="reviewValidateButton" type="button">Validate draft</button>
+                    <button class="btn dark" id="reviewMarkButton" type="button">Mark human reviewed</button>
+                    <button class="btn" id="reviewExportButton" type="button">Export validated JSON</button>
+                  </div>
+                  <div class="review-validation" id="reviewValidationSummary" role="status" aria-live="polite" hidden></div>
+                  <p class="review-action-status" id="reviewActionStatus" role="status" aria-live="polite"></p>
+                </section>
+              </form>
+            </article>
+          </div>
         </section>
 
         <section class="view" id="view-signals" hidden>
@@ -705,6 +863,7 @@
         <div id="sourceInspector" hidden></div>
         <div id="evidenceInspector" hidden></div>
         <div id="qualityInspector" hidden></div>
+        <div id="reviewInspector" hidden></div>
         <div id="contextSections">
           <div class="inspector-section">
             <h3>Workspace</h3>
@@ -751,7 +910,7 @@
         },
         evidence: {
           title: "Evidence & Review",
-          description: "Read-only excerpts and the 16×5 baseline/reference quality matrix.",
+          description: "Excerpts, the 16×5 quality matrix and local draft manual review.",
           kicker: "Workspace / Evidence & Review"
         },
         signals: {
@@ -876,6 +1035,21 @@
         only_label_with_rule_hits: "One label matched the deterministic rule hits.",
         topic_present_without_specific_label_rule_hit: "The topic was present, but no specific label rule fired."
       };
+      const reviewFieldOrder = matrixFields.length
+        ? matrixFields
+        : Object.keys(evidenceFieldLabels);
+      const reviewLabelOptions = {
+        market_stance: ["risk_on", "neutral", "risk_off", "mixed", "unclear", "not_mentioned"],
+        inflation_focus: ["above_target", "near_target", "below_target", "mixed", "unclear", "not_mentioned"],
+        rate_direction: ["easing", "hold", "tightening", "mixed", "unclear", "not_mentioned"],
+        risk_appetite: ["increase", "maintain", "reduce", "mixed", "unclear", "not_mentioned"],
+        horizon: ["0_3_months", "3_12_months", "over_12_months", "mixed", "unclear", "not_mentioned"]
+      };
+      const reviewAbstentionLabels = ["unclear", "not_mentioned"];
+      const reviewStorageKey = "documentSignalLab.manualReview.v1";
+      const reviewTaskCount = documents.length * reviewFieldOrder.length;
+      let reviewStore = loadReviewStore();
+      let reviewStorageAvailable = true;
       const formatBytes = bytes => {
         if (!Number.isFinite(bytes)) return "—";
         if (bytes < 1024) return `${bytes} B`;
@@ -1158,6 +1332,298 @@
         else history.replaceState(null, "", hash);
         renderRoute();
       };
+      const defaultReviewTaskId = () =>
+        `${documents[0]?.document_id || ""}|${reviewFieldOrder[0] || ""}`;
+      const readReviewState = params => {
+        const requested = params.get("task") || "";
+        const [documentId, field] = requested.split("|", 2);
+        const valid = documentById.has(documentId) && reviewFieldOrder.includes(field);
+        const taskId = valid ? requested : defaultReviewTaskId();
+        const [resolvedDocumentId, resolvedField] = taskId.split("|", 2);
+        return {
+          taskId,
+          documentId: resolvedDocumentId,
+          field: resolvedField
+        };
+      };
+      const buildReviewHash = state =>
+        `#/evidence?mode=review&task=${encodeURIComponent(state.taskId)}`;
+      const writeReviewState = (taskId, { push = false } = {}) => {
+        const hash = buildReviewHash({ taskId });
+        if (push) history.pushState(null, "", hash);
+        else history.replaceState(null, "", hash);
+        renderRoute();
+      };
+      function emptyReviewStore() {
+        return {
+          schema_version: "manual-review-store-v1",
+          reviewer_id: "",
+          drafts: {}
+        };
+      }
+      function loadReviewStore() {
+        try {
+          const raw = localStorage.getItem(reviewStorageKey);
+          if (!raw) return emptyReviewStore();
+          const parsed = JSON.parse(raw);
+          if (
+            !parsed
+            || parsed.schema_version !== "manual-review-store-v1"
+            || typeof parsed.drafts !== "object"
+            || parsed.drafts === null
+            || Array.isArray(parsed.drafts)
+          ) {
+            return emptyReviewStore();
+          }
+          return {
+            schema_version: "manual-review-store-v1",
+            reviewer_id: typeof parsed.reviewer_id === "string" ? parsed.reviewer_id : "",
+            drafts: parsed.drafts
+          };
+        } catch {
+          return emptyReviewStore();
+        }
+      }
+      function persistReviewStore() {
+        try {
+          localStorage.setItem(reviewStorageKey, JSON.stringify(reviewStore));
+          reviewStorageAvailable = true;
+        } catch {
+          reviewStorageAvailable = false;
+        }
+        updateReviewStorageNotice();
+      }
+      function updateReviewStorageNotice() {
+        const notice = $("reviewStorageNote");
+        if (!notice) return;
+        notice.classList.toggle("warning", !reviewStorageAvailable);
+        notice.textContent = reviewStorageAvailable
+          ? "本地草稿仅保存在当前浏览器 localStorage；不会修改冻结研究文件，也不会上传到服务器。"
+          : "当前浏览器禁止 localStorage；草稿仅在本次页面会话内保留，刷新后会丢失。";
+      }
+      function blankReviewDraft(state) {
+        return {
+          schema_version: "manual-review-store-v1",
+          task_id: state.taskId,
+          document_id: state.documentId,
+          field: state.field,
+          reviewer_id: reviewStore.reviewer_id || "",
+          label: "",
+          confidence: "",
+          is_abstention: false,
+          abstention_reason: "",
+          rationale: "",
+          evidence_ids: [],
+          notes: "",
+          independent_review_confirmed: false,
+          human_reviewed: false,
+          reviewed_at_utc: null,
+          last_validated_at_utc: null,
+          updated_at_utc: null
+        };
+      }
+      function getReviewDraft(state, create = false) {
+        const existing = reviewStore.drafts[state.taskId];
+        const draft = existing && typeof existing === "object"
+          ? existing
+          : blankReviewDraft(state);
+        if (create && !existing) reviewStore.drafts[state.taskId] = draft;
+        return draft;
+      }
+      function reviewDraftFingerprint(draft) {
+        return JSON.stringify([
+          draft.reviewer_id || "",
+          draft.label || "",
+          draft.confidence || "",
+          Boolean(draft.is_abstention),
+          draft.abstention_reason || "",
+          draft.rationale || "",
+          Array.isArray(draft.evidence_ids) ? draft.evidence_ids : [],
+          draft.notes || "",
+          Boolean(draft.independent_review_confirmed)
+        ]);
+      }
+      function collectReviewFormDraft(state, { clearFeedback = true } = {}) {
+        const draft = getReviewDraft(state, true);
+        const before = reviewDraftFingerprint(draft);
+        const isAbstention = $("reviewAbstention").checked;
+        draft.reviewer_id = $("reviewReviewer").value.trim();
+        draft.label = $("reviewLabel").value;
+        draft.confidence = $("reviewConfidence").value;
+        draft.is_abstention = isAbstention;
+        draft.abstention_reason = isAbstention
+          ? $("reviewAbstentionReason").value.trim()
+          : "";
+        draft.rationale = $("reviewRationale").value.trim();
+        draft.evidence_ids = [...$("reviewEvidenceList").querySelectorAll(
+          "[data-review-evidence]:checked"
+        )].map(input => input.dataset.reviewEvidence);
+        draft.notes = $("reviewNotes").value.trim();
+        draft.independent_review_confirmed = $("reviewIndependentFlag").checked;
+        const after = reviewDraftFingerprint(draft);
+        const changed = before !== after;
+        if (changed && draft.human_reviewed) {
+          draft.human_reviewed = false;
+          draft.reviewed_at_utc = null;
+          draft.last_validated_at_utc = null;
+        }
+        if (changed) {
+          draft.updated_at_utc = new Date().toISOString();
+          reviewStore.reviewer_id = draft.reviewer_id;
+        }
+        persistReviewStore();
+        updateReviewEvidenceUI();
+        updateReviewProgressAndInspector(state, draft);
+        if (clearFeedback) {
+          hideReviewValidation();
+          setReviewActionStatus(
+            changed
+              ? (draft.human_reviewed ? "Draft saved locally." : "Draft changes saved locally.")
+              : ""
+          );
+        }
+        return draft;
+      }
+      function uniqueReviewEvidenceIds(draft) {
+        return [...new Set(
+          (Array.isArray(draft.evidence_ids) ? draft.evidence_ids : [])
+            .filter(value => typeof value === "string")
+        )];
+      }
+      function validateReviewDraft(state, draft, { requireIndependent = false } = {}) {
+        const errors = [];
+        const add = (code, message) => {
+          if (!errors.some(item => item.code === code && item.message === message)) {
+            errors.push({ code, message });
+          }
+        };
+        const reviewer = String(draft.reviewer_id || "").trim();
+        if (reviewer.length < 2) {
+          add("reviewer_id", "Enter a reviewer identity of at least 2 characters.");
+        }
+        const allowed = reviewLabelOptions[state.field] || [];
+        const label = String(draft.label || "");
+        const isAbstention = Boolean(draft.is_abstention);
+        if (!allowed.includes(label)) {
+          add("label", "Choose a controlled label from the current field enum.");
+        } else if (isAbstention && !reviewAbstentionLabels.includes(label)) {
+          add("abstention_label", "An abstention must use unclear or not_mentioned.");
+        } else if (!isAbstention && reviewAbstentionLabels.includes(label)) {
+          add("specific_label", "Specific-label review cannot use unclear or not_mentioned; enable abstention instead.");
+        }
+        if (!["high", "medium", "low"].includes(String(draft.confidence || ""))) {
+          add("confidence", "Choose reviewer confidence: high, medium or low.");
+        }
+        if (isAbstention && String(draft.abstention_reason || "").trim().length < 4) {
+          add("abstention_reason", "Abstention requires a reason of at least 4 characters.");
+        }
+        if (String(draft.rationale || "").trim().length < 8) {
+          add("rationale", "Enter a reviewer rationale of at least 8 characters.");
+        }
+        const evidenceIds = uniqueReviewEvidenceIds(draft);
+        if (!isAbstention && evidenceIds.length < 1) {
+          add("evidence_required", "Select at least one excerpt for a specific label.");
+        }
+        if (evidenceIds.length > 3) {
+          add("evidence_max", "Select no more than three excerpts.");
+        }
+        for (const excerptId of evidenceIds) {
+          const excerpt = excerptById.get(excerptId);
+          if (!excerpt || excerpt.document_id !== state.documentId) {
+            add(
+              `evidence_scope_${excerptId}`,
+              `Evidence ${excerptId} is not an eligible excerpt for ${state.documentId}.`
+            );
+          }
+        }
+        if (String(draft.notes || "").length > 1000) {
+          add("notes", "Reviewer notes must be 1000 characters or fewer.");
+        }
+        if (draft.human_reviewed && !draft.independent_review_confirmed) {
+          add("human_independence", "A human-reviewed draft requires independent review confirmation.");
+        }
+        if (requireIndependent && !draft.independent_review_confirmed) {
+          add(
+            "independent_review_required",
+            "Check the independent-review confirmation before marking human reviewed."
+          );
+        }
+        return errors;
+      }
+      function buildReviewExport(state, draft) {
+        const documentRecord = documentById.get(state.documentId);
+        const evidenceIds = uniqueReviewEvidenceIds(draft);
+        const evidence = evidenceIds.map(id => excerptById.get(id)).filter(Boolean).map(excerpt => ({
+          excerpt_id: excerpt.excerpt_id,
+          document_id: excerpt.document_id,
+          locator: excerpt.locator,
+          quote: excerpt.quote,
+          quote_sha256: excerpt.quote_sha256
+        }));
+        const humanReviewed = Boolean(
+          draft.human_reviewed && draft.independent_review_confirmed
+        );
+        return {
+          schema_version: "manual-review-export-v1",
+          export_kind: "document_signal_lab_manual_review",
+          exported_at_utc: new Date().toISOString(),
+          frozen_research_version: "v1.0",
+          reviewer_id: String(draft.reviewer_id || "").trim(),
+          document_id: state.documentId,
+          field: state.field,
+          decision: {
+            label: draft.label,
+            confidence: draft.confidence,
+            is_abstention: Boolean(draft.is_abstention),
+            abstention_reason: draft.is_abstention
+              ? String(draft.abstention_reason || "").trim()
+              : null,
+            rationale: String(draft.rationale || "").trim(),
+            evidence
+          },
+          review_status: humanReviewed ? "human_reviewed" : "draft",
+          human_reviewed: humanReviewed,
+          independent_review_confirmed: Boolean(draft.independent_review_confirmed),
+          reviewed_at_utc: humanReviewed ? draft.reviewed_at_utc : null,
+          notes: String(draft.notes || "").trim(),
+          direct_trade_instruction: false,
+          provenance: {
+            source_title: documentRecord.title,
+            source_url: documentRecord.direct_url,
+            publication_date: documentRecord.publication_date,
+            available_at_utc: documentRecord.available_at_utc,
+            source_document_sha256: documentRecord.sha256,
+            evidence_catalog_version: evidenceMeta.schemaVersion || "evidence-catalog-v1",
+            source_manifest_sha256: evidenceMeta.sourceManifestSha256 || ""
+          }
+        };
+      }
+      function validateReviewExportObject(exported) {
+        const errors = [];
+        if (exported.schema_version !== "manual-review-export-v1") {
+          errors.push("Unexpected export schema version.");
+        }
+        if (
+          exported.human_reviewed
+          && (
+            exported.review_status !== "human_reviewed"
+            || !exported.independent_review_confirmed
+            || !exported.reviewed_at_utc
+          )
+        ) {
+          errors.push("Human-reviewed export violates the independence/time gate.");
+        }
+        if (!exported.human_reviewed && exported.reviewed_at_utc !== null) {
+          errors.push("Draft export must not carry a human-reviewed timestamp.");
+        }
+        if (!/^[a-f0-9]{64}$/.test(exported.provenance.source_manifest_sha256 || "")) {
+          errors.push("Source manifest provenance hash is missing.");
+        }
+        if (!/^[a-f0-9]{64}$/.test(exported.provenance.source_document_sha256 || "")) {
+          errors.push("Source document provenance hash is missing.");
+        }
+        return errors;
+      }
       function setMenu(open) {
         document.body.classList.toggle("nav-open", open);
         $("mobileMenu").setAttribute("aria-expanded", String(open));
@@ -1261,10 +1727,32 @@
           ])
         ]);
       }
+      function populateReviewControls() {
+        const appendOptions = (id, entries) => {
+          const select = $(id);
+          entries.forEach(([value, label]) => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = label;
+            select.append(option);
+          });
+        };
+        appendOptions("reviewDocument", documents.map(item => {
+          const title = item.title.length > 52
+            ? `${item.title.slice(0, 49)}…`
+            : item.title;
+          return [item.document_id, `${item.document_id} · ${title}`];
+        }));
+        appendOptions("reviewField", reviewFieldOrder.map(field => [
+          field,
+          evidenceFieldLabel(field)
+        ]));
+      }
       function hideSourceInspector() {
         $("sourceInspector").hidden = true;
         $("evidenceInspector").hidden = true;
         $("qualityInspector").hidden = true;
+        $("reviewInspector").hidden = true;
         $("contextSections").hidden = false;
         $("inspectorTitle").textContent = "Context";
       }
@@ -1272,10 +1760,20 @@
         $("evidenceInspector").hidden = true;
         $("sourceInspector").hidden = true;
         $("qualityInspector").hidden = true;
+        $("reviewInspector").hidden = true;
         $("contextSections").hidden = false;
         $("inspectorTitle").textContent = "Context";
       }
       function hideQualityInspector() {
+        $("qualityInspector").hidden = true;
+        $("evidenceInspector").hidden = true;
+        $("sourceInspector").hidden = true;
+        $("reviewInspector").hidden = true;
+        $("contextSections").hidden = false;
+        $("inspectorTitle").textContent = "Context";
+      }
+      function hideReviewInspector() {
+        $("reviewInspector").hidden = true;
         $("qualityInspector").hidden = true;
         $("evidenceInspector").hidden = true;
         $("sourceInspector").hidden = true;
@@ -1343,6 +1841,7 @@
         `;
         $("qualityInspector").hidden = true;
         $("evidenceInspector").hidden = true;
+        $("reviewInspector").hidden = true;
         $("sourceInspector").hidden = false;
         $("contextSections").hidden = true;
         $("inspectorTitle").textContent = "Source inspector";
@@ -1484,6 +1983,7 @@
         `;
         $("sourceInspector").hidden = true;
         $("qualityInspector").hidden = true;
+        $("reviewInspector").hidden = true;
         $("evidenceInspector").hidden = false;
         $("contextSections").hidden = true;
         $("inspectorTitle").textContent = "Evidence inspector";
@@ -1624,6 +2124,7 @@
         `;
         $("sourceInspector").hidden = true;
         $("evidenceInspector").hidden = true;
+        $("reviewInspector").hidden = true;
         $("qualityInspector").hidden = false;
         $("contextSections").hidden = true;
         $("inspectorTitle").textContent = "Quality comparison";
@@ -1705,11 +2206,302 @@
         $("matrixEmpty").hidden = filtered.length !== 0;
         renderQualityInspector(state.cell ? comparisonById.get(state.cell) : null);
       }
+      function populateReviewLabelOptions(field, isAbstention, selected = "") {
+        const select = $("reviewLabel");
+        select.innerHTML = "";
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Select controlled label…";
+        select.append(placeholder);
+        const allowedSource = reviewLabelOptions[field] || [];
+        const allowed = isAbstention
+          ? allowedSource.filter(value => reviewAbstentionLabels.includes(value))
+          : allowedSource.filter(value => !reviewAbstentionLabels.includes(value));
+        allowed.forEach(value => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = signalLabel(value);
+          select.append(option);
+        });
+        select.value = allowed.includes(selected) ? selected : "";
+      }
+      function toggleReviewAbstentionUI(isAbstention) {
+        $("reviewAbstentionField").hidden = !isAbstention;
+        $("reviewAbstentionReason").disabled = !isAbstention;
+      }
+      function renderReviewEvidenceList(state, draft) {
+        const selectedIds = new Set(uniqueReviewEvidenceIds(draft));
+        const documentExcerpts = excerpts
+          .filter(excerpt => excerpt.document_id === state.documentId)
+          .sort((a, b) => a.excerpt_id.localeCompare(b.excerpt_id));
+        $("reviewEvidenceList").innerHTML = documentExcerpts.length
+          ? documentExcerpts.map(excerpt => {
+              const selected = selectedIds.has(excerpt.excerpt_id);
+              const topics = excerpt.candidate_topics.map(topic =>
+                `<span class="topic-tag">${esc(evidenceFieldLabel(topic))}</span>`
+              ).join("");
+              return `
+                <label class="review-evidence-option ${selected ? "selected" : ""}">
+                  <input type="checkbox" data-review-evidence="${esc(excerpt.excerpt_id)}" ${selected ? "checked" : ""}>
+                  <span class="review-evidence-text">
+                    <span class="review-evidence-top"><b>${esc(excerpt.excerpt_id)}</b><span class="topic-tags">${topics}</span></span>
+                    <span class="review-evidence-quote-inline">${esc(excerpt.quote)}</span>
+                    <span class="review-evidence-meta">${esc(excerpt.locator)} · ${esc(excerpt.quote_chars)} chars</span>
+                  </span>
+                </label>
+              `;
+            }).join("")
+          : `<p class="review-help">This document has no candidate excerpts in the frozen catalog; an abstention draft can still be recorded with a reason.</p>`;
+        updateReviewEvidenceUI();
+      }
+      function updateReviewEvidenceUI() {
+        const inputs = [...$("reviewEvidenceList").querySelectorAll(
+          "[data-review-evidence]"
+        )];
+        inputs.forEach(input => {
+          input.closest(".review-evidence-option")?.classList.toggle(
+            "selected",
+            input.checked
+          );
+        });
+        const selected = inputs.filter(input => input.checked).length;
+        $("reviewEvidenceCount").textContent = `${selected} / 3 selected`;
+      }
+      function reviewTaskIndex(state) {
+        const documentIndex = documents.findIndex(
+          item => item.document_id === state.documentId
+        );
+        const fieldIndex = reviewFieldOrder.indexOf(state.field);
+        if (documentIndex < 0 || fieldIndex < 0) return 0;
+        return documentIndex * reviewFieldOrder.length + fieldIndex;
+      }
+      function reviewDraftState(state, draft) {
+        if (draft.human_reviewed && draft.independent_review_confirmed) {
+          return { label: "Human reviewed · local", className: "reviewed" };
+        }
+        if (
+          draft.updated_at_utc
+          && draft.last_validated_at_utc
+          && validateReviewDraft(state, draft).length === 0
+        ) {
+          return { label: "Validated draft", className: "valid" };
+        }
+        if (draft.updated_at_utc) {
+          return { label: "Local draft", className: "draft" };
+        }
+        return { label: "Blank draft", className: "" };
+      }
+      function updateReviewProgressAndInspector(state, draft) {
+        const badgeState = reviewDraftState(state, draft);
+        const badge = $("reviewDraftBadge");
+        badge.className = `review-draft-badge ${badgeState.className}`.trim();
+        badge.textContent = badgeState.label;
+        const taskIndex = reviewTaskIndex(state);
+        $("reviewTaskStatus").textContent = `Task ${taskIndex + 1} of ${reviewTaskCount} · ${badgeState.label}`;
+        $("reviewPrevious").disabled = taskIndex <= 0;
+        $("reviewNext").disabled = taskIndex >= reviewTaskCount - 1;
+        $("reviewSavedCount").textContent = String(Object.keys(reviewStore.drafts).length);
+        $("reviewHumanCount").textContent = String(
+          Object.values(reviewStore.drafts).filter(
+            item => item && item.human_reviewed && item.independent_review_confirmed
+          ).length
+        );
+        renderReviewInspector(state, draft, badgeState);
+      }
+      function renderReviewInspector(state, draft, badgeState) {
+        const documentRecord = documentById.get(state.documentId);
+        if (!documentRecord) {
+          hideReviewInspector();
+          return;
+        }
+        const taskIndex = reviewTaskIndex(state);
+        const selectedIds = uniqueReviewEvidenceIds(draft);
+        const selectedEvidence = selectedIds
+          .map(id => excerptById.get(id))
+          .filter(Boolean);
+        const evidenceItems = selectedEvidence.length
+          ? selectedEvidence.map(excerpt => `
+              <div class="review-context-item">
+                <b>${esc(excerpt.excerpt_id)}</b>
+                <span>${esc(excerpt.locator)}</span>
+                <span>${esc(excerpt.quote.slice(0, 150))}${excerpt.quote.length > 150 ? "…" : ""}</span>
+              </div>
+            `).join("")
+          : `<p class="review-help">No evidence selected for this draft yet.</p>`;
+        $("reviewInspector").innerHTML = `
+          <div class="source-kicker">
+            <span class="format-tag ${esc(documentRecord.format)}">${esc(documentRecord.format.toUpperCase())}</span>
+            <span>Manual review</span>
+          </div>
+          <h3 class="source-title">${esc(documentRecord.title)}</h3>
+          <p class="source-id">${esc(documentRecord.document_id)} · ${esc(evidenceFieldLabel(state.field))}</p>
+          <p class="review-progress-copy">Task ${taskIndex + 1} of ${reviewTaskCount}. Frozen baseline/reference labels are not copied into this form.</p>
+          <span class="review-context-chip">${esc(badgeState.label)}</span>
+          <div class="inspector-actions" style="margin-top:11px">
+            <a class="btn dark" href="${esc(documentRecord.direct_url)}" target="_blank" rel="noopener"><span>打开公开原文</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></a>
+            <a class="btn" href="#/documents?doc=${encodeURIComponent(documentRecord.document_id)}"><span>查看文档来源</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6M9 17h5"/></svg></a>
+          </div>
+          <div class="inspector-section source-meta">
+            <h3>Draft state</h3>
+            <div class="inspector-value"><span>Reviewer</span><b>${esc(draft.reviewer_id || "Not entered")}</b></div>
+            <div class="inspector-value"><span>Controlled label</span><b>${esc(draft.label ? signalLabel(draft.label) : "Not selected")}</b></div>
+            <div class="inspector-value"><span>Confidence</span><b>${esc(draft.confidence || "Not selected")}</b></div>
+            <div class="inspector-value"><span>Selected evidence</span><b>${esc(selectedIds.length)} / 3</b></div>
+            <div class="inspector-value"><span>Independent flag</span><b>${draft.independent_review_confirmed ? "Confirmed" : "Not confirmed"}</b></div>
+            <div class="inspector-value"><span>Human reviewed</span><b>${draft.human_reviewed ? "Yes · local" : "No"}</b></div>
+          </div>
+          <div class="inspector-section">
+            <h3>Selected evidence</h3>
+            <div class="review-context-list">${evidenceItems}</div>
+          </div>
+          <div class="inspector-section">
+            <h3>Review gate</h3>
+            <p class="review-help">Specific label: 1–3 eligible excerpts. Abstention: label unclear/not_mentioned plus a reason; 0–3 excerpts. Marking human reviewed requires a valid draft and the explicit independence confirmation.</p>
+          </div>
+          <div class="inspector-section">
+            <h3>Boundary</h3>
+            <div class="note">本地草稿不是全局 human gold；provisional reference、baseline 与任何自动标签都不会被自动改写。编辑已复核草稿会撤销 human-reviewed 状态，导出文件保留 draft 或 human_reviewed 的真实状态。</div>
+          </div>
+        `;
+        $("sourceInspector").hidden = true;
+        $("evidenceInspector").hidden = true;
+        $("qualityInspector").hidden = true;
+        $("reviewInspector").hidden = false;
+        $("contextSections").hidden = true;
+        $("inspectorTitle").textContent = "Review context";
+      }
+      function renderReviewView(state) {
+        const draft = getReviewDraft(state, false);
+        $("reviewDocument").value = state.documentId;
+        $("reviewField").value = state.field;
+        $("reviewReviewer").value = draft.reviewer_id || reviewStore.reviewer_id || "";
+        populateReviewLabelOptions(
+          state.field,
+          Boolean(draft.is_abstention),
+          draft.label || ""
+        );
+        $("reviewConfidence").value = draft.confidence || "";
+        $("reviewAbstention").checked = Boolean(draft.is_abstention);
+        $("reviewAbstentionReason").value = draft.abstention_reason || "";
+        $("reviewRationale").value = draft.rationale || "";
+        $("reviewNotes").value = draft.notes || "";
+        $("reviewIndependentFlag").checked = Boolean(draft.independent_review_confirmed);
+        toggleReviewAbstentionUI(Boolean(draft.is_abstention));
+        renderReviewEvidenceList(state, draft);
+        $("reviewEvidenceFeedback").textContent = "";
+        $("reviewEvidenceFeedback").classList.remove("error");
+        updateReviewStorageNotice();
+        hideReviewValidation();
+        setReviewActionStatus("");
+        updateReviewEvidenceUI();
+        updateReviewProgressAndInspector(state, draft);
+      }
+      function hideReviewValidation() {
+        const box = $("reviewValidationSummary");
+        box.hidden = true;
+        box.innerHTML = "";
+      }
+      function setReviewActionStatus(message, error = false) {
+        const status = $("reviewActionStatus");
+        status.textContent = message;
+        status.classList.toggle("error", error);
+      }
+      function showReviewValidation(errors, successMessage = "") {
+        const box = $("reviewValidationSummary");
+        if (errors.length) {
+          box.className = "review-validation error";
+          box.innerHTML = `<h4>Validation failed · ${errors.length} item${errors.length === 1 ? "" : "s"}</h4><ul>${errors.map(error => `<li>${esc(error.message)}</li>`).join("")}</ul>`;
+        } else {
+          box.className = "review-validation";
+          box.innerHTML = `<h4>Draft valid</h4><p class="review-help">${esc(successMessage || "The draft satisfies the controlled-label, evidence and provenance contract.")}</p>`;
+        }
+        box.hidden = false;
+      }
+      function handleValidateReview() {
+        const state = readReviewState(parseHash().params);
+        const draft = collectReviewFormDraft(state, { clearFeedback: false });
+        const errors = validateReviewDraft(state, draft);
+        if (errors.length) {
+          showReviewValidation(errors);
+          setReviewActionStatus("Draft is not valid yet. Resolve the listed issues.", true);
+          return;
+        }
+        draft.last_validated_at_utc = new Date().toISOString();
+        persistReviewStore();
+        updateReviewProgressAndInspector(state, draft);
+        showReviewValidation(
+          [],
+          draft.independent_review_confirmed
+            ? "Reviewer identity, controlled decision, evidence and declaration are complete."
+            : "Draft content is valid. Check the independent-review confirmation before marking it human reviewed."
+        );
+        setReviewActionStatus("Draft validation passed and was saved locally.");
+      }
+      function handleMarkHumanReviewed() {
+        const state = readReviewState(parseHash().params);
+        const draft = collectReviewFormDraft(state, { clearFeedback: false });
+        const errors = validateReviewDraft(state, draft, { requireIndependent: true });
+        if (errors.length) {
+          showReviewValidation(errors);
+          setReviewActionStatus(
+            "Human-reviewed status was not applied. Complete validation and the explicit independence confirmation.",
+            true
+          );
+          return;
+        }
+        const now = new Date().toISOString();
+        draft.last_validated_at_utc = now;
+        draft.reviewed_at_utc = now;
+        draft.human_reviewed = true;
+        draft.updated_at_utc = now;
+        persistReviewStore();
+        updateReviewProgressAndInspector(state, draft);
+        showReviewValidation([], "Marked human reviewed in this local draft. Any subsequent edit will reset that status.");
+        setReviewActionStatus("Local draft marked human reviewed. Export JSON to preserve the artifact.");
+      }
+      function handleExportReview() {
+        const state = readReviewState(parseHash().params);
+        const draft = collectReviewFormDraft(state, { clearFeedback: false });
+        const errors = validateReviewDraft(state, draft);
+        if (errors.length) {
+          showReviewValidation(errors);
+          setReviewActionStatus("Export blocked: the draft must validate before JSON can be downloaded.", true);
+          return;
+        }
+        const exported = buildReviewExport(state, draft);
+        const exportErrors = validateReviewExportObject(exported);
+        if (exportErrors.length) {
+          showReviewValidation(exportErrors.map(message => ({ code: "export", message })));
+          setReviewActionStatus("Export blocked: generated artifact failed the local export contract.", true);
+          return;
+        }
+        const json = JSON.stringify(exported, null, 2) + "\n";
+        const blob = new Blob([json], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        const filename = `dsl-manual-review_${state.documentId}_${state.field}_${exported.review_status}.json`;
+        anchor.download = filename;
+        document.body.append(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showReviewValidation(
+          [],
+          `Validated JSON exported with review_status=${exported.review_status} and human_reviewed=${exported.human_reviewed}.`
+        );
+        setReviewActionStatus(`JSON exported: ${filename}`);
+      }
       function renderRoute() {
         const { route, params } = parseHash();
-        const evidenceMode = route === "evidence" && params.get("mode") === "matrix"
+        const requestedEvidenceMode = params.get("mode");
+        const evidenceMode = route === "evidence" && requestedEvidenceMode === "matrix"
           ? "matrix"
-          : "excerpts";
+          : (
+            route === "evidence" && requestedEvidenceMode === "review"
+              ? "review"
+              : "excerpts"
+          );
         views.forEach(view => { view.hidden = view.id !== `view-${route}`; });
         navLinks.forEach(link => {
           if (link.dataset.route === route) link.setAttribute("aria-current", "page");
@@ -1719,22 +2511,39 @@
         $("workspaceDescription").textContent = routes[route].description;
         $("breadcrumb").textContent = routes[route].kicker;
         $("inspectorRoute").textContent = `#/${route}`;
-        $("inspectorMode").textContent = route === "evidence" && evidenceMode === "matrix"
-          ? "Evidence & Review · matrix"
+        $("inspectorMode").textContent = route === "evidence"
+          ? (
+            evidenceMode === "matrix"
+              ? "Evidence & Review · matrix"
+              : (
+                evidenceMode === "review"
+                  ? "Evidence & Review · review"
+                  : routes[route].title
+              )
+          )
           : routes[route].title;
         $("routeState").textContent = route === "documents"
           ? "Day 2 · live library"
           : (
             route === "evidence"
-              ? (evidenceMode === "matrix" ? "Day 4 · live matrix" : "Day 3 · live evidence")
-              : (route === "overview" ? "Day 1–4 workspace" : "Scaffolded workspace")
+              ? (
+                evidenceMode === "matrix"
+                  ? "Day 4 · live matrix"
+                  : (
+                    evidenceMode === "review"
+                      ? "Day 5 · local review draft"
+                      : "Day 3 · live evidence"
+                  )
+              )
+              : (route === "overview" ? "Day 1–5 workspace" : "Scaffolded workspace")
           );
         document.title = `${routes[route].title} · Document Signal Lab`;
         if (route === "documents") {
           renderDocumentsView(readDocumentState(params));
         } else if (route === "evidence") {
-          $("evidence-browser-pane").hidden = evidenceMode === "matrix";
+          $("evidence-browser-pane").hidden = evidenceMode !== "excerpts";
           $("quality-matrix-pane").hidden = evidenceMode !== "matrix";
+          $("review-draft-pane").hidden = evidenceMode !== "review";
           document.querySelectorAll(".mode-tab").forEach(link => {
             if (link.dataset.evidenceMode === evidenceMode) {
               link.setAttribute("aria-current", "page");
@@ -1744,6 +2553,8 @@
           });
           if (evidenceMode === "matrix") {
             renderQualityView(readMatrixState(params));
+          } else if (evidenceMode === "review") {
+            renderReviewView(readReviewState(params));
           } else {
             renderEvidenceView(readEvidenceState(params));
           }
@@ -1969,12 +2780,92 @@
         event.preventDefault();
         target.click();
       });
+      const reviewTextBindings = [
+        ["reviewReviewer", "input"],
+        ["reviewLabel", "change"],
+        ["reviewConfidence", "change"],
+        ["reviewAbstentionReason", "input"],
+        ["reviewRationale", "input"],
+        ["reviewNotes", "input"],
+        ["reviewIndependentFlag", "change"]
+      ];
+      reviewTextBindings.forEach(([id, eventName]) => {
+        $(id).addEventListener(eventName, () => {
+          const state = readReviewState(parseHash().params);
+          collectReviewFormDraft(state);
+        });
+      });
+      $("reviewAbstention").addEventListener("change", event => {
+        const state = readReviewState(parseHash().params);
+        const isAbstention = event.target.checked;
+        populateReviewLabelOptions(state.field, isAbstention, "");
+        if (!isAbstention) $("reviewAbstentionReason").value = "";
+        toggleReviewAbstentionUI(isAbstention);
+        collectReviewFormDraft(state);
+      });
+      $("reviewDocument").addEventListener("change", () => {
+        const field = $("reviewField").value;
+        writeReviewState(`${$("reviewDocument").value}|${field}`, { push: true });
+      });
+      $("reviewField").addEventListener("change", () => {
+        const documentId = $("reviewDocument").value;
+        writeReviewState(`${documentId}|${$("reviewField").value}`, { push: true });
+      });
+      $("reviewPrevious").addEventListener("click", () => {
+        const state = readReviewState(parseHash().params);
+        const targetIndex = reviewTaskIndex(state) - 1;
+        if (targetIndex < 0) return;
+        const documentIndex = Math.floor(targetIndex / reviewFieldOrder.length);
+        const fieldIndex = targetIndex % reviewFieldOrder.length;
+        writeReviewState(
+          `${documents[documentIndex].document_id}|${reviewFieldOrder[fieldIndex]}`,
+          { push: true }
+        );
+      });
+      $("reviewNext").addEventListener("click", () => {
+        const state = readReviewState(parseHash().params);
+        const targetIndex = reviewTaskIndex(state) + 1;
+        if (targetIndex >= reviewTaskCount) return;
+        const documentIndex = Math.floor(targetIndex / reviewFieldOrder.length);
+        const fieldIndex = targetIndex % reviewFieldOrder.length;
+        writeReviewState(
+          `${documents[documentIndex].document_id}|${reviewFieldOrder[fieldIndex]}`,
+          { push: true }
+        );
+      });
+      $("reviewEvidenceList").addEventListener("change", event => {
+        const input = event.target.closest("[data-review-evidence]");
+        if (!input) return;
+        const checked = [...$("reviewEvidenceList").querySelectorAll(
+          "[data-review-evidence]:checked"
+        )];
+        const feedback = $("reviewEvidenceFeedback");
+        if (checked.length > 3) {
+          input.checked = false;
+          feedback.textContent = "At most 3 excerpts can be selected.";
+          feedback.classList.add("error");
+          updateReviewEvidenceUI();
+          return;
+        }
+        feedback.textContent = "";
+        feedback.classList.remove("error");
+        const state = readReviewState(parseHash().params);
+        collectReviewFormDraft(state);
+      });
+      $("reviewForm").addEventListener("submit", event => {
+        event.preventDefault();
+        handleValidateReview();
+      });
+      $("reviewValidateButton").addEventListener("click", handleValidateReview);
+      $("reviewMarkButton").addEventListener("click", handleMarkHumanReviewed);
+      $("reviewExportButton").addEventListener("click", handleExportReview);
       window.addEventListener("hashchange", renderRoute);
       window.addEventListener("popstate", renderRoute);
       mobileQuery.addEventListener("change", syncRailMode);
       populateDocumentControls();
       populateEvidenceControls();
       populateMatrixControls();
+      populateReviewControls();
       const initialPath = location.hash.replace(/^#\/?/, "").split("?", 1)[0];
       if (!routes[initialPath]) {
         history.replaceState(null, "", "#/overview");

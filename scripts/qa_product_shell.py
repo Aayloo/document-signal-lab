@@ -12,10 +12,11 @@ from urllib.parse import urlencode
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
+from jsonschema import Draft202012Validator
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "tmp" / "qa-v11-day04"
+OUTPUT = ROOT / "tmp" / "qa-v11-day05"
 OUTPUT.mkdir(parents=True, exist_ok=True)
 PORT = 8771
 URL = f"http://127.0.0.1:{PORT}/site/"
@@ -923,6 +924,348 @@ def verify_quality_matrix(page, bundle: dict) -> None:
     )
 
 
+def build_review_fixture(bundle: dict) -> tuple[dict, str]:
+    document_id = "FED_FOMC_20250129"
+    field = "market_stance"
+    excerpt = next(
+        row
+        for row in bundle["evidence"]["rows"]
+        if row["document_id"] == document_id and field in row["candidate_topics"]
+    )
+    task_id = f"{document_id}|{field}"
+    timestamp = "2026-12-25T10:00:00Z"
+    draft = {
+        "schema_version": "manual-review-store-v1",
+        "task_id": task_id,
+        "document_id": document_id,
+        "field": field,
+        "reviewer_id": "presentation-reviewer",
+        "label": "risk_on",
+        "confidence": "medium",
+        "is_abstention": False,
+        "abstention_reason": "",
+        "rationale": "Economic activity expanded at a solid pace and labour conditions remained solid.",
+        "evidence_ids": [excerpt["excerpt_id"]],
+        "notes": "Fixture for responsive QA of a locally reviewed draft.",
+        "independent_review_confirmed": True,
+        "human_reviewed": True,
+        "reviewed_at_utc": timestamp,
+        "last_validated_at_utc": timestamp,
+        "updated_at_utc": timestamp,
+    }
+    store = {
+        "schema_version": "manual-review-store-v1",
+        "reviewer_id": "presentation-reviewer",
+        "drafts": {task_id: draft},
+    }
+    return store, f"#/evidence?mode=review&task={task_id.replace('|', '%7C')}"
+
+
+def assert_valid_review_export(exported: dict) -> None:
+    schema = json.loads(
+        (ROOT / "schemas" / "manual_review_export.schema.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    errors = sorted(Draft202012Validator(schema).iter_errors(exported), key=str)
+    if errors:
+        raise AssertionError(f"manual review export failed schema: {errors}")
+
+
+def verify_review_workspace(page, bundle: dict) -> None:
+    document_id = "FED_FOMC_20250129"
+    field = "market_stance"
+    task_id = f"{document_id}|{field}"
+    document_excerpts = sorted(
+        row["excerpt_id"]
+        for row in bundle["evidence"]["rows"]
+        if row["document_id"] == document_id
+    )
+    primary_excerpt = next(
+        row["excerpt_id"]
+        for row in bundle["evidence"]["rows"]
+        if row["document_id"] == document_id and field in row["candidate_topics"]
+    )
+    extra_excerpts = [item for item in document_excerpts if item != primary_excerpt][:3]
+    document = next(
+        item for item in bundle["sources"]["rows"] if item["document_id"] == document_id
+    )
+    evidence_meta = bundle["evidence"]
+
+    page.goto(f"{URL}#/evidence", wait_until="networkidle")
+    page.click('.mode-tab[data-evidence-mode="review"]')
+    page.wait_for_function(
+        "document.querySelector('#review-draft-pane').hidden === false"
+    )
+    if (
+        current_hash_state(page).get("mode") != "review"
+        or page.locator("#evidence-browser-pane").is_visible()
+        or page.locator("#quality-matrix-pane").is_visible()
+        or page.locator("#review-draft-pane").is_hidden()
+        or page.locator('.mode-tab[data-evidence-mode="review"]').get_attribute(
+            "aria-current"
+        )
+        != "page"
+    ):
+        raise AssertionError("review draft mode switch failed")
+    if (
+        page.locator("#reviewSavedCount").inner_text() != "0"
+        or page.locator("#reviewHumanCount").inner_text() != "0"
+        or "Task 1 of 80 · Blank draft" not in page.locator("#reviewTaskStatus").inner_text()
+        or not page.locator("#reviewPrevious").is_disabled()
+        or page.locator("#reviewNext").is_disabled()
+    ):
+        raise AssertionError("blank review task state is incorrect")
+    if page.locator("#reviewReviewer").input_value() != "":
+        raise AssertionError("reviewer identity should start blank")
+    initial_labels = page.eval_on_selector(
+        "#reviewLabel", "el => [...el.options].map(option => option.value)"
+    )
+    if initial_labels != ["", "risk_on", "neutral", "risk_off", "mixed"]:
+        raise AssertionError(f"market-stance controlled labels failed: {initial_labels}")
+    if (
+        page.locator("#reviewLabel").input_value() != ""
+        or page.locator("#reviewEvidenceList [data-review-evidence]").count() != 5
+        or page.locator("#reviewEvidenceList input:checked").count() != 0
+    ):
+        raise AssertionError("review draft was prefilled or evidence list is incomplete")
+    if "not copied into this form" not in page.locator("#reviewInspector").inner_text():
+        raise AssertionError("blank-draft non-prefill boundary is missing")
+
+    page.click("#reviewNext")
+    page.wait_for_timeout(20)
+    if current_hash_state(page).get("task") != f"{document_id}|inflation_focus":
+        raise AssertionError("review next-task navigation failed")
+    inflation_labels = page.eval_on_selector(
+        "#reviewLabel", "el => [...el.options].map(option => option.value)"
+    )
+    if inflation_labels != ["", "above_target", "near_target", "below_target", "mixed"]:
+        raise AssertionError(f"field-specific labels failed: {inflation_labels}")
+    if page.locator("#reviewPrevious").is_disabled():
+        raise AssertionError("review previous button should be enabled on task 2")
+
+    page.goto(f"{URL}#/evidence?mode=review&task={task_id.replace('|', '%7C')}", wait_until="networkidle")
+    page.click("#reviewExportButton")
+    validation_text = page.locator("#reviewValidationSummary").inner_text()
+    if (
+        page.locator("#reviewValidationSummary").is_hidden()
+        or "Enter a reviewer identity" not in validation_text
+        or "Choose a controlled label" not in validation_text
+        or "Export blocked" not in page.locator("#reviewActionStatus").inner_text()
+    ):
+        raise AssertionError("invalid draft export was not blocked with errors")
+
+    page.check("#reviewAbstention")
+    page.wait_for_timeout(20)
+    abstention_labels = page.eval_on_selector(
+        "#reviewLabel", "el => [...el.options].map(option => option.value)"
+    )
+    if (
+        abstention_labels != ["", "unclear", "not_mentioned"]
+        or page.locator("#reviewAbstentionField").is_hidden()
+        or page.locator("#reviewAbstentionReason").is_disabled()
+    ):
+        raise AssertionError("abstention controls were not restricted correctly")
+    page.uncheck("#reviewAbstention")
+    page.wait_for_timeout(20)
+    if (
+        page.locator("#reviewAbstentionField").is_visible()
+        or not page.locator("#reviewAbstentionReason").is_disabled()
+        or page.locator("#reviewLabel").input_value() != ""
+    ):
+        raise AssertionError("leaving abstention did not restore controlled-label state")
+
+    rationale = (
+        "Economic activity expanded at a solid pace and labour conditions remained solid."
+    )
+    page.fill("#reviewReviewer", "qa-reviewer-01")
+    page.select_option("#reviewLabel", "risk_on")
+    page.select_option("#reviewConfidence", "medium")
+    page.fill("#reviewRationale", rationale)
+    page.fill("#reviewNotes", "Manual QA draft based on the public statement.")
+    page.check(f'[data-review-evidence="{primary_excerpt}"]')
+    page.check(f'[data-review-evidence="{extra_excerpts[0]}"]')
+    page.check(f'[data-review-evidence="{extra_excerpts[1]}"]')
+    if page.locator("#reviewEvidenceList input:checked").count() != 3:
+        raise AssertionError("review evidence selection did not reach 3 items")
+    page.locator(f'[data-review-evidence="{extra_excerpts[2]}"]').click()
+    page.wait_for_timeout(20)
+    if (
+        page.locator("#reviewEvidenceList input:checked").count() != 3
+        or page.locator(f'[data-review-evidence="{extra_excerpts[2]}"]').is_checked()
+        or "At most 3" not in page.locator("#reviewEvidenceFeedback").inner_text()
+    ):
+        raise AssertionError("review evidence maximum was not enforced")
+    page.uncheck(f'[data-review-evidence="{extra_excerpts[0]}"]')
+    page.uncheck(f'[data-review-evidence="{extra_excerpts[1]}"]')
+    if (
+        page.locator("#reviewEvidenceList input:checked").count() != 1
+        or page.locator("#reviewEvidenceCount").inner_text() != "1 / 3 selected"
+    ):
+        raise AssertionError("review evidence selection did not reduce to 1")
+
+    page.click("#reviewMarkButton")
+    gate_text = page.locator("#reviewValidationSummary").inner_text()
+    if (
+        "Check the independent-review confirmation" not in gate_text
+        or page.locator("#reviewHumanCount").inner_text() != "0"
+        or "Local draft" not in page.locator("#reviewDraftBadge").inner_text()
+    ):
+        raise AssertionError("human-reviewed gate was bypassed without confirmation")
+
+    page.check("#reviewIndependentFlag")
+    page.click("#reviewValidateButton")
+    page.wait_for_timeout(20)
+    if (
+        "Draft valid" not in page.locator("#reviewValidationSummary").inner_text()
+        or "Validated draft" not in page.locator("#reviewDraftBadge").inner_text()
+        or page.locator("#reviewHumanCount").inner_text() != "0"
+        or page.locator("#reviewSavedCount").inner_text() != "1"
+    ):
+        raise AssertionError("validated draft state is incorrect")
+
+    page.reload(wait_until="networkidle")
+    page.wait_for_function(
+        "document.querySelector('#reviewLabel').value === 'risk_on'"
+    )
+    if (
+        page.locator("#reviewReviewer").input_value() != "qa-reviewer-01"
+        or page.locator("#reviewConfidence").input_value() != "medium"
+        or page.locator("#reviewRationale").input_value() != rationale
+        or not page.locator("#reviewIndependentFlag").is_checked()
+        or page.locator("#reviewEvidenceList input:checked").count() != 1
+        or not page.locator(f'[data-review-evidence="{primary_excerpt}"]').is_checked()
+        or page.locator("#reviewHumanCount").inner_text() != "0"
+    ):
+        raise AssertionError("local review draft did not survive reload")
+
+    page.click("#reviewMarkButton")
+    page.wait_for_timeout(20)
+    if (
+        "Human reviewed · local" not in page.locator("#reviewDraftBadge").inner_text()
+        or page.locator("#reviewHumanCount").inner_text() != "1"
+        or "marked human reviewed" not in page.locator("#reviewActionStatus").inner_text()
+    ):
+        raise AssertionError("explicit human-reviewed action failed")
+
+    with page.expect_download() as download_info:
+        page.click("#reviewExportButton")
+    download = download_info.value
+    human_path = OUTPUT / "manual-review-human.json"
+    download.save_as(human_path)
+    if download.suggested_filename != (
+        "dsl-manual-review_FED_FOMC_20250129_market_stance_human_reviewed.json"
+    ):
+        raise AssertionError(f"unexpected human export filename: {download.suggested_filename}")
+    human_export = json.loads(human_path.read_text(encoding="utf-8"))
+    assert_valid_review_export(human_export)
+    if (
+        human_export["schema_version"] != "manual-review-export-v1"
+        or human_export["reviewer_id"] != "qa-reviewer-01"
+        or human_export["document_id"] != document_id
+        or human_export["field"] != field
+        or human_export["decision"]["label"] != "risk_on"
+        or human_export["decision"]["confidence"] != "medium"
+        or human_export["decision"]["is_abstention"] is not False
+        or human_export["decision"]["abstention_reason"] is not None
+        or human_export["decision"]["rationale"] != rationale
+        or [item["excerpt_id"] for item in human_export["decision"]["evidence"]]
+        != [primary_excerpt]
+        or human_export["review_status"] != "human_reviewed"
+        or human_export["human_reviewed"] is not True
+        or human_export["independent_review_confirmed"] is not True
+        or not human_export["reviewed_at_utc"]
+        or human_export["direct_trade_instruction"] is not False
+        or human_export["provenance"]["source_document_sha256"] != document["sha256"]
+        or human_export["provenance"]["evidence_catalog_version"]
+        != evidence_meta["schemaVersion"]
+        or human_export["provenance"]["source_manifest_sha256"]
+        != evidence_meta["sourceManifestSha256"]
+    ):
+        raise AssertionError(f"human-reviewed export content mismatch: {human_export}")
+
+    page.fill("#reviewRationale", rationale + " Updated after export.")
+    page.wait_for_timeout(20)
+    stored_store = page.evaluate(
+        "key => JSON.parse(localStorage.getItem(key))",
+        "documentSignalLab.manualReview.v1",
+    )
+    stored_draft = stored_store["drafts"][task_id]
+    if (
+        "Local draft" not in page.locator("#reviewDraftBadge").inner_text()
+        or page.locator("#reviewHumanCount").inner_text() != "0"
+        or stored_draft["human_reviewed"] is not False
+        or stored_draft["reviewed_at_utc"] is not None
+    ):
+        raise AssertionError("editing a human-reviewed draft did not reset its status")
+
+    with page.expect_download() as download_info:
+        page.click("#reviewExportButton")
+    draft_download = download_info.value
+    draft_path = OUTPUT / "manual-review-draft.json"
+    draft_download.save_as(draft_path)
+    if draft_download.suggested_filename != (
+        "dsl-manual-review_FED_FOMC_20250129_market_stance_draft.json"
+    ):
+        raise AssertionError("unexpected draft export filename")
+    draft_export = json.loads(draft_path.read_text(encoding="utf-8"))
+    assert_valid_review_export(draft_export)
+    if (
+        draft_export["review_status"] != "draft"
+        or draft_export["human_reviewed"] is not False
+        or draft_export["reviewed_at_utc"] is not None
+        or draft_export["independent_review_confirmed"] is not True
+    ):
+        raise AssertionError("post-edit draft export incorrectly retained human status")
+
+    abstention_task = f"{document_id}|risk_appetite"
+    page.goto(
+        f"{URL}#/evidence?mode=review&task={abstention_task.replace('|', '%7C')}",
+        wait_until="networkidle",
+    )
+    page.fill("#reviewReviewer", "qa-reviewer-01")
+    page.check("#reviewAbstention")
+    page.select_option("#reviewLabel", "not_mentioned")
+    page.select_option("#reviewConfidence", "medium")
+    page.fill(
+        "#reviewAbstentionReason",
+        "The statement does not state a portfolio risk-appetite preference.",
+    )
+    page.fill(
+        "#reviewRationale",
+        "The statement discusses economic and policy risks but gives no portfolio risk-appetite instruction.",
+    )
+    page.click("#reviewValidateButton")
+    page.wait_for_timeout(20)
+    if (
+        "Draft valid" not in page.locator("#reviewValidationSummary").inner_text()
+        or page.locator("#reviewEvidenceList input:checked").count() != 0
+    ):
+        raise AssertionError("zero-evidence abstention draft did not validate")
+    with page.expect_download() as download_info:
+        page.click("#reviewExportButton")
+    abstention_download = download_info.value
+    abstention_path = OUTPUT / "manual-review-abstention.json"
+    abstention_download.save_as(abstention_path)
+    abstention_export = json.loads(abstention_path.read_text(encoding="utf-8"))
+    assert_valid_review_export(abstention_export)
+    if (
+        abstention_export["decision"]["is_abstention"] is not True
+        or abstention_export["decision"]["label"] != "not_mentioned"
+        or not abstention_export["decision"]["abstention_reason"]
+        or abstention_export["decision"]["evidence"] != []
+        or abstention_export["review_status"] != "draft"
+    ):
+        raise AssertionError("abstention export content mismatch")
+    if page.locator("#reviewSavedCount").inner_text() != "2":
+        raise AssertionError("saved draft count did not reconcile")
+    page.evaluate(
+        "key => localStorage.removeItem(key)",
+        "documentSignalLab.manualReview.v1",
+    )
+    page.goto(f"{URL}#/evidence?mode=review", wait_until="networkidle")
+
+
 def main() -> None:
     manifest = json.loads(
         (ROOT / "data_sources" / "manifest.json").read_text(encoding="utf-8")
@@ -936,6 +1279,7 @@ def main() -> None:
     bundle = json.loads(
         bundle_text[len("window.DSL_DATA = ") :].strip().removesuffix(";")
     )
+    review_fixture_store, review_fixture_hash = build_review_fixture(bundle)
     server = subprocess.Popen(
         [sys.executable, "-m", "http.server", str(PORT), "--bind", "127.0.0.1"],
         cwd=ROOT,
@@ -1074,6 +1418,7 @@ def main() -> None:
                     verify_document_library(page, manifest, extraction)
                     verify_evidence_browser(page, bundle)
                     verify_quality_matrix(page, bundle)
+                    verify_review_workspace(page, bundle)
 
                 page.goto(f"{URL}#/documents", wait_until="networkidle")
                 direct_title = page.locator("#workspaceTitle").inner_text()
@@ -1388,6 +1733,98 @@ def main() -> None:
                 if matrix_selected["scrollWidth"] > matrix_selected["clientWidth"] + 1:
                     raise AssertionError(f"{name}: selected matrix horizontal overflow")
 
+                matrix_screenshot = OUTPUT / f"{name}-matrix.png"
+                page.screenshot(path=str(matrix_screenshot), full_page=False)
+                with Image.open(matrix_screenshot) as image:
+                    matrix_non_blank = any(
+                        low != high for low, high in image.convert("RGB").getextrema()
+                    )
+                    matrix_screenshot_size = list(image.size)
+                    if (
+                        matrix_screenshot_size != [width, height]
+                        or not matrix_non_blank
+                    ):
+                        raise AssertionError(f"{name}: invalid matrix screenshot")
+
+                page.evaluate(
+                    """fixture => localStorage.setItem(
+                      'documentSignalLab.manualReview.v1',
+                      JSON.stringify(fixture)
+                    )""",
+                    review_fixture_store,
+                )
+                page.goto(
+                    f"{URL}?qa_fixture={name}{review_fixture_hash}",
+                    wait_until="networkidle",
+                )
+                page.wait_for_function(
+                    "document.querySelector('#reviewDraftBadge').textContent.includes('Human reviewed')"
+                )
+                review_metrics = page.evaluate(
+                    """() => {
+                      const visible = nodes => [...nodes].filter(node => {
+                        const rect = node.getBoundingClientRect();
+                        const style = getComputedStyle(node);
+                        return rect.width > 1 && rect.height > 1 && style.visibility !== 'hidden';
+                      });
+                      const controls = visible(document.querySelectorAll(
+                        '#review-draft-pane button,#review-draft-pane select,' +
+                        '#review-draft-pane textarea,#review-draft-pane input[type="text"],' +
+                        '#review-draft-pane label.review-checkline,' +
+                        '#review-evidence-list label.review-evidence-option,' +
+                        '#reviewInspector a,#reviewInspector button'
+                      ));
+                      const gridColumns = getComputedStyle(
+                        document.querySelector('.review-grid')
+                      ).gridTemplateColumns.split(' ').filter(Boolean).length;
+                      return {
+                        paneVisible: !document.querySelector('#review-draft-pane').hidden,
+                        browserHidden: document.querySelector('#evidence-browser-pane').hidden,
+                        matrixHidden: document.querySelector('#quality-matrix-pane').hidden,
+                        inspectorVisible: !document.querySelector('#reviewInspector').hidden,
+                        inspectorTitle: document.querySelector('#inspectorTitle').textContent.trim(),
+                        evidenceOptions: document.querySelectorAll('#reviewEvidenceList [data-review-evidence]').length,
+                        selectedEvidence: document.querySelectorAll('#reviewEvidenceList [data-review-evidence]:checked').length,
+                        reviewer: document.querySelector('#reviewReviewer').value,
+                        label: document.querySelector('#reviewLabel').value,
+                        confidence: document.querySelector('#reviewConfidence').value,
+                        independent: document.querySelector('#reviewIndependentFlag').checked,
+                        badge: document.querySelector('#reviewDraftBadge').textContent.trim(),
+                        savedCount: document.querySelector('#reviewSavedCount').textContent.trim(),
+                        humanCount: document.querySelector('#reviewHumanCount').textContent.trim(),
+                        gridColumns,
+                        minTouchHeight: Math.min(...controls.map(node => node.getBoundingClientRect().height)),
+                        scrollWidth: document.documentElement.scrollWidth,
+                        clientWidth: document.documentElement.clientWidth,
+                      };
+                    }"""
+                )
+                if (
+                    not review_metrics["paneVisible"]
+                    or not review_metrics["browserHidden"]
+                    or not review_metrics["matrixHidden"]
+                    or not review_metrics["inspectorVisible"]
+                    or review_metrics["inspectorTitle"] != "Review context"
+                    or review_metrics["evidenceOptions"] != 5
+                    or review_metrics["selectedEvidence"] != 1
+                    or review_metrics["reviewer"] != "presentation-reviewer"
+                    or review_metrics["label"] != "risk_on"
+                    or review_metrics["confidence"] != "medium"
+                    or not review_metrics["independent"]
+                    or review_metrics["badge"] != "Human reviewed · local"
+                    or review_metrics["savedCount"] != "1"
+                    or review_metrics["humanCount"] != "1"
+                    or review_metrics["minTouchHeight"] < 43.5
+                ):
+                    raise AssertionError(f"{name}: review workspace metrics failed {review_metrics}")
+                expected_review_columns = 1 if width <= 680 else 2
+                if review_metrics["gridColumns"] != expected_review_columns:
+                    raise AssertionError(
+                        f"{name}: review grid columns {review_metrics['gridColumns']} != {expected_review_columns}"
+                    )
+                if review_metrics["scrollWidth"] > review_metrics["clientWidth"] + 1:
+                    raise AssertionError(f"{name}: review workspace horizontal overflow")
+
                 screenshot = OUTPUT / f"{name}.png"
                 page.screenshot(path=str(screenshot), full_page=False)
                 with Image.open(screenshot) as image:
@@ -1396,7 +1833,7 @@ def main() -> None:
                     )
                     screenshot_size = list(image.size)
                     if screenshot_size != [width, height] or not non_blank:
-                        raise AssertionError(f"{name}: invalid matrix screenshot")
+                        raise AssertionError(f"{name}: invalid review screenshot")
                 reports.append(
                     {
                         "viewport": name,
@@ -1430,6 +1867,15 @@ def main() -> None:
                         "matrixInspectorVisible": matrix_selected["inspectorVisible"],
                         "matrixInspectorControls": matrix_selected["inspectorControls"],
                         "matrixInspectorMinTouchHeight": matrix_selected["minTouchHeight"],
+                        "matrixScreenshot": matrix_screenshot_size,
+                        "matrixScreenshotNonBlank": matrix_non_blank,
+                        "reviewPaneVisible": review_metrics["paneVisible"],
+                        "reviewEvidenceOptions": review_metrics["evidenceOptions"],
+                        "reviewSelectedEvidence": review_metrics["selectedEvidence"],
+                        "reviewGridColumns": review_metrics["gridColumns"],
+                        "reviewMinTouchHeight": review_metrics["minTouchHeight"],
+                        "reviewInspectorVisible": review_metrics["inspectorVisible"],
+                        "reviewHumanCount": int(review_metrics["humanCount"]),
                         "screenshot": screenshot_size,
                         "nonBlank": non_blank,
                     }
@@ -1445,8 +1891,17 @@ def main() -> None:
             server.kill()
     if errors:
         raise AssertionError(f"Browser errors: {errors}")
-    payload = {"status": "pass", "reports": reports}
-    (ROOT / "reports" / "v11_day04_signal_quality_matrix_qa.json").write_text(
+    payload = {
+        "status": "pass",
+        "manualReviewExportsValidated": True,
+        "validatedExportVariants": [
+            "human_reviewed",
+            "draft_after_edit",
+            "abstention_draft",
+        ],
+        "reports": reports,
+    }
+    (ROOT / "reports" / "v11_day05_manual_review_qa.json").write_text(
         json.dumps(payload, indent=2) + "\n",
         encoding="utf-8",
     )
